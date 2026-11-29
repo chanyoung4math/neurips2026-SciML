@@ -14,7 +14,8 @@
     catch (_) { storageOK = false; return {}; }
   }
   const stored = readState();
-  const allPapers = [...data.papers, ...(data.highlights || []).filter(h => !data.papers.some(p => p.id === h.id))];
+  const currentPapers = [...data.papers, ...(data.highlights || []).filter(h => !data.papers.some(p => p.id === h.id))];
+  const allPapers = [...currentPapers, ...(data.archivedPapers || []).filter(p => !currentPapers.some(c => c.id === p.id))];
   const paperIds = new Set(allPapers.map(p => p.id));
   const state = {
     category: 'sciml', view: 'recommended', query: '', city: 'all', day: '2026-12-08',
@@ -83,8 +84,8 @@
     const grid = $('#papers-grid'); grid.replaceChildren();
     syncButtons('data-category',state.category); syncButtons('data-view',state.view);
     $('#saved-count').textContent = state.saved.size;
-    $('[data-view="recommended"]').textContent = state.category === 'robotics' ? 'Additional picks' : 'Top 10 picks';
-    let list = state.view === 'recommended' ? data.papers : allPapers;
+    $('[data-view="recommended"]').textContent = state.category === 'robotics' ? 'Additional picks' : `Top ${data.papers.filter(p => p.category === state.category).length} picks`;
+    let list = state.view === 'recommended' ? data.papers : state.view === 'saved' ? allPapers : currentPapers;
     list = list.filter(p => p.category === state.category);
     if (state.view === 'highlights') list = list.filter(p => ['Oral','Spotlight'].includes(p.tier));
     if (state.view === 'saved') list = list.filter(p => state.saved.has(p.id));

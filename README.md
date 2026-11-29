@@ -16,7 +16,7 @@ MLSC 연구실을 위한 NeurIPS 2026 논문 가이드와 시드니 현장 일�
 
 ## 구성
 
-- SciML, Generative Models for Science, QML 각 추천 10편
+- SciML·QML 각 10편, GMs for Science 15편 (기상·기후·해양 7 / PDE 생성모델 6 / 단백질 생성 2)
 - 확인된 Oral / Spotlight 필터와 VLA · Robotics 추가 2편
 - 논문 검색·개최 도시 필터·브라우저별 관심 논문 저장
 - 논문 제목을 클릭하면 해당 논문의 공식 포스터 페이지로 이동
@@ -79,3 +79,5 @@ node tests/core.test.cjs
 ```
 
 CSS/DOM 정적 검토 및 위 동작 검증을 수행했습니다. 실브라우저 시각 검증은 별도로 필요합니다. 외부 Google Maps는 네트워크·쿠키 설정에 따라 표시가 제한될 수 있으며 도보 길찾기 링크로도 열 수 있습니다.
+
+GM 추천은 날씨 예측을 우선으로 재선정했습니다. STRATA는 결정론적 비교 모델, PhysMetrics.Weather와 OroPrecipBench는 평가용 논문으로 표시합니다. 기존 추천에서 제외된 논문은 `archivedPapers`에 남겨 이전 관심 표시와 개인 추가 일정을 유지합니다. 공식 포스터 제목은 최신 공개 프로그램과 대조했습니다.

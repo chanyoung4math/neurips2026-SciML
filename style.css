@@ -349,3 +349,20 @@ dialog a{font-size:14px}
   .time-form label{max-width:100%}
   #toast{font-size:18px}
 }
+
+/* A more compact presentation section; other sections retain their reading sizes. */
+@media screen{
+  #lab h2{font-size:36px}
+  #lab .heading-note{font-size:16px}
+  #lab .lab-card h3{font-size:24px}
+  #lab .lab-card p{font-size:18px}
+  #lab .lab-card .lab-paper-title{font-size:20px}
+  #lab .lab-card .lab-time{font-size:19px}
+  #lab .lab-card a{font-size:17px}
+}
+@media screen and (max-width:700px){
+  #lab h2{font-size:30px}
+  #lab .lab-card h3{font-size:22px}
+  #lab .lab-card .lab-paper-title{font-size:19px}
+  #lab .lab-card .lab-time{font-size:18px}
+}

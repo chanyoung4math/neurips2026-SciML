@@ -115,9 +115,9 @@ test('ICS exports ordered UTC events with escaped text and UTF-8-safe CRLF foldi
   assert.ok(blocks[1].includes('DTSTART:20261208T060000Z'));
 });
 
-test('curated data has exactly ten papers per main category and unique IDs', () => {
+test('curated data preserves category limits and unique IDs', () => {
   for (const category of ['sciml', 'gmsci', 'qml']) {
-    assert.equal(data.papers.filter(p => p.category === category).length, 10, category);
+    assert.equal(data.papers.filter(p => p.category === category).length, category === 'gmsci' ? 15 : 10, category);
   }
   const ids = [...data.papers, ...data.events, ...data.lab].map(item => item.id);
   assert.equal(new Set(ids).size, ids.length, 'IDs must be unambiguous across saved data');
