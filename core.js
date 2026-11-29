@@ -1,0 +1,65 @@
+/* Pure schedule helpers; no network or runtime dependencies. */
+(function (root) {
+  'use strict';
+  const minute = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+  const clock = n => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
+  function layoutEvents(events) {
+    const sorted = events.map(e => ({ ...e, from: minute(e.start), to: minute(e.end) }))
+      .sort((a, b) => a.from - b.from || b.to - a.to || a.id.localeCompare(b.id));
+    let group = [], groupEnd = -1;
+    const result = [];
+    function flush() {
+      const lanes = [];
+      for (const event of group) {
+        let lane = lanes.findIndex(end => end <= event.from);
+        if (lane < 0) lane = lanes.length;
+        lanes[lane] = event.to;
+        event.lane = lane;
+      }
+      group.forEach(event => result.push({ ...event, lanes: lanes.length }));
+      group = [];
+    }
+    for (const event of sorted) {
+      if (event.from >= groupEnd) flush();
+      group.push(event);
+      groupEnd = Math.max(group.length === 1 ? -1 : groupEnd, event.to);
+    }
+    flush();
+    return result;
+  }
+  function paperEvent(paper) {
+    if (paper.city !== 'Sydney' || !paper.date || !paper.start || !paper.end) return null;
+    const slot = paper.oral || paper;
+    const oral = Boolean(paper.oral) || paper.sessionType === 'Oral';
+    return {
+      id: `paper-${paper.id}`, paperId: paper.id, title: paper.title, category: paper.category,
+      date: slot.date, start: slot.start, end: oral ? slot.end : clock(Math.min(minute(slot.start) + 20, minute(slot.end))),
+      officialStart: slot.start, officialEnd: slot.end, room: slot.room || paper.room,
+      board: oral ? null : paper.board, url: paper.sourceUrl, paperUrl: paper.url,
+      description: `${oral ? 'Oral 참석' : '포스터 방문 · 기본 20분 (상세 창에서 변경 가능)'}\n${paper.reason}${paper.note ? '\n' + paper.note : ''}`,
+      editable: !oral, kind: oral ? 'Oral' : 'Poster'
+    };
+  }
+  const escapeICS = text => String(text || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r/g, '');
+  function foldLine(line) {
+    const encoder = new TextEncoder();
+    let out = '', width = 0;
+    for (const char of line) {
+      const size = encoder.encode(char).length;
+      if (width + size > 75) { out += '\r\n '; width = 1; }
+      out += char; width += size;
+    }
+    return out;
+  }
+  const toUTC = (date, time) => new Date(`${date}T${time}:00+11:00`).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  function makeICS(events, now = new Date()) {
+    const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MLSC//NeurIPS2026//KO', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:MLSC NeurIPS 2026', 'X-WR-TIMEZONE:Australia/Sydney'];
+    for (const e of [...events].sort((a,b) => (a.date+a.start).localeCompare(b.date+b.start))) {
+      lines.push('BEGIN:VEVENT', `UID:${e.id}@neurips2026-sciml`, `DTSTAMP:${stamp}`, `DTSTART:${toUTC(e.date,e.start)}`, `DTEND:${toUTC(e.date,e.end)}`, `SUMMARY:${escapeICS(e.title)}`, `LOCATION:${escapeICS([e.room,e.board].filter(Boolean).join(' · '))}`, `DESCRIPTION:${escapeICS(`${e.description || ''}\n공식 세션: ${e.officialStart || e.start}–${e.officialEnd || e.end} AEDT\n${e.url || ''}`)}`, `URL:${e.url || ''}`, 'END:VEVENT');
+    }
+    lines.push('END:VCALENDAR');
+    return lines.map(foldLine).join('\r\n') + '\r\n';
+  }
+  root.NeuripsCore = { minute, clock, layoutEvents, paperEvent, makeICS, toUTC };
+})(typeof window === 'undefined' ? globalThis : window);
