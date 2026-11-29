@@ -32,7 +32,9 @@ window.NEURIPS_DATA = {
         "Spectral methods",
         "Earth dynamics"
       ],
-      "reasonEn": "A spherical neural operator design that addresses spectral-mode interactions and geographic heterogeneity. A priority read from an operator-learning perspective."
+      "reasonEn": "A spherical neural operator design that addresses spectral-mode interactions and geographic heterogeneity. A priority read from an operator-learning perspective.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/154008",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "id": "sciml-mechanism-aware",
@@ -63,7 +65,9 @@ window.NEURIPS_DATA = {
         "Chaotic systems",
         "Data efficiency"
       ],
-      "reasonEn": "Uses local instability information from an ensemble to learn extreme events with limited data. Useful for examining how scientific structure enters model conditioning."
+      "reasonEn": "Uses local instability information from an ensemble to learn extreme events with limited data. Useful for examining how scientific structure enters model conditioning.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/151389",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "id": "sciml-rhmp",
@@ -87,7 +91,9 @@ window.NEURIPS_DATA = {
         "Geometry",
         "Discrete differential forms"
       ],
-      "reasonEn": "RHMP fixes topological identities while learning a positive-definite metric. Its mathematical design separates the roles of conservation structure, geometry, and learning."
+      "reasonEn": "RHMP fixes topological identities while learning a positive-definite metric. Its mathematical design separates the roles of conservation structure, geometry, and learning.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/150499",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "id": "sciml-lagrangian",
@@ -113,7 +119,9 @@ window.NEURIPS_DATA = {
         "Structure preserving"
       ],
       "reasonEn": "Learns a Lagrangian and evolves PDEs through local Euler–Lagrange residuals. A useful read on physical structure and long-term prediction stability.",
-      "noteEn": "Overlaps with Chanyoung’s presentation session. Ask a lab colleague to visit, or consult the materials."
+      "noteEn": "Overlaps with Chanyoung’s presentation session. Ask a lab colleague to visit, or consult the materials.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/151132",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "id": "sciml-meec",
@@ -139,7 +147,9 @@ window.NEURIPS_DATA = {
         "Geometry generalization"
       ],
       "reasonEn": "Constructs discrete conservation structure on point clouds without mesh generation. Recommended for studying generalization to new geometries and boundary conditions.",
-      "noteEn": "Overlaps with Chanyoung’s presentation session. Ask a lab colleague to visit, or consult the materials."
+      "noteEn": "Overlaps with Chanyoung’s presentation session. Ask a lab colleague to visit, or consult the materials.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/154490",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "id": "sciml-breakeven",
@@ -172,7 +182,9 @@ window.NEURIPS_DATA = {
         "Computational cost"
       ],
       "reasonEn": "Evaluates when neural PDE solvers recover their costs, including data generation, training, and tuning. A priority read for experimental design and speed comparisons in the lab.",
-      "noteEn": "Presented in Atlanta. Recommended for reading or recordings, rather than the Sydney on-site schedule. Local times were converted from the official Schedule’s AEDT display to EST."
+      "noteEn": "Presented in Atlanta. Recommended for reading or recordings, rather than the Sydney on-site schedule. Local times were converted from the official Schedule’s AEDT display to EST.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/atlanta/poster/148644",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "id": "sciml-physics-priors",
@@ -198,7 +210,9 @@ window.NEURIPS_DATA = {
       ],
       "linkLabel": "Author resources ↗",
       "reasonEn": "Addresses spectral bias in PINNs through architectures with embedded physical priors. A useful comparison with approaches that adjust the training loss.",
-      "noteEn": "Links to the author’s publication list; a full-paper link still needs confirmation. Poster is the official presentation format and does not imply that the paper was not selected as a Spotlight."
+      "noteEn": "Links to the author’s publication list; a full-paper link still needs confirmation. Poster is the official presentation format and does not imply that the paper was not selected as a Spotlight.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/150185",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "id": "sciml-per-loss-adapters",
@@ -221,7 +235,9 @@ window.NEURIPS_DATA = {
         "Optimization",
         "Gradient conflict"
       ],
-      "reasonEn": "Diagnoses gradient conflicts among physics, boundary, and observation losses, distinguishing per-loss adapters from loss reweighting. Recommended for analyzing PINN optimization failures."
+      "reasonEn": "Diagnoses gradient conflicts among physics, boundary, and observation losses, distinguishing per-loss adapters from loss reweighting. Recommended for analyzing PINN optimization failures.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/150682",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "id": "sciml-amoc",
@@ -247,7 +263,9 @@ window.NEURIPS_DATA = {
       ],
       "linkLabel": "Author resources ↗",
       "reasonEn": "Corrects operator predictions through physics-informed optimization in a learned spectral subspace. Useful for studying multiscale PDEs and the combination of numerical methods with learning.",
-      "noteEn": "Links to the author’s publication list; a full-paper link still needs confirmation."
+      "noteEn": "Links to the author’s publication list; a full-paper link still needs confirmation.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/149265",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "id": "sciml-nocl",
@@ -273,7 +291,9 @@ window.NEURIPS_DATA = {
       ],
       "linkLabel": "Author resources ↗",
       "reasonEn": "Connects neural operators with curriculum learning for PINNs. Useful for comparing training-stabilization strategies as PDE conditions become more challenging.",
-      "noteEn": "Links to the author’s publication list to avoid confusing an earlier OpenReview submission with the final NeurIPS version."
+      "noteEn": "Links to the author’s publication list to avoid confusing an earlier OpenReview submission with the final NeurIPS version.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/151141",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "category": "gmsci",
@@ -305,7 +325,9 @@ window.NEURIPS_DATA = {
         "Few-step sampling",
         "Molecules"
       ],
-      "reasonEn": "Learns pathwise SDE solution operators to sample molecular systems in fewer steps. A priority oral connecting the numerical analysis of generative models with SciML."
+      "reasonEn": "Learns pathwise SDE solution operators to sample molecular systems in fewer steps. A priority oral connecting the numerical analysis of generative models with SciML.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/149475",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "category": "gmsci",
@@ -331,7 +353,9 @@ window.NEURIPS_DATA = {
         "Boltzmann"
       ],
       "reasonEn": "Directly learns a scalar energy landscape for molecular generation. A good lab reading choice for connecting Boltzmann structure, Langevin sampling, and conditional generation.",
-      "noteEn": "Spotlight status is confirmed by the author’s arXiv comment. The displayed time is the official poster session; no separate spotlight-talk time has been verified."
+      "noteEn": "Spotlight status is confirmed by the author’s arXiv comment. The displayed time is the official poster session; no separate spotlight-talk time has been verified.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/152559",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "category": "gmsci",
@@ -356,7 +380,9 @@ window.NEURIPS_DATA = {
         "Operator learning",
         "PDE"
       ],
-      "reasonEn": "Connects energy-based models in function space with neural operators. Useful for comparing conditional modeling of PDE solutions from a generative-model perspective."
+      "reasonEn": "Connects energy-based models in function space with neural operators. Useful for comparing conditional modeling of PDE solutions from a generative-model perspective.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/153867",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "category": "gmsci",
@@ -380,7 +406,9 @@ window.NEURIPS_DATA = {
         "Inverse problems",
         "Operator learning"
       ],
-      "reasonEn": "A diffusion-bridge-based operator for forward and inverse PDE problems with partial observations. Compare observation masks, preservation of data pairings, and inference-time guidance costs."
+      "reasonEn": "A diffusion-bridge-based operator for forward and inverse PDE problems with partial observations. Compare observation masks, preservation of data pairings, and inference-time guidance costs.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/150696",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "category": "gmsci",
@@ -404,7 +432,9 @@ window.NEURIPS_DATA = {
         "Multi-fidelity",
         "Schrödinger bridge"
       ],
-      "reasonEn": "Connects low-resolution simulations with sparse high-fidelity observations through a Schrödinger bridge. Shows how PDE residuals and hard conditioning can be used in data assimilation."
+      "reasonEn": "Connects low-resolution simulations with sparse high-fidelity observations through a Schrödinger bridge. Shows how PDE residuals and hard conditioning can be used in data assimilation.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/155316",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "category": "gmsci",
@@ -429,7 +459,9 @@ window.NEURIPS_DATA = {
         "Hamiltonian systems",
         "Symplectic geometry"
       ],
-      "reasonEn": "A normalizing flow that preserves symplectic structure in conditional generation for Hamiltonian systems. Its key themes are architectural mathematical structure and accelerator-physics applications."
+      "reasonEn": "A normalizing flow that preserves symplectic structure in conditional generation for Hamiltonian systems. Its key themes are architectural mathematical structure and accelerator-physics applications.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/155724",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "category": "gmsci",
@@ -454,7 +486,9 @@ window.NEURIPS_DATA = {
         "Inference-time sampling",
         "Multi-objective optimization"
       ],
-      "reasonEn": "Guides crystal generation toward desired properties during sampling, without retraining the model. Useful for handling Pareto trade-offs across properties and nondifferentiable objectives."
+      "reasonEn": "Guides crystal generation toward desired properties during sampling, without retraining the model. Useful for handling Pareto trade-offs across properties and nondifferentiable objectives.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/151930",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "category": "gmsci",
@@ -480,7 +514,9 @@ window.NEURIPS_DATA = {
         "Fusion"
       ],
       "reasonEn": "Optimizes the conditioning of a fixed diffusion model through backpropagation. Recommended for generation and optimization under physical constraints, such as fusion laser-pulse design.",
-      "noteEn": "Overlaps with Chanyoung’s presentation on Dec 8, 17:00–20:00. Prioritize reading it beforehand."
+      "noteEn": "Overlaps with Chanyoung’s presentation on Dec 8, 17:00–20:00. Prioritize reading it beforehand.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/153367",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "category": "gmsci",
@@ -506,7 +542,9 @@ window.NEURIPS_DATA = {
         "PDE"
       ],
       "reasonEn": "Expresses PDE constraints as energies to guide flow-matching trajectories at inference time. A useful comparison with projection-based methods for improving physical consistency without retraining.",
-      "noteEn": "Presented in Paris. The recorded time uses Sydney AEDT; Paris local time is 11:00–13:00. Excluded from the Sydney on-site schedule."
+      "noteEn": "Presented in Paris. The recorded time uses Sydney AEDT; Paris local time is 11:00–13:00. Excluded from the Sydney on-site schedule.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/paris/poster/154978",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "category": "gmsci",
@@ -530,7 +568,9 @@ window.NEURIPS_DATA = {
         "Flow matching",
         "Reinforcement learning"
       ],
-      "reasonEn": "Jointly generates continuous molecular coordinates and discrete atom types, using RL to guide target properties. Useful for examining multi-objective optimization and exploration costs in generative models."
+      "reasonEn": "Jointly generates continuous molecular coordinates and discrete atom types, using RL to guide target properties. Useful for examining multi-objective optimization and exploration costs in generative models.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/150305",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "id": "qml-nqsol",
@@ -552,7 +592,9 @@ window.NEURIPS_DATA = {
       "tierNote": "공식 포스터 세션 확인. Oral·Spotlight 선정 여부는 별도 확인되지 않았습니다.",
       "checkedAt": "2026-11-29",
       "reasonEn": "Our lab presentation connecting quantum circuits with PDE operator learning. A starting point for comparisons with other QML and SciML papers.",
-      "projectUrl": "https://chanyoung4math.github.io/neurips2026-nvqls/"
+      "projectUrl": "https://chanyoung4math.github.io/neurips2026-nvqls/",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/152295",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "id": "qml-entangler",
@@ -573,7 +615,9 @@ window.NEURIPS_DATA = {
       "timezone": "Australia/Sydney",
       "tierNote": "공식 포스터 세션 확인. Oral·Spotlight 선정 여부는 별도 확인되지 않았습니다.",
       "checkedAt": "2026-11-29",
-      "reasonEn": "A geometric criterion for selecting entangling structure before training. Useful for discussing circuit depth and trainability in the lab’s quantum ansatz."
+      "reasonEn": "A geometric criterion for selecting entangling structure before training. Useful for discussing circuit depth and trainability in the lab’s quantum ansatz.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/149136",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "id": "qml-spectral-amplitude",
@@ -594,7 +638,9 @@ window.NEURIPS_DATA = {
       "timezone": "Australia/Sydney",
       "tierNote": "공식 포스터 세션 확인. Oral·Spotlight 선정 여부는 별도 확인되지 않았습니다.",
       "checkedAt": "2026-11-29",
-      "reasonEn": "Analyzes QNN learning in terms of component amplitudes rather than frequencies. A way to connect PDE solution spectra with the learning biases of quantum models."
+      "reasonEn": "Analyzes QNN learning in terms of component amplitudes rather than frequencies. A way to connect PDE solution spectra with the learning biases of quantum models.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/154528",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "id": "qml-rl-gradient",
@@ -615,7 +661,9 @@ window.NEURIPS_DATA = {
       "timezone": "Australia/Sydney",
       "tierNote": "공식 포스터 세션 확인. Oral·Spotlight 선정 여부는 별도 확인되지 않았습니다.",
       "checkedAt": "2026-11-29",
-      "reasonEn": "Uses reinforcement learning for QNN optimization. Raises useful questions about training stability and total training cost compared with existing optimizers."
+      "reasonEn": "Uses reinforcement learning for QNN optimization. Raises useful questions about training stability and total training cost compared with existing optimizers.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/149990",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "id": "qml-qec-zoo",
@@ -636,7 +684,9 @@ window.NEURIPS_DATA = {
       "timezone": "Australia/Sydney",
       "tierNote": "공식 포스터 세션 확인. Oral·Spotlight 선정 여부는 별도 확인되지 않았습니다.",
       "checkedAt": "2026-11-29",
-      "reasonEn": "Recommended for studying data and evaluation frameworks for quantum error-correction models. Broadens the view to AI-for-Quantum applications beyond QML."
+      "reasonEn": "Recommended for studying data and evaluation frameworks for quantum error-correction models. Broadens the view to AI-for-Quantum applications beyond QML.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/139803",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "id": "qml-q-residual",
@@ -658,7 +708,9 @@ window.NEURIPS_DATA = {
       "tierNote": "공식 포스터 세션 확인. Oral·Spotlight 선정 여부는 별도 확인되지 않았습니다.",
       "checkedAt": "2026-11-29",
       "linkLabel": "Author resources ↗",
-      "reasonEn": "Connects quantum residual models and Hamiltonian structure with robot dynamics. A meeting point for QML, SciML, and robotics interests."
+      "reasonEn": "Connects quantum residual models and Hamiltonian structure with robot dynamics. A meeting point for QML, SciML, and robotics interests.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/150528",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "id": "qml-sr-filtering",
@@ -679,7 +731,9 @@ window.NEURIPS_DATA = {
       "timezone": "Australia/Sydney",
       "tierNote": "공식 포스터 세션 확인. Oral·Spotlight 선정 여부는 별도 확인되지 않았습니다.",
       "checkedAt": "2026-11-29",
-      "reasonEn": "Interprets neural quantum-state optimization as statistical filtering. Useful for comparing the roles of regularization and stability with finite samples."
+      "reasonEn": "Interprets neural quantum-state optimization as statistical filtering. Useful for comparing the roles of regularization and stability with finite samples.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/153431",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "id": "qml-nqs-rl",
@@ -700,7 +754,9 @@ window.NEURIPS_DATA = {
       "timezone": "Australia/Sydney",
       "tierNote": "공식 포스터 세션 확인. Oral·Spotlight 선정 여부는 별도 확인되지 않았습니다.",
       "checkedAt": "2026-11-29",
-      "reasonEn": "Revisits neural quantum states from a reinforcement-learning perspective. Worth reading for methodological links between wavefunction optimization and RL."
+      "reasonEn": "Revisits neural quantum states from a reinforcement-learning perspective. Worth reading for methodological links between wavefunction optimization and RL.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/154314",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "id": "qml-vmc-excited",
@@ -721,7 +777,9 @@ window.NEURIPS_DATA = {
       "timezone": "Australia/Sydney",
       "tierNote": "공식 포스터 세션 확인. Oral·Spotlight 선정 여부는 별도 확인되지 않았습니다.",
       "checkedAt": "2026-11-29",
-      "reasonEn": "Connects excited-state computation with low-rank approximation in VMC. Recommended at the intersection of numerical analysis, spectral problems, and ML."
+      "reasonEn": "Connects excited-state computation with low-rank approximation in VMC. Recommended at the intersection of numerical analysis, spectral problems, and ML.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/152810",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "id": "qml-heavy-tail",
@@ -742,7 +800,9 @@ window.NEURIPS_DATA = {
       "timezone": "Australia/Sydney",
       "tierNote": "공식 포스터 세션 확인. Oral·Spotlight 선정 여부는 별도 확인되지 않았습니다.",
       "checkedAt": "2026-11-29",
-      "reasonEn": "Studies quantum speedups for stochastic optimization under heavy-tailed noise. Useful for checking the access models and cost assumptions behind theoretical advantages."
+      "reasonEn": "Studies quantum speedups for stochastic optimization under heavy-tailed noise. Useful for checking the access models and cost assumptions behind theoretical advantages.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/154210",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "id": "robotics-fast-wam",
@@ -770,7 +830,9 @@ window.NEURIPS_DATA = {
         "Video co-training",
         "VLA"
       ],
-      "reasonEn": "A world action model that retains the benefits of joint video–action training while skipping future-video generation at inference time. An extra recommendation connecting VLA and robotics with generative models for control."
+      "reasonEn": "A world action model that retains the benefits of joint video–action training while skipping future-video generation at inference time. An extra recommendation connecting VLA and robotics with generative models for control.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/149922",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "id": "robotics-phaselora",
@@ -793,7 +855,9 @@ window.NEURIPS_DATA = {
         "Robotics",
         "LoRA"
       ],
-      "reasonEn": "Selects VLA low-rank adapters for different regimes of continuous control. An extra recommendation for comparing robot-policy adaptation and computational cost."
+      "reasonEn": "Selects VLA low-rank adapters for different regimes of continuous control. An extra recommendation for comparing robot-policy adaptation and computational cost.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/151017",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     }
   ],
   "highlights": [],

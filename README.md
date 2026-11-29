@@ -19,6 +19,7 @@ MLSC 연구실을 위한 NeurIPS 2026 논문 가이드와 시드니 현장 일�
 - SciML, Generative Models for Science, QML 각 추천 10편
 - 확인된 Oral / Spotlight 필터와 VLA · Robotics 추가 2편
 - 논문 검색·개최 도시 필터·브라우저별 관심 논문 저장
+- 논문 제목을 클릭하면 해당 논문의 공식 포스터 페이지로 이동
 - 12월 6–12일 시드니 추천 일정, 예찬·찬영 발표 고정
 - 논문에서 일정 추가, 포스터 방문 시간 조절, 일정 제외·복원
 - 현재 선택한 일정의 `.ics` 다운로드 (Google Calendar / Apple Calendar / Outlook 가져오기)
@@ -43,6 +44,8 @@ MLSC 연구실을 위한 NeurIPS 2026 논문 가이드와 시드니 현장 일�
 | `notes` | 분야별 범위 설명 |
 
 한국어 논문 설명은 `reason`, 영어 설명은 `reasonEn`에 기록합니다. 주석은 `note` / `noteEn`, 분야 안내는 `notes` / `notesEn`, 행사 설명은 `description` / `descriptionEn`을 사용합니다. 영어 행사명은 `titleEn`, 시간표의 짧은 이름은 `shortTitleEn`입니다. `projectUrl`을 넣으면 프로젝트 홈페이지 링크를 표시합니다. 두 언어 설명은 카드와 상세 창에 함께 표시됩니다.
+
+`posterUrl`은 제목을 클릭할 때 열리는 해당 논문의 NeurIPS 공식 포스터 페이지입니다. 숫자 ID는 포스터 보드 번호와 다릅니다. 기존 `url`은 논문·저자 자료 링크로 유지합니다. `posterSource`는 제목과 공식 페이지 ID를 대조한 공개 프로그램 색인의 출처입니다.
 
 논문에는 `id`, `category` (`sciml`, `gmsci`, `qml`, `robotics`), `title`, `tier`, `reason`, `url`, `sourceUrl`, `tierSource`, `city`를 사용합니다. Sydney 일정 추가를 지원하려면 `date`, `start`, `end`, `room`도 필요합니다. `board`는 포스터 보드 번호입니다.
 

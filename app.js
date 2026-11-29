@@ -108,7 +108,13 @@
         state.saved.has(p.id) ? state.saved.delete(p.id) : state.saved.add(p.id); persist(); renderPapers();
       });
       save.setAttribute('aria-label',`${state.saved.has(p.id) ? 'Unsave' : 'Save'} ${p.title}`); save.setAttribute('aria-pressed',String(state.saved.has(p.id)));
-      top.append(label,save); card.append(top,node('h3','',p.title),bilingual(p.reasonEn,p.reason,'paper-reasons'));
+      const heading = node('h3');
+      if (p.posterUrl) {
+        const posterLink = link(p.title,p.posterUrl,'paper-title-link');
+        posterLink.setAttribute('aria-label',`${p.title} — official NeurIPS poster`);
+        heading.append(posterLink);
+      } else heading.textContent = p.title;
+      top.append(label,save); card.append(top,heading,bilingual(p.reasonEn,p.reason,'paper-reasons'));
       const meta = node('div','paper-meta');
       if (p.subtopic) meta.append(node('div','',p.subtopic));
       if (p.city === 'Sydney') {
