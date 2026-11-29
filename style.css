@@ -366,3 +366,65 @@ dialog a{font-size:14px}
   #lab .lab-card .lab-paper-title{font-size:19px}
   #lab .lab-card .lab-time{font-size:18px}
 }
+
+/* Smaller secondary typography on phones; retain the main title and tap targets. */
+@media screen and (max-width:700px){
+  body{font-size:18px}
+  nav{font-size:18px}
+  .repo-link{font-size:16px}
+  .hero .eyebrow,.place-cards .eyebrow{font-size:14px}
+  .hero-subtitle{font-size:18px}
+  .official-links{font-size:17px}
+  h2{font-size:28px}
+  #lab h2{font-size:27px}
+  .closing h2{font-size:24px}
+  .heading-note{font-size:16px}
+  .topic-strip>a{font-size:21px}
+  .topic-strip small{font-size:16px}
+  .category-tabs button{font-size:19px}
+  .category-tabs span{font-size:15px}
+  .view-buttons button{font-size:17px}
+  .search input{font-size:18px}
+  .filter-row select{font-size:17px}
+  .muted{font-size:18px}
+  .badge{font-size:16px}
+  .paper-card h3{font-size:23px}
+  .paper-reason,.paper-reasons .bilingual-line{font-size:18px}
+  .language-label,.lang-label{font-size:13px}
+  .paper-meta,.paper-note{font-size:16px}
+  .paper-links,.paper-links button{font-size:17px}
+  .category-description{font-size:17px}
+  .result-count,.fineprint{font-size:15px}
+  #lab .lab-card h3{font-size:20px}
+  #lab .lab-card p{font-size:17px}
+  #lab .lab-card .lab-paper-title{font-size:18px}
+  #lab .lab-card .lab-time{font-size:17px}
+  #lab .lab-card a{font-size:16px}
+  .schedule-actions{font-size:17px}
+  .outline{font-size:18px}
+  .legend{font-size:16px}
+  .day-tabs button{font-size:16px}
+  .day-head{font-size:16px}
+  .day-head strong{font-size:21px}
+  .event{font-size:16px}
+  .event small{font-size:14px}
+  .agenda h3{font-size:22px}
+  .agenda-event,.agenda-time{font-size:18px}
+  .agenda-room{font-size:16px}
+  .map-tabs button{font-size:18px}
+  .place-cards h3{font-size:22px}
+  .place-cards p{font-size:18px}
+  .place-cards a{font-size:17px}
+  .closing p:not(.eyebrow){font-size:18px}
+  footer,.footer-links{font-size:16px}
+  footer .brand{font-size:20px}
+  footer .brand span{font-size:16px}
+  dialog h3{font-size:25px}
+  dialog p,.event-descriptions .bilingual-line{font-size:18px}
+  dialog a{font-size:18px}
+  .detail-kind,.detail-original{font-size:17px}
+  .time-form label,.time-form .form-error{font-size:17px}
+  .time-form input{font-size:18px}
+  .empty{font-size:17px}
+  #toast{font-size:16px}
+}
