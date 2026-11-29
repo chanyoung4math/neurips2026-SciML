@@ -1,4 +1,4 @@
-# NeurIPS2026 · MLSC SciML
+# NeurIPS 2026 for Science · MLSC
 
 MLSC 연구실을 위한 NeurIPS 2026 논문 가이드와 시드니 현장 일정입니다.
 
@@ -24,6 +24,8 @@ MLSC 연구실을 위한 NeurIPS 2026 논문 가이드와 시드니 현장 일�
 - 현재 선택한 일정의 `.ics` 다운로드 (Google Calendar / Apple Calendar / Outlook 가져오기)
 - ICC Sydney / Hilton Sydney 구글 지도 및 도보 길찾기
 - 검은 우주 테마, 첫 진입 애니메이션만 사용, reduced-motion 지원
+- 영어 중심 제목·버튼과 EN/KO 논문 설명, 가독성을 위한 데스크톱 2열 카드
+- NeurIPS Sydney 공식 홈페이지·캘린더와 찬영 NVQLS 프로젝트 홈페이지 링크
 
 추가 일정과 관심 논문은 각자의 브라우저 `localStorage`에 보관됩니다. 다른 기기나 연구실 인원에게 자동 동기화되지 않습니다. 공유 기본 일정을 바꾸려면 `data.js`를 수정하세요.
 
@@ -39,6 +41,8 @@ MLSC 연구실을 위한 NeurIPS 2026 논문 가이드와 시드니 현장 일�
 | `lab` | 연구실 발표 카드 |
 | `events` | 공유 기본 일정 |
 | `notes` | 분야별 범위 설명 |
+
+한국어 논문 설명은 `reason`, 영어 설명은 `reasonEn`에 기록합니다. 주석은 `note` / `noteEn`, 분야 안내는 `notes` / `notesEn`, 행사 설명은 `description` / `descriptionEn`을 사용합니다. 영어 행사명은 `titleEn`, 시간표의 짧은 이름은 `shortTitleEn`입니다. `projectUrl`을 넣으면 프로젝트 홈페이지 링크를 표시합니다. 두 언어 설명은 카드와 상세 창에 함께 표시됩니다.
 
 논문에는 `id`, `category` (`sciml`, `gmsci`, `qml`, `robotics`), `title`, `tier`, `reason`, `url`, `sourceUrl`, `tierSource`, `city`를 사용합니다. Sydney 일정 추가를 지원하려면 `date`, `start`, `end`, `room`도 필요합니다. `board`는 포스터 보드 번호입니다.
 

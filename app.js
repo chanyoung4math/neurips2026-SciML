@@ -26,7 +26,7 @@
   function persist() {
     try { localStorage.setItem(key, JSON.stringify({ saved: [...state.saved], removed: [...state.removed], added: state.added, times: state.times })); }
     catch (_) { storageOK = false; }
-    if (!storageOK) toast('브라우저 저장이 제한되어 현재 화면에서만 유지됩니다.');
+    if (!storageOK) toast('Browser storage is unavailable. Changes will last for this visit only.');
   }
   function node(tag, className, text) {
     const el = document.createElement(tag);
@@ -34,6 +34,17 @@
     if (text !== undefined) el.textContent = text;
     return el;
   }
+  function bilingual(en, ko, className) {
+    const content = node('div', className || 'bilingual-copy');
+    for (const [language, text] of [['en', en], ['ko', ko]]) {
+      if (!text) continue;
+      const line = node('p', `bilingual-line ${language}`); line.lang = language;
+      line.append(node('span', 'language-label', language === 'en' ? 'EN' : 'KO'), node('span', 'language-text', text));
+      content.append(line);
+    }
+    return content;
+  }
+  const eventTitle = event => event.titleEn || event.title;
   function link(label, url, className) {
     const el = node('a', className, label);
     try { const u = new URL(url); el.href = u.protocol === 'https:' ? u.href : '#'; } catch (_) { el.href = '#'; }
@@ -50,7 +61,7 @@
   function syncButtons(attribute, value) {
     $$(`[${attribute}]`).forEach(el => { const active = el.getAttribute(attribute) === value; el.classList.toggle('active', active); el.setAttribute('aria-pressed', String(active)); });
   }
-  function dateLabel(date) { return `${Number(date.slice(5,7))}/${Number(date.slice(8,10))}`; }
+  function dateLabel(date) { return new Date(`${date}T12:00:00+11:00`).toLocaleDateString('en-GB', { month: 'short', day: 'numeric', timeZone: 'Australia/Sydney' }); }
   function getEvents() {
     const events = data.events.filter(e => !state.removed.has(e.id));
     for (const id of state.added) {
@@ -72,16 +83,21 @@
     const grid = $('#papers-grid'); grid.replaceChildren();
     syncButtons('data-category',state.category); syncButtons('data-view',state.view);
     $('#saved-count').textContent = state.saved.size;
-    $('[data-view="recommended"]').textContent = state.category === 'robotics' ? '추가 추천' : '추천 10선';
+    $('[data-view="recommended"]').textContent = state.category === 'robotics' ? 'Additional picks' : 'Top 10 picks';
     let list = state.view === 'recommended' ? data.papers : allPapers;
     list = list.filter(p => p.category === state.category);
     if (state.view === 'highlights') list = list.filter(p => ['Oral','Spotlight'].includes(p.tier));
     if (state.view === 'saved') list = list.filter(p => state.saved.has(p.id));
     if (state.city !== 'all') list = list.filter(p => p.city === state.city);
-    if (state.query) list = list.filter(p => [p.title,p.reason,p.subtopic,...(p.tags || [])].join(' ').toLowerCase().includes(state.query));
-    const notes = data.notes[state.category];
-    $('#category-note').textContent = (state.view === 'highlights' && state.category === 'qml' ? data.qmlHighlightNote : notes) + ` · ${list.length}편 표시`;
-    if (!list.length) { grid.append(node('p','empty',state.view === 'highlights' && state.category === 'qml' ? '이번 조사에서 Oral·Spotlight 선정을 확인한 QML 논문은 없습니다. 추천 10선에서 포스터와 인접 분야를 살펴보세요.' : '조건에 맞는 논문이 없습니다. 분야나 필터를 바꿔보세요.')); return; }
+    if (state.query) list = list.filter(p => [p.title,p.reasonEn,p.reason,p.subtopic,...(p.tags || [])].join(' ').toLowerCase().includes(state.query));
+    const isQmlHighlights = state.view === 'highlights' && state.category === 'qml';
+    const noteEn = isQmlHighlights ? data.qmlHighlightNoteEn : data.notesEn?.[state.category];
+    const noteKo = isQmlHighlights ? data.qmlHighlightNote : data.notes[state.category];
+    $('#category-note').replaceChildren(bilingual(noteEn, noteKo, 'category-description'), node('span', 'result-count', `${list.length} papers shown`));
+    if (!list.length) {
+      grid.append(node('p','empty',isQmlHighlights ? 'No QML Oral or Spotlight designations were verified in this selection. Browse the Top 10 picks for posters and related research.' : 'No papers match these filters. Try another category or search.'));
+      return;
+    }
     list.forEach(p => {
       const card = node('article','paper-card');
       const top = node('div','paper-top'); const label = node('div');
@@ -91,8 +107,8 @@
       const save = button(state.saved.has(p.id) ? '★' : '☆',`bookmark${state.saved.has(p.id) ? ' saved' : ''}`,() => {
         state.saved.has(p.id) ? state.saved.delete(p.id) : state.saved.add(p.id); persist(); renderPapers();
       });
-      save.setAttribute('aria-label',`${p.title} 관심 논문 ${state.saved.has(p.id) ? '해제' : '저장'}`); save.setAttribute('aria-pressed',String(state.saved.has(p.id)));
-      top.append(label,save); card.append(top,node('h3','',p.title),node('p','paper-reason',p.reason));
+      save.setAttribute('aria-label',`${state.saved.has(p.id) ? 'Unsave' : 'Save'} ${p.title}`); save.setAttribute('aria-pressed',String(state.saved.has(p.id)));
+      top.append(label,save); card.append(top,node('h3','',p.title),bilingual(p.reasonEn,p.reason,'paper-reasons'));
       const meta = node('div','paper-meta');
       if (p.subtopic) meta.append(node('div','',p.subtopic));
       if (p.city === 'Sydney') {
@@ -102,13 +118,14 @@
         meta.append(node('div','',`${slot.room || p.room}${kind === 'Poster' && p.board ? ' · #' + p.board : ''}`));
         if (p.oral) meta.append(node('div','',`Poster ${dateLabel(p.date)} ${p.start}–${p.end} · #${p.board}`));
         if (p.poster) meta.append(node('div','',`Poster ${dateLabel(p.poster.date)} ${p.poster.start}–${p.poster.end} · #${p.poster.board}`));
-      } else meta.append(node('div','',`${p.city} 발표 · 논문 읽기 추천`));
-      if (p.note) meta.append(node('div','paper-note',p.note));
+      } else meta.append(node('div','',`${p.city} presentation · Reading recommendation`));
+      if (p.note || p.noteEn) meta.append(bilingual(p.noteEn,p.note,'paper-note'));
       card.append(meta);
-      const links = node('div','paper-links'); links.append(link(p.linkLabel || '논문·자료 ↗',p.url),link('공식 일정 ↗',p.sourceUrl));
+      const links = node('div','paper-links'); links.append(link(p.linkLabel || 'Paper & resources ↗',p.url),link('Official schedule ↗',p.sourceUrl));
+      if (p.projectUrl) links.append(link('NVQLS Website ↗',p.projectUrl,'project-link'));
       if (p.city === 'Sydney') {
         const existing = getEvents().find(e => e.paperId === p.id);
-        links.append(button(existing ? '일정 보기 ↗' : '+ 일정에 추가','',() => {
+        links.append(button(existing ? 'View in schedule ↗' : '+ Add to schedule','',() => {
           const current = getEvents().find(e => e.paperId === p.id);
           if (current) { openEvent(current); return; }
           state.added.push(p.id); persist(); renderCalendar(); renderPapers(); openEvent(getEvents().find(e => e.paperId === p.id));
@@ -121,7 +138,10 @@
     for (const p of data.lab) {
       const card = node('article','lab-card'); const content = node('div');
       card.append(node('div','lab-initial',p.name.slice(0,1)));
-      content.append(node('h3','',`${p.name} · ${p.author}`),node('p','',p.title),node('p','lab-time',`${dateLabel(p.date)} ${p.weekday} · ${p.start}–${p.end} AEDT`),node('p','',`${p.room} · #${p.board}`),link('공식 포스터 ↗',p.url));
+      content.append(node('h3','',`${p.author} · ${p.name}`),node('p','lab-paper-title',p.title),node('p','lab-time',`${dateLabel(p.date)} · ${p.weekdayEn || new Date(`${p.date}T12:00:00+11:00`).toLocaleDateString('en-US',{weekday:'short',timeZone:'Australia/Sydney'})} · ${p.start}–${p.end} AEDT`),node('p','',`${p.room} · #${p.board}`));
+      const links = node('div','lab-links'); links.append(link('Official poster ↗',p.url));
+      if (p.projectUrl) links.append(link('NVQLS Website ↗',p.projectUrl,'project-link'));
+      content.append(links);
       card.append(content); $('#lab-cards').append(card);
     }
   }
@@ -145,49 +165,52 @@
         block.style.height = `${Math.max(16,duration * 1.2 - 2)}px`;
         block.style.left = `calc(${e.lane * 100/e.lanes}% + 3px)`;
         block.style.width = `calc(${100/e.lanes}% - 6px)`;
-        block.title = `${e.start}–${e.end} · ${e.title}`; block.setAttribute('aria-label',`${dateLabel(e.date)} ${e.start}–${e.end} ${e.title}`);
-        block.append(node('small','',`${e.start}–${e.end}`),node('strong','',e.shortTitle || e.title));
+        block.title = `${e.start}–${e.end} · ${eventTitle(e)}`; block.setAttribute('aria-label',`${dateLabel(e.date)} ${e.start}–${e.end} ${eventTitle(e)}`);
+        block.append(node('small','',`${e.start}–${e.end}`),node('strong','',e.shortTitleEn || e.titleEn || e.shortTitle || e.title));
         body.append(block);
       });
       day.append(header,body); calendar.append(day);
-      const tab = button(`${Number(date.slice(8))} ${['일','월','화','수','목','금','토'][index]}`,state.day === date ? 'active' : '',() => { state.day = date; renderCalendar(); });
+      const tab = button(`${weekdays[index]} ${Number(date.slice(8))}`,state.day === date ? 'active' : '',() => { state.day = date; renderCalendar(); });
       tab.setAttribute('aria-pressed',String(state.day === date)); $('#day-tabs').append(tab);
     });
     const agenda = $('#agenda'); agenda.replaceChildren();
-    agenda.append(node('h3','',`${dateLabel(state.day)} · 일정 상세`));
+    agenda.append(node('h3','',`${dateLabel(state.day)} · Daily agenda`));
     const selectedEvents = events.filter(e => e.date === state.day).sort((a,b) => a.start.localeCompare(b.start));
-    if (!selectedEvents.length) agenda.append(node('p','muted','선택한 날짜에 등록된 발표가 없습니다.'));
+    if (!selectedEvents.length) agenda.append(node('p','muted','No sessions are selected for this day.'));
     for (const event of selectedEvents) {
       const row = button('','agenda-event',() => openEvent(event));
-      row.append(node('span','agenda-time',`${event.start}–${event.end}`),node('span','agenda-title',event.title),node('span','agenda-room',event.room));
+      row.append(node('span','agenda-time',`${event.start}–${event.end}`),node('span','agenda-title',eventTitle(event)),node('span','agenda-room',event.room));
       agenda.append(row);
     }
-    $('#conflicts').textContent = conflicts ? `겹치는 시간이 있는 일정 ${conflicts}개를 나란히 표시했습니다. 추가한 개별 포스터의 방문 시간은 상세 창에서 조절할 수 있습니다.` : '';
+    $('#conflicts').textContent = conflicts ? `${conflicts} events have overlapping times and are shown side by side. Adjust individually added poster visits in their details.` : '';
   }
   function openEvent(e) {
     if (!e) return;
     if (state.day !== e.date) { state.day = e.date; renderCalendar(); }
     const detail = $('#event-detail'); detail.replaceChildren();
-    detail.append(node('div','detail-kind',`${categories[e.category]} · ${dateLabel(e.date)} · AEDT`),node('h3','',e.title),node('p','',`참석 시간 ${e.start}–${e.end}\n공식 세션 ${e.officialStart || e.start}–${e.officialEnd || e.end}\n${[e.room,e.board && '#' + e.board].filter(Boolean).join(' · ')}`));
-    if (e.description) detail.append(node('p','',e.description));
-    const links = node('div','dialog-buttons'); links.append(link('일정 출처 ↗',e.url));
-    if (e.paperUrl) links.append(link('논문·자료 ↗',e.paperUrl)); detail.append(links);
+    detail.append(node('div','detail-kind',`${categories[e.category]} · ${dateLabel(e.date)} · AEDT`),node('h3','',eventTitle(e)),node('p','',`Your visit ${e.start}–${e.end}\nOfficial session ${e.officialStart || e.start}–${e.officialEnd || e.end}\n${[e.room,e.board && '#' + e.board].filter(Boolean).join(' · ')}`));
+    if (e.titleEn && e.titleEn !== e.title) { const original = node('p','detail-original',e.title); original.lang='ko'; detail.append(original); }
+    if (e.description || e.descriptionEn) detail.append(bilingual(e.descriptionEn,e.description,'event-descriptions'));
+    const links = node('div','dialog-buttons'); links.append(link('Schedule source ↗',e.url));
+    if (e.paperUrl) links.append(link('Paper & resources ↗',e.paperUrl));
+    if (e.projectUrl) links.append(link('NVQLS Website ↗',e.projectUrl,'project-link'));
+    detail.append(links);
     if (e.editable) {
       const form = node('form','time-form');
-      const startLabel = node('label','','방문 시작'); const endLabel = node('label','','방문 종료');
+      const startLabel = node('label','','Visit starts'); const endLabel = node('label','','Visit ends');
       const start = node('input'); const end = node('input');
       [start,end].forEach(input => { input.type='time'; input.required=true; input.min=e.officialStart; input.max=e.officialEnd; });
       start.value=e.start; end.value=e.end; startLabel.append(start); endLabel.append(end);
-      const submit = node('button','outline','시간 변경'); submit.type='submit';
+      const submit = node('button','outline','Update time'); submit.type='submit';
       const error = node('p','form-error'); error.setAttribute('role','alert');
       form.append(startLabel,endLabel,submit,error);
       form.addEventListener('submit',event => {
         event.preventDefault();
-        if (!validWindow(e,start.value,end.value)) { error.textContent=`공식 세션 ${e.officialStart}–${e.officialEnd} 안에서 15분 이상으로 시작·종료 시간을 정해주세요.`; return; }
-        state.times[e.paperId]={start:start.value,end:end.value}; persist(); renderCalendar(); $('#event-dialog').close(); toast('방문 시간을 변경했습니다.');
+        if (!validWindow(e,start.value,end.value)) { error.textContent=`Choose a visit of at least 15 minutes within the official session, ${e.officialStart}–${e.officialEnd}.`; return; }
+        state.times[e.paperId]={start:start.value,end:end.value}; persist(); renderCalendar(); $('#event-dialog').close(); toast('Your visit time has been updated.');
       }); detail.append(form);
     }
-    if (!e.pinned) detail.append(button('내 일정에서 제외','outline remove-event',() => {
+    if (!e.pinned) detail.append(button('Remove from my schedule','outline remove-event',() => {
       if (e.id.startsWith('paper-')) { state.added=state.added.filter(id => id!==e.paperId); delete state.times[e.paperId]; }
       else state.removed.add(e.id);
       persist(); renderCalendar(); renderPapers(); $('#event-dialog').close();
@@ -201,14 +224,14 @@
   $('#city-filter').addEventListener('change',e => { state.city=e.target.value; renderPapers(); });
   $('.dialog-close').addEventListener('click',() => $('#event-dialog').close());
   $('#event-dialog').addEventListener('click',e => { if (e.target === $('#event-dialog')) { const r=e.target.getBoundingClientRect(); if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) e.target.close(); } });
-  $('#reset-schedule').addEventListener('click',() => { state.added=[]; state.removed.clear(); state.times={}; persist(); renderCalendar(); renderPapers(); toast('추천 일정으로 복원했습니다. 관심 논문은 유지됩니다.'); });
+  $('#reset-schedule').addEventListener('click',() => { state.added=[]; state.removed.clear(); state.times={}; persist(); renderCalendar(); renderPapers(); toast('Recommended schedule restored. Saved papers are unchanged.'); });
   $('#export-ics').addEventListener('click',() => {
     const url=URL.createObjectURL(new Blob([core.makeICS(getEvents())],{type:'text/calendar;charset=utf-8'}));
-    const a=document.createElement('a'); a.href=url; a.download='MLSC-NeurIPS2026-Sydney.ics'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url),1000); toast('현재 일정을 캘린더 파일로 저장했습니다.');
+    const a=document.createElement('a'); a.href=url; a.download='MLSC-NeurIPS2026-Sydney.ics'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url),1000); toast('Your selected schedule has been downloaded.');
   });
   $$('[data-map]').forEach(el => el.addEventListener('click',() => {
-    syncButtons('data-map',el.dataset.map); $('#map-frame').src=`https://maps.google.com/maps?q=${encodeURIComponent(el.dataset.map)}&z=15&output=embed`; $('#map-frame').title=`${el.textContent} 구글 지도`;
+    syncButtons('data-map',el.dataset.map); $('#map-frame').src=`https://maps.google.com/maps?q=${encodeURIComponent(el.dataset.map)}&z=15&output=embed`; $('#map-frame').title=`${el.textContent} on Google Maps`;
   }));
-  $('#updated').textContent=`확인 ${data.updatedAt}`;
+  $('#updated').textContent=`Verified ${data.updatedAt}`;
   renderLab(); renderPapers(); renderCalendar();
 })();

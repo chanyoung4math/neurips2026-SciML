@@ -31,7 +31,8 @@ window.NEURIPS_DATA = {
         "Neural operator",
         "Spectral methods",
         "Earth dynamics"
-      ]
+      ],
+      "reasonEn": "A spherical neural operator design that addresses spectral-mode interactions and geographic heterogeneity. A priority read from an operator-learning perspective."
     },
     {
       "id": "sciml-mechanism-aware",
@@ -61,7 +62,8 @@ window.NEURIPS_DATA = {
         "Rare events",
         "Chaotic systems",
         "Data efficiency"
-      ]
+      ],
+      "reasonEn": "Uses local instability information from an ensemble to learn extreme events with limited data. Useful for examining how scientific structure enters model conditioning."
     },
     {
       "id": "sciml-rhmp",
@@ -84,7 +86,8 @@ window.NEURIPS_DATA = {
         "Structure preserving",
         "Geometry",
         "Discrete differential forms"
-      ]
+      ],
+      "reasonEn": "RHMP fixes topological identities while learning a positive-definite metric. Its mathematical design separates the roles of conservation structure, geometry, and learning."
     },
     {
       "id": "sciml-lagrangian",
@@ -108,7 +111,9 @@ window.NEURIPS_DATA = {
         "Lagrangian",
         "PDE",
         "Structure preserving"
-      ]
+      ],
+      "reasonEn": "Learns a Lagrangian and evolves PDEs through local Euler–Lagrange residuals. A useful read on physical structure and long-term prediction stability.",
+      "noteEn": "Overlaps with Chanyoung’s presentation session. Ask a lab colleague to visit, or consult the materials."
     },
     {
       "id": "sciml-meec",
@@ -132,7 +137,9 @@ window.NEURIPS_DATA = {
         "Meshfree",
         "Conservation",
         "Geometry generalization"
-      ]
+      ],
+      "reasonEn": "Constructs discrete conservation structure on point clouds without mesh generation. Recommended for studying generalization to new geometries and boundary conditions.",
+      "noteEn": "Overlaps with Chanyoung’s presentation session. Ask a lab colleague to visit, or consult the materials."
     },
     {
       "id": "sciml-breakeven",
@@ -163,7 +170,9 @@ window.NEURIPS_DATA = {
         "PDE solvers",
         "Evaluation",
         "Computational cost"
-      ]
+      ],
+      "reasonEn": "Evaluates when neural PDE solvers recover their costs, including data generation, training, and tuning. A priority read for experimental design and speed comparisons in the lab.",
+      "noteEn": "Presented in Atlanta. Recommended for reading or recordings, rather than the Sydney on-site schedule. Local times were converted from the official Schedule’s AEDT display to EST."
     },
     {
       "id": "sciml-physics-priors",
@@ -187,7 +196,9 @@ window.NEURIPS_DATA = {
         "Spectral bias",
         "Physics priors"
       ],
-      "linkLabel": "저자 자료 ↗"
+      "linkLabel": "Author resources ↗",
+      "reasonEn": "Addresses spectral bias in PINNs through architectures with embedded physical priors. A useful comparison with approaches that adjust the training loss.",
+      "noteEn": "Links to the author’s publication list; a full-paper link still needs confirmation. Poster is the official presentation format and does not imply that the paper was not selected as a Spotlight."
     },
     {
       "id": "sciml-per-loss-adapters",
@@ -209,7 +220,8 @@ window.NEURIPS_DATA = {
         "PINN",
         "Optimization",
         "Gradient conflict"
-      ]
+      ],
+      "reasonEn": "Diagnoses gradient conflicts among physics, boundary, and observation losses, distinguishing per-loss adapters from loss reweighting. Recommended for analyzing PINN optimization failures."
     },
     {
       "id": "sciml-amoc",
@@ -233,7 +245,9 @@ window.NEURIPS_DATA = {
         "Multiscale",
         "Physics-informed optimization"
       ],
-      "linkLabel": "저자 자료 ↗"
+      "linkLabel": "Author resources ↗",
+      "reasonEn": "Corrects operator predictions through physics-informed optimization in a learned spectral subspace. Useful for studying multiscale PDEs and the combination of numerical methods with learning.",
+      "noteEn": "Links to the author’s publication list; a full-paper link still needs confirmation."
     },
     {
       "id": "sciml-nocl",
@@ -257,7 +271,9 @@ window.NEURIPS_DATA = {
         "Neural operator",
         "Curriculum learning"
       ],
-      "linkLabel": "저자 자료 ↗"
+      "linkLabel": "Author resources ↗",
+      "reasonEn": "Connects neural operators with curriculum learning for PINNs. Useful for comparing training-stabilization strategies as PDE conditions become more challenging.",
+      "noteEn": "Links to the author’s publication list to avoid confusing an earlier OpenReview submission with the final NeurIPS version."
     },
     {
       "category": "gmsci",
@@ -288,7 +304,8 @@ window.NEURIPS_DATA = {
         "SDE",
         "Few-step sampling",
         "Molecules"
-      ]
+      ],
+      "reasonEn": "Learns pathwise SDE solution operators to sample molecular systems in fewer steps. A priority oral connecting the numerical analysis of generative models with SciML."
     },
     {
       "category": "gmsci",
@@ -312,7 +329,9 @@ window.NEURIPS_DATA = {
         "Energy-based models",
         "Molecular generation",
         "Boltzmann"
-      ]
+      ],
+      "reasonEn": "Directly learns a scalar energy landscape for molecular generation. A good lab reading choice for connecting Boltzmann structure, Langevin sampling, and conditional generation.",
+      "noteEn": "Spotlight status is confirmed by the author’s arXiv comment. The displayed time is the official poster session; no separate spotlight-talk time has been verified."
     },
     {
       "category": "gmsci",
@@ -336,7 +355,8 @@ window.NEURIPS_DATA = {
         "Energy-based models",
         "Operator learning",
         "PDE"
-      ]
+      ],
+      "reasonEn": "Connects energy-based models in function space with neural operators. Useful for comparing conditional modeling of PDE solutions from a generative-model perspective."
     },
     {
       "category": "gmsci",
@@ -359,7 +379,8 @@ window.NEURIPS_DATA = {
         "Schrödinger bridge",
         "Inverse problems",
         "Operator learning"
-      ]
+      ],
+      "reasonEn": "A diffusion-bridge-based operator for forward and inverse PDE problems with partial observations. Compare observation masks, preservation of data pairings, and inference-time guidance costs."
     },
     {
       "category": "gmsci",
@@ -382,7 +403,8 @@ window.NEURIPS_DATA = {
         "Data assimilation",
         "Multi-fidelity",
         "Schrödinger bridge"
-      ]
+      ],
+      "reasonEn": "Connects low-resolution simulations with sparse high-fidelity observations through a Schrödinger bridge. Shows how PDE residuals and hard conditioning can be used in data assimilation."
     },
     {
       "category": "gmsci",
@@ -406,7 +428,8 @@ window.NEURIPS_DATA = {
         "Normalizing flow",
         "Hamiltonian systems",
         "Symplectic geometry"
-      ]
+      ],
+      "reasonEn": "A normalizing flow that preserves symplectic structure in conditional generation for Hamiltonian systems. Its key themes are architectural mathematical structure and accelerator-physics applications."
     },
     {
       "category": "gmsci",
@@ -430,7 +453,8 @@ window.NEURIPS_DATA = {
         "Materials",
         "Inference-time sampling",
         "Multi-objective optimization"
-      ]
+      ],
+      "reasonEn": "Guides crystal generation toward desired properties during sampling, without retraining the model. Useful for handling Pareto trade-offs across properties and nondifferentiable objectives."
     },
     {
       "category": "gmsci",
@@ -454,7 +478,9 @@ window.NEURIPS_DATA = {
         "Diffusion",
         "Inverse design",
         "Fusion"
-      ]
+      ],
+      "reasonEn": "Optimizes the conditioning of a fixed diffusion model through backpropagation. Recommended for generation and optimization under physical constraints, such as fusion laser-pulse design.",
+      "noteEn": "Overlaps with Chanyoung’s presentation on Dec 8, 17:00–20:00. Prioritize reading it beforehand."
     },
     {
       "category": "gmsci",
@@ -478,7 +504,9 @@ window.NEURIPS_DATA = {
         "Flow matching",
         "Physics constraints",
         "PDE"
-      ]
+      ],
+      "reasonEn": "Expresses PDE constraints as energies to guide flow-matching trajectories at inference time. A useful comparison with projection-based methods for improving physical consistency without retraining.",
+      "noteEn": "Presented in Paris. The recorded time uses Sydney AEDT; Paris local time is 11:00–13:00. Excluded from the Sydney on-site schedule."
     },
     {
       "category": "gmsci",
@@ -501,7 +529,8 @@ window.NEURIPS_DATA = {
         "Molecular design",
         "Flow matching",
         "Reinforcement learning"
-      ]
+      ],
+      "reasonEn": "Jointly generates continuous molecular coordinates and discrete atom types, using RL to guide target properties. Useful for examining multi-objective optimization and exploration costs in generative models."
     },
     {
       "id": "qml-nqsol",
@@ -521,7 +550,9 @@ window.NEURIPS_DATA = {
       "room": "Hall 1–4",
       "timezone": "Australia/Sydney",
       "tierNote": "공식 포스터 세션 확인. Oral·Spotlight 선정 여부는 별도 확인되지 않았습니다.",
-      "checkedAt": "2026-11-29"
+      "checkedAt": "2026-11-29",
+      "reasonEn": "Our lab presentation connecting quantum circuits with PDE operator learning. A starting point for comparisons with other QML and SciML papers.",
+      "projectUrl": "https://chanyoung4math.github.io/neurips2026-nvqls/"
     },
     {
       "id": "qml-entangler",
@@ -541,7 +572,8 @@ window.NEURIPS_DATA = {
       "room": "Hall 1–4",
       "timezone": "Australia/Sydney",
       "tierNote": "공식 포스터 세션 확인. Oral·Spotlight 선정 여부는 별도 확인되지 않았습니다.",
-      "checkedAt": "2026-11-29"
+      "checkedAt": "2026-11-29",
+      "reasonEn": "A geometric criterion for selecting entangling structure before training. Useful for discussing circuit depth and trainability in the lab’s quantum ansatz."
     },
     {
       "id": "qml-spectral-amplitude",
@@ -561,7 +593,8 @@ window.NEURIPS_DATA = {
       "room": "Hall 1–4",
       "timezone": "Australia/Sydney",
       "tierNote": "공식 포스터 세션 확인. Oral·Spotlight 선정 여부는 별도 확인되지 않았습니다.",
-      "checkedAt": "2026-11-29"
+      "checkedAt": "2026-11-29",
+      "reasonEn": "Analyzes QNN learning in terms of component amplitudes rather than frequencies. A way to connect PDE solution spectra with the learning biases of quantum models."
     },
     {
       "id": "qml-rl-gradient",
@@ -581,7 +614,8 @@ window.NEURIPS_DATA = {
       "room": "Hall 1–4",
       "timezone": "Australia/Sydney",
       "tierNote": "공식 포스터 세션 확인. Oral·Spotlight 선정 여부는 별도 확인되지 않았습니다.",
-      "checkedAt": "2026-11-29"
+      "checkedAt": "2026-11-29",
+      "reasonEn": "Uses reinforcement learning for QNN optimization. Raises useful questions about training stability and total training cost compared with existing optimizers."
     },
     {
       "id": "qml-qec-zoo",
@@ -601,7 +635,8 @@ window.NEURIPS_DATA = {
       "room": "Hall 1–4",
       "timezone": "Australia/Sydney",
       "tierNote": "공식 포스터 세션 확인. Oral·Spotlight 선정 여부는 별도 확인되지 않았습니다.",
-      "checkedAt": "2026-11-29"
+      "checkedAt": "2026-11-29",
+      "reasonEn": "Recommended for studying data and evaluation frameworks for quantum error-correction models. Broadens the view to AI-for-Quantum applications beyond QML."
     },
     {
       "id": "qml-q-residual",
@@ -622,7 +657,8 @@ window.NEURIPS_DATA = {
       "timezone": "Australia/Sydney",
       "tierNote": "공식 포스터 세션 확인. Oral·Spotlight 선정 여부는 별도 확인되지 않았습니다.",
       "checkedAt": "2026-11-29",
-      "linkLabel": "저자 자료 ↗"
+      "linkLabel": "Author resources ↗",
+      "reasonEn": "Connects quantum residual models and Hamiltonian structure with robot dynamics. A meeting point for QML, SciML, and robotics interests."
     },
     {
       "id": "qml-sr-filtering",
@@ -642,7 +678,8 @@ window.NEURIPS_DATA = {
       "room": "Hall 1–4",
       "timezone": "Australia/Sydney",
       "tierNote": "공식 포스터 세션 확인. Oral·Spotlight 선정 여부는 별도 확인되지 않았습니다.",
-      "checkedAt": "2026-11-29"
+      "checkedAt": "2026-11-29",
+      "reasonEn": "Interprets neural quantum-state optimization as statistical filtering. Useful for comparing the roles of regularization and stability with finite samples."
     },
     {
       "id": "qml-nqs-rl",
@@ -662,7 +699,8 @@ window.NEURIPS_DATA = {
       "room": "Hall 1–4",
       "timezone": "Australia/Sydney",
       "tierNote": "공식 포스터 세션 확인. Oral·Spotlight 선정 여부는 별도 확인되지 않았습니다.",
-      "checkedAt": "2026-11-29"
+      "checkedAt": "2026-11-29",
+      "reasonEn": "Revisits neural quantum states from a reinforcement-learning perspective. Worth reading for methodological links between wavefunction optimization and RL."
     },
     {
       "id": "qml-vmc-excited",
@@ -682,7 +720,8 @@ window.NEURIPS_DATA = {
       "room": "Hall 1–4",
       "timezone": "Australia/Sydney",
       "tierNote": "공식 포스터 세션 확인. Oral·Spotlight 선정 여부는 별도 확인되지 않았습니다.",
-      "checkedAt": "2026-11-29"
+      "checkedAt": "2026-11-29",
+      "reasonEn": "Connects excited-state computation with low-rank approximation in VMC. Recommended at the intersection of numerical analysis, spectral problems, and ML."
     },
     {
       "id": "qml-heavy-tail",
@@ -702,7 +741,8 @@ window.NEURIPS_DATA = {
       "room": "Hall 1–4",
       "timezone": "Australia/Sydney",
       "tierNote": "공식 포스터 세션 확인. Oral·Spotlight 선정 여부는 별도 확인되지 않았습니다.",
-      "checkedAt": "2026-11-29"
+      "checkedAt": "2026-11-29",
+      "reasonEn": "Studies quantum speedups for stochastic optimization under heavy-tailed noise. Useful for checking the access models and cost assumptions behind theoretical advantages."
     },
     {
       "id": "robotics-fast-wam",
@@ -729,7 +769,8 @@ window.NEURIPS_DATA = {
         "World action model",
         "Video co-training",
         "VLA"
-      ]
+      ],
+      "reasonEn": "A world action model that retains the benefits of joint video–action training while skipping future-video generation at inference time. An extra recommendation connecting VLA and robotics with generative models for control."
     },
     {
       "id": "robotics-phaselora",
@@ -751,7 +792,8 @@ window.NEURIPS_DATA = {
         "VLA",
         "Robotics",
         "LoRA"
-      ]
+      ],
+      "reasonEn": "Selects VLA low-rank adapters for different regimes of continuous control. An extra recommendation for comparing robot-policy adaptation and computational cost."
     }
   ],
   "highlights": [],
@@ -767,7 +809,9 @@ window.NEURIPS_DATA = {
       "end": "20:00",
       "room": "Hall 1–4",
       "board": "S4215",
-      "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/152295"
+      "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/152295",
+      "weekdayEn": "Tuesday",
+      "projectUrl": "https://chanyoung4math.github.io/neurips2026-nvqls/"
     },
     {
       "id": "153309",
@@ -780,7 +824,8 @@ window.NEURIPS_DATA = {
       "end": "13:00",
       "room": "Hall 1–4",
       "board": "S1510",
-      "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/153309"
+      "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/153309",
+      "weekdayEn": "Thursday"
     }
   ],
   "events": [
@@ -800,7 +845,10 @@ window.NEURIPS_DATA = {
       "url": "https://neurips.cc/Conferences/2026/Schedule",
       "description": "선택 Expo 세션. 로봇 foundation model과 3D reasoning 흐름을 살펴봅니다.",
       "format": "Expo",
-      "shortTitle": "3D Robotics Models"
+      "shortTitle": "3D Robotics Models",
+      "titleEn": "Towards Foundational Robotics Models with 3D Reasoning",
+      "shortTitleEn": "3D Robotics Models",
+      "descriptionEn": "Optional Expo session on robotics foundation models and 3D reasoning."
     },
     {
       "timezone": "Australia/Sydney",
@@ -818,7 +866,10 @@ window.NEURIPS_DATA = {
       "url": "https://d-llms.com/neurips26",
       "description": "Diffusion 원리와 빠른 diffusion LLM 중심 튜토리얼. 과학 응용 특화 강연은 아니며 생성모델 기초를 넓히는 선택입니다.",
       "format": "Tutorial",
-      "shortTitle": "Diffusion Models 튜토리얼"
+      "shortTitle": "Diffusion Models 튜토리얼",
+      "titleEn": "The Principles of Diffusion Models: Toward Fast and Scalable Diffusion LLMs",
+      "shortTitleEn": "Diffusion Models Tutorial",
+      "descriptionEn": "A tutorial on diffusion principles and fast diffusion LLMs. It broadens generative-model foundations rather than focusing specifically on scientific applications."
     },
     {
       "timezone": "Australia/Sydney",
@@ -839,7 +890,10 @@ window.NEURIPS_DATA = {
       "categories": [
         "sciml",
         "gmsci"
-      ]
+      ],
+      "titleEn": "Poster Session 1 · PINNs / Structure-Preserving Generation",
+      "shortTitleEn": "Poster 1 · PINNs / Generation",
+      "descriptionEn": "Priorities: Architecture-Embedded Physics Priors S4422 and Per-Loss Adapters S2303. Depending on your interests, add Symplectic Normal Coordinates Flow S2203 or Crystal Diffusion Tree Sampling S1717. The displayed time is a suggested visit window."
     },
     {
       "timezone": "Australia/Sydney",
@@ -859,7 +913,10 @@ window.NEURIPS_DATA = {
       "format": "Oral",
       "paperId": "robotics-phaselora",
       "shortTitle": "PhaseLoRA · Oral",
-      "paperUrl": "https://arxiv.org/abs/2608.15285"
+      "paperUrl": "https://arxiv.org/abs/2608.15285",
+      "titleEn": "PhaseLoRA · VLA Oral",
+      "shortTitleEn": "PhaseLoRA · Oral",
+      "descriptionEn": "PhaseLoRA: Control-Regime-Conditioned Low-Rank Adaptation for Continuous-Action Vision-Language-Action Policies. Covers VLA adapters for different control regimes. Optional, depending on poster preparation."
     },
     {
       "timezone": "Australia/Sydney",
@@ -881,7 +938,11 @@ window.NEURIPS_DATA = {
       "required": true,
       "paperId": "qml-nqsol",
       "pinned": true,
-      "shortTitle": "찬영 · NQSOL #S4215"
+      "shortTitle": "찬영 · NQSOL #S4215",
+      "titleEn": "Chanyoung · Neural Quantum Spectral Operator Learning",
+      "shortTitleEn": "Chanyoung · NQSOL #S4215",
+      "descriptionEn": "Lab presentation: Neural Quantum Spectral Operator Learning for Solving Partial Differential Equations. Poster setup is permitted from 16:30.",
+      "projectUrl": "https://chanyoung4math.github.io/neurips2026-nvqls/"
     },
     {
       "timezone": "Australia/Sydney",
@@ -904,7 +965,10 @@ window.NEURIPS_DATA = {
         "gmsci",
         "sciml",
         "robotics"
-      ]
+      ],
+      "titleEn": "Poster Session 3 · QML / Generative Models / SciML",
+      "shortTitleEn": "Poster 3 · QML / Generation",
+      "descriptionEn": "Priorities: Training-Free Entangler Selection S1209, Energy-Based Operator Learning S2311, and EBMol Spotlight S1711. If time allows, choose Fast-WAM Spotlight S2509, Co-PiLOT S2319, or PICSB S2307. The displayed time is a suggested visit window."
     },
     {
       "timezone": "Australia/Sydney",
@@ -921,7 +985,10 @@ window.NEURIPS_DATA = {
       "room": "TikTok Entertainment Center",
       "url": "https://neurips.cc/Conferences/2026/InvitedSpeakers?location=sydney",
       "description": "과학적 발견을 위한 모델 평가와 실험 선택 관점을 넓히는 초청강연입니다.",
-      "format": "Invited talk"
+      "format": "Invited talk",
+      "titleEn": "To score or not to score · Cheng Soon Ong",
+      "shortTitleEn": "Cheng Soon Ong · Invited Talk",
+      "descriptionEn": "An invited talk offering perspectives on model evaluation and experimental selection for scientific discovery."
     },
     {
       "timezone": "Australia/Sydney",
@@ -942,7 +1009,10 @@ window.NEURIPS_DATA = {
       "categories": [
         "sciml",
         "qml"
-      ]
+      ],
+      "titleEn": "Poster Session 4 · Structure Preservation / Spectral Operators",
+      "shortTitleEn": "Poster 4 · Structure / Operators",
+      "descriptionEn": "Prioritize RHMP Spotlight S4826, Adaptive Multiscale Operator Correction S4524, and Neural Operator-based Curriculum Learning S2302. For more QML, substitute Q-Residual Physics S2409 or VMC Excited States S2201."
     },
     {
       "timezone": "Australia/Sydney",
@@ -963,7 +1033,10 @@ window.NEURIPS_DATA = {
       "board": "S1510",
       "required": true,
       "pinned": true,
-      "shortTitle": "예찬 · CVaR #S1510"
+      "shortTitle": "예찬 · CVaR #S1510",
+      "titleEn": "Yechan · CVaR Deep Optimal Stopping",
+      "shortTitleEn": "Yechan · CVaR #S1510",
+      "descriptionEn": "Visit the lab presentation first. Other options in the same session: SSFM S4212, SBNO S2306, QEC Model Zoo S2311, and PhaseLoRA S2402. Adjust the route within this session without adding separate time blocks."
     },
     {
       "timezone": "Australia/Sydney",
@@ -983,7 +1056,10 @@ window.NEURIPS_DATA = {
       "format": "Oral",
       "paperId": "gm-ssfm",
       "shortTitle": "SSFM · Oral",
-      "paperUrl": "https://www.alextong.net/publication/mccallum-2026-strongstochasticflowmaps/"
+      "paperUrl": "https://www.alextong.net/publication/mccallum-2026-strongstochasticflowmaps/",
+      "titleEn": "Strong Stochastic Flow Maps",
+      "shortTitleEn": "SSFM · Oral",
+      "descriptionEn": "A priority oral connecting pathwise SDE solution maps with molecular sampling in fewer steps."
     },
     {
       "timezone": "Australia/Sydney",
@@ -1003,7 +1079,10 @@ window.NEURIPS_DATA = {
       "format": "Oral",
       "paperId": "sciml-diagno",
       "shortTitle": "DIAGNO · Oral",
-      "paperUrl": "https://arxiv.org/abs/2611.16356"
+      "paperUrl": "https://arxiv.org/abs/2611.16356",
+      "titleEn": "DIAGNO · Diagonal Spherical Neural Operators",
+      "shortTitleEn": "DIAGNO · Oral",
+      "descriptionEn": "DIAGNO: Diagonal Spherical Neural Operators for Heterogeneous Earth Dynamics Modeling. Compare its spherical spectral-space operator design with methods used in the lab."
     },
     {
       "timezone": "Australia/Sydney",
@@ -1023,7 +1102,10 @@ window.NEURIPS_DATA = {
       "format": "Oral",
       "paperId": "sciml-mechanism-aware",
       "shortTitle": "Mechanism-Aware · Oral",
-      "paperUrl": "https://www.mit.edu/~thieli/papers/mechanismaware/"
+      "paperUrl": "https://www.mit.edu/~thieli/papers/mechanismaware/",
+      "titleEn": "Mechanism-Aware Ensemble Conditioning for Data-Limited Emulation of Extreme Events",
+      "shortTitleEn": "Mechanism-Aware · Oral",
+      "descriptionEn": "An approach to emulating extreme events with limited data. An optional oral immediately following DIAGNO in the same room."
     },
     {
       "timezone": "Australia/Sydney",
@@ -1044,7 +1126,10 @@ window.NEURIPS_DATA = {
       "categories": [
         "sciml",
         "qml"
-      ]
+      ],
+      "titleEn": "Poster Session 6 · Post-Hoc UQ for Operator Learning",
+      "shortTitleEn": "Poster 6 · Operator UQ",
+      "descriptionEn": "Prioritize Geometry-Aware Post-Hoc Uncertainty Quantification in Operator Learning S2004. For a broader QML perspective, One More Time: Revisiting Neural Quantum States from a Reinforcement Learning Perspective S2005 is in the same session."
     },
     {
       "timezone": "Australia/Sydney",
@@ -1061,7 +1146,10 @@ window.NEURIPS_DATA = {
       "room": "MR C3.2",
       "url": "https://eethanshi.github.io/stochastic-dynamics-2026/",
       "description": "주최자 프로그램 확인: Anima Anandkumar 09:10–09:45, Zongyi Li 09:45–10:20. 개별 강연 제목은 미공개. Neural operators, SDE/SPDE, 과학 응용을 연결하는 워크숍입니다.",
-      "format": "Workshop"
+      "format": "Workshop",
+      "titleEn": "AI for Stochastic Dynamics · Morning Invited Talks",
+      "shortTitleEn": "Stochastic Dynamics · Invited Talks",
+      "descriptionEn": "Confirmed in the organizer’s program: Anima Anandkumar 09:10–09:45 and Zongyi Li 09:45–10:20. Individual talk titles are not published. The workshop connects neural operators, SDEs/SPDEs, and scientific applications."
     },
     {
       "timezone": "Australia/Sydney",
@@ -1078,7 +1166,10 @@ window.NEURIPS_DATA = {
       "room": "MR C3.2",
       "url": "https://eethanshi.github.io/stochastic-dynamics-2026/",
       "description": "주최자 프로그램에서 확인한 초청강연입니다. 개별 강연 제목은 미공개이며, 이후 RealPDE 합류를 선택할 수 있습니다.",
-      "format": "Workshop"
+      "format": "Workshop",
+      "titleEn": "AI for Stochastic Dynamics · Nikola Kovachki",
+      "shortTitleEn": "Nikola Kovachki · Invited Talk",
+      "descriptionEn": "An invited talk confirmed in the organizer’s program. The individual talk title is not published. Joining RealPDE afterward is an option."
     },
     {
       "timezone": "Australia/Sydney",
@@ -1095,7 +1186,10 @@ window.NEURIPS_DATA = {
       "room": "MR C4.3",
       "url": "https://realpdecompetition.github.io/",
       "description": "공식 세션은 13:00 시작입니다. 13:45는 Kovachki 강연 이후의 추천 합류 시각으로, RealPDE 앞부분은 놓칩니다. 실측 유체 데이터와 sim-to-real 평가에 관심이 있으면 선택합니다.",
-      "format": "Competition"
+      "format": "Competition",
+      "titleEn": "RealPDE Competition · Partial Attendance",
+      "shortTitleEn": "RealPDE Competition",
+      "descriptionEn": "The official session starts at 13:00. The suggested arrival at 13:45 follows Kovachki’s talk and misses the beginning of RealPDE. An option for those interested in measured fluid data and sim-to-real evaluation."
     },
     {
       "timezone": "Australia/Sydney",
@@ -1112,7 +1206,10 @@ window.NEURIPS_DATA = {
       "room": "Grand Ballroom B2–B3",
       "url": "https://www.robot-learning.ml/2026/",
       "description": "Is Physical AI Going Zero-Shot? 오전 초청강연 묶음. 공개 프로그램에 오전·오후 연사 배정이 없어 개별 연사를 확정하지 않았습니다.",
-      "format": "Workshop"
+      "format": "Workshop",
+      "titleEn": "8th Robot Learning Workshop · Invited Talks",
+      "shortTitleEn": "Robot Learning · Invited Talks",
+      "descriptionEn": "Is Physical AI Going Zero-Shot? Morning invited-talk block. Individual speakers are not assigned here because the public program does not specify morning versus afternoon speakers."
     },
     {
       "timezone": "Australia/Sydney",
@@ -1129,7 +1226,10 @@ window.NEURIPS_DATA = {
       "room": "Grand Ballroom B2–B3",
       "url": "https://www.robot-learning.ml/2026/",
       "description": "주최자 프로그램에 공개된 lightning talk 시간입니다.",
-      "format": "Workshop"
+      "format": "Workshop",
+      "titleEn": "8th Robot Learning Workshop · Lightning Talks",
+      "shortTitleEn": "Robot Learning · Lightning Talks",
+      "descriptionEn": "The lightning-talk slot published in the organizer’s program."
     }
   ],
   "notes": {
@@ -1138,5 +1238,12 @@ window.NEURIPS_DATA = {
     "qml": "QML 10선에는 AI-for-Quantum과 양자 알고리즘 인접 분야도 포함하며 카드에 구분했습니다. Poster 표기는 Spotlight 비선정을 뜻하지 않습니다.",
     "robotics": "추가 관심 분야: VLA와 world action model에서 확인한 Oral·Spotlight 2편입니다. 각 분야의 전체 선정 논문을 망라한 목록은 아닙니다."
   },
-  "qmlHighlightNote": "QML 관련 Oral·Spotlight로 검증된 항목을 이번 조사에서 찾지 못했습니다. 해당 선정 논문이 없다는 의미는 아닙니다."
+  "qmlHighlightNote": "QML 관련 Oral·Spotlight로 검증된 항목을 이번 조사에서 찾지 못했습니다. 해당 선정 논문이 없다는 의미는 아닙니다.",
+  "notesEn": {
+    "sciml": "Ten selected papers on neural operators, PINNs, and structure-preserving methods. The Oral & Spotlight tab includes only papers with verified selection evidence.",
+    "gmsci": "Ten papers on generative models for PDEs, molecules, materials, and dynamics. Paris presentations are included for reading only.",
+    "qml": "The QML selection also includes AI-for-Quantum and quantum algorithms, identified on each card. A Poster label does not imply non-selection as a Spotlight.",
+    "robotics": "Additional interests: two verified Oral or Spotlight papers on VLA and world action models. This is not an exhaustive list of selected papers in these fields."
+  },
+  "qmlHighlightNoteEn": "No QML-related Oral or Spotlight selection was verified in this review. This does not mean that no such papers were selected."
 };

@@ -32,11 +32,12 @@
     const slot = paper.oral || paper;
     const oral = Boolean(paper.oral) || paper.sessionType === 'Oral';
     return {
-      id: `paper-${paper.id}`, paperId: paper.id, title: paper.title, category: paper.category,
+      id: `paper-${paper.id}`, paperId: paper.id, title: paper.title, titleEn: paper.title, category: paper.category,
       date: slot.date, start: slot.start, end: oral ? slot.end : clock(Math.min(minute(slot.start) + 20, minute(slot.end))),
       officialStart: slot.start, officialEnd: slot.end, room: slot.room || paper.room,
-      board: oral ? null : paper.board, url: paper.sourceUrl, paperUrl: paper.url,
+      board: oral ? null : paper.board, url: paper.sourceUrl, paperUrl: paper.url, projectUrl: paper.projectUrl,
       description: `${oral ? 'Oral 참석' : '포스터 방문 · 기본 20분 (상세 창에서 변경 가능)'}\n${paper.reason}${paper.note ? '\n' + paper.note : ''}`,
+      descriptionEn: `${oral ? 'Oral presentation' : 'Poster visit · 20 minutes by default (adjustable in the details)'}\n${paper.reasonEn || ''}${paper.noteEn ? '\n' + paper.noteEn : ''}`.trim(),
       editable: !oral, kind: oral ? 'Oral' : 'Poster'
     };
   }
@@ -56,7 +57,10 @@
     const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MLSC//NeurIPS2026//KO', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:MLSC NeurIPS 2026', 'X-WR-TIMEZONE:Australia/Sydney'];
     for (const e of [...events].sort((a,b) => (a.date+a.start).localeCompare(b.date+b.start))) {
-      lines.push('BEGIN:VEVENT', `UID:${e.id}@neurips2026-sciml`, `DTSTAMP:${stamp}`, `DTSTART:${toUTC(e.date,e.start)}`, `DTEND:${toUTC(e.date,e.end)}`, `SUMMARY:${escapeICS(e.title)}`, `LOCATION:${escapeICS([e.room,e.board].filter(Boolean).join(' · '))}`, `DESCRIPTION:${escapeICS(`${e.description || ''}\n공식 세션: ${e.officialStart || e.start}–${e.officialEnd || e.end} AEDT\n${e.url || ''}`)}`, `URL:${e.url || ''}`, 'END:VEVENT');
+      const description = e.descriptionEn ? `EN\n${e.descriptionEn}${e.description ? '\n\nKO\n' + e.description : ''}` : (e.description || '');
+      const sessionLabel = e.descriptionEn ? 'Official session' : '공식 세션';
+      const project = e.projectUrl ? `\nProject: ${e.projectUrl}` : '';
+      lines.push('BEGIN:VEVENT', `UID:${e.id}@neurips2026-sciml`, `DTSTAMP:${stamp}`, `DTSTART:${toUTC(e.date,e.start)}`, `DTEND:${toUTC(e.date,e.end)}`, `SUMMARY:${escapeICS(e.titleEn || e.title)}`, `LOCATION:${escapeICS([e.room,e.board].filter(Boolean).join(' · '))}`, `DESCRIPTION:${escapeICS(`${description}\n${sessionLabel}: ${e.officialStart || e.start}–${e.officialEnd || e.end} AEDT\n${e.url || ''}${project}`)}`, `URL:${e.url || ''}`, 'END:VEVENT');
     }
     lines.push('END:VCALENDAR');
     return lines.map(foldLine).join('\r\n') + '\r\n';
