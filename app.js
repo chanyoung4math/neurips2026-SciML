@@ -69,7 +69,7 @@
       const p = allPapers.find(p => p.id === id);
       if (!p || events.some(e => e.paperId === id)) continue;
       const e = core.paperEvent(p);
-      if (!e) continue;
+      if (!e || e.kind === 'Poster') continue;
       const times = state.times[id];
       if (e.editable && times && validWindow(e, times.start, times.end)) { e.start = times.start; e.end = times.end; }
       events.push(e);
@@ -106,7 +106,7 @@
       label.append(node('span','paper-rank',rank >= 0 ? String(rank + 1).padStart(2,'0') : '+'));
       label.append(link(p.tier === 'Spotlight' ? '★ Spotlight' : p.tier,p.tierSource || p.sourceUrl,`badge ${p.tier.toLowerCase()}`));
       const save = button(state.saved.has(p.id) ? '★' : '☆',`bookmark${state.saved.has(p.id) ? ' saved' : ''}`,() => {
-        state.saved.has(p.id) ? state.saved.delete(p.id) : state.saved.add(p.id); persist(); renderPapers();
+        state.saved.has(p.id) ? state.saved.delete(p.id) : state.saved.add(p.id); persist(); renderPapers(); renderCalendar();
       });
       save.setAttribute('aria-label',`${state.saved.has(p.id) ? 'Unsave' : 'Save'} ${p.title}`); save.setAttribute('aria-pressed',String(state.saved.has(p.id)));
       const heading = node('h3');
@@ -130,7 +130,14 @@
       card.append(meta);
       const links = node('div','paper-links'); links.append(link(p.linkLabel || 'Paper & resources ↗',p.url),link('Official schedule ↗',p.sourceUrl));
       if (p.projectUrl) links.append(link('NVQLS Website ↗',p.projectUrl,'project-link'));
-      if (p.city === 'Sydney') {
+      if (p.city === 'Sydney' && (p.poster || p.sessionType !== 'Oral')) {
+        links.append(button('날짜별 포스터 목록 ↗','',() => {
+          state.saved.add(p.id); state.day=(p.poster || p).date;
+          persist(); renderCalendar(); renderPapers();
+          $('#daily-posters').scrollIntoView({block:'start'});
+        }));
+      }
+      if (p.city === 'Sydney' && (p.oral || p.sessionType === 'Oral')) {
         const existing = getEvents().find(e => e.paperId === p.id);
         links.append(button(existing ? 'View in schedule ↗' : '+ Add to schedule','',() => {
           const current = getEvents().find(e => e.paperId === p.id);
@@ -165,7 +172,7 @@
     let conflicts = 0;
     dates.forEach((date,index) => {
       const day = node('div',`day-column${state.day === date ? ' selected' : ''}`); day.dataset.date = date;
-      const header = node('div','day-head',weekdays[index]); header.append(node('strong','',`DEC ${Number(date.slice(8))}`));
+      const header = button(weekdays[index],'day-head',() => {state.day=date; renderCalendar();}); header.setAttribute('aria-label',`Select ${dateLabel(date)}`); header.append(node('strong','',`DEC ${Number(date.slice(8))}`));
       const body = node('div','day-body'); body.style.height = `${scale.height}px`;
       for(let h=8;h<=23;h++) {const line=node('div','hour-line');line.style.top=`${scale.position(h*60)}px`;body.append(line);}
       const laidOut = core.layoutEvents(events.filter(e => e.date === date));
@@ -193,8 +200,40 @@
       const row = button('','agenda-event',() => openEvent(event));
       row.append(node('span','agenda-time',`${event.start}–${event.end}`),node('span','agenda-title',eventTitle(event)),node('span','agenda-room',event.room));
       agenda.append(row);
+      if(event.links?.length) {
+        const choices=node('div','agenda-source-links');
+        event.links.forEach(item=>choices.append(link(item.label,item.url)));
+        agenda.append(choices);
+      }
     }
-    $('#conflicts').textContent = conflicts ? `${conflicts} events have overlapping times and are shown side by side. Adjust individually added poster visits in their details.` : '';
+    renderDailyPosters();
+    $('#conflicts').textContent = conflicts ? `${conflicts} events have overlapping times and are shown side by side. Choose between the overlapping candidates in their details.` : '';
+  }
+  function renderDailyPosters() {
+    let panel=$('#daily-posters');
+    if(!panel) {panel=node('section','daily-posters');panel.id='daily-posters';$('#agenda').after(panel);}
+    panel.replaceChildren();
+    const candidates=core.posterCandidates([...data.papers,...allPapers.filter(p=>state.saved.has(p.id)||state.added.includes(p.id))],state.day);
+    if(!candidates.length) {panel.hidden=true;return;}
+    panel.hidden=false;
+    panel.append(node('h3','',`${dateLabel(state.day)} · 관심 포스터 후보`),node('p','muted','기존 추천 및 저장한 논문 · 한 편당 20–30분. 전부 참석하는 일정이 아니며, 개별 방문 블록은 시간표에 추가하지 않습니다.'));
+    const windows=[...new Set(candidates.map(p=>p.start+'–'+p.end))];
+    for(const window of windows) {
+      const group=node('div','poster-group');group.append(node('h4','',window+' AEDT'));
+      const papers=candidates.filter(p=>p.start+'–'+p.end===window);
+      const own=data.events.find(e=>e.date===state.day && e.pinned && e.start< papers[0].end && e.end>papers[0].start);
+      if(own) group.append(node('p','fineprint','본인·연구실 발표와 겹치는 시간입니다. 다른 논문은 방문 가능 여부를 따로 판단하세요.'));
+      const list=node('ul','poster-candidate-list');
+      for(const paper of papers) {
+        const item=node('li');
+        if(paper.posterUrl) item.append(link(paper.title,paper.posterUrl));
+        else item.append(node('span','',paper.title+' · 공식 포스터 URL 확인 필요'));
+        const presenter=data.events.some(e=>e.date===state.day && e.pinned && e.paperId===paper.id);
+        item.append(node('span','poster-candidate-meta',`${categories[paper.category] || paper.category}${paper.board ? ' · #'+paper.board : ''} · ${presenter ? '본인 발표' : '20–30분 / 편'}`));
+        list.append(item);
+      }
+      group.append(list);panel.append(group);
+    }
   }
   function openEvent(e) {
     if (!e) return;
@@ -204,6 +243,7 @@
     if (e.titleEn && e.titleEn !== e.title) { const original = node('p','detail-original',e.title); original.lang='ko'; detail.append(original); }
     if (e.description || e.descriptionEn) detail.append(bilingual(e.descriptionEn,e.description,'event-descriptions'));
     const links = node('div','dialog-buttons'); if (e.url) links.append(link(e.sourceLabel || (e.personal ? 'Map / details ↗' : 'Schedule source ↗'),e.url));
+    (e.links || []).forEach(item=>links.append(link(item.label,item.url)));
     if (e.urlStatus) detail.append(node('p','fineprint',e.urlStatus));
     if (e.paperUrl) links.append(link('Paper & resources ↗',e.paperUrl));
     if (e.projectUrl) links.append(link('NVQLS Website ↗',e.projectUrl,'project-link'));

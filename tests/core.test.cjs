@@ -188,3 +188,23 @@ test('expanded time positions are aligned across days and reserve space for shor
   for(let m=480;m<=1380;m++){assert.ok(scale.position(m)>previous);previous=scale.position(m);}
   for(const e of data.events) assert.ok(scale.position(core.minute(e.end))-scale.position(core.minute(e.start))>=128,e.id);
 });
+
+test('date-specific poster candidates exclude oral-only slots and preserve poster links', () => {
+  const papers=[...data.papers,...data.highlights];
+  const morning=core.posterCandidates(papers,'2026-12-08').filter(p=>p.start==='10:00');
+  assert.equal(morning.length,4);
+  assert.ok(morning.every(p=>p.posterUrl.startsWith('https://neurips.cc/')));
+  assert.ok(!core.posterCandidates(papers,'2026-12-08').some(p=>p.id==='robotics-phaselora'));
+  const synthetic={...basePaper,id:'oral-with-poster',sessionType:'Oral',poster:{date:'2026-12-09',start:'17:00',end:'20:00',board:'S9'}};
+  const result=core.posterCandidates([synthetic,synthetic],'2026-12-09');
+  assert.equal(result.length,1);assert.equal(result[0].start,'17:00');assert.equal(result[0].board,'S9');
+});
+
+test('undecided tutorials and orals retain both official choices without replacing own poster', () => {
+  const monday=data.events.find(e=>e.id==='evt-1207-choice');
+  assert.deepEqual(monday.links.map(l=>l.url.split('/').pop()),['137742','137740']);
+  const tuesday=data.events.find(e=>e.id==='evt-1208-oral-choice');
+  assert.deepEqual(tuesday.links.map(l=>l.url.split('/').pop()),['176397','176398']);
+  assert.equal(tuesday.end,'16:20');assert.equal(tuesday.officialEnd,'17:00');
+  assert.equal(data.events.find(e=>e.id==='evt-1208-chanyoung').pinned,true);
+});

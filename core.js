@@ -59,11 +59,20 @@
     for (const e of [...events].sort((a,b) => (a.date+a.start).localeCompare(b.date+b.start))) {
       const description = e.descriptionEn ? `EN\n${e.descriptionEn}${e.description ? '\n\nKO\n' + e.description : ''}` : (e.description || '');
       const sessionLabel = e.personal ? 'Personal plan / 개인 일정' : (e.descriptionEn ? 'Official session' : '공식 세션');
-      const project = e.projectUrl ? `\nProject: ${e.projectUrl}` : '';
+      const project = (e.projectUrl ? `\nProject: ${e.projectUrl}` : '') + (e.links || []).map(item=>`\n${item.label}: ${item.url}`).join('');
       lines.push('BEGIN:VEVENT', `UID:${e.id}@neurips2026-sciml`, `DTSTAMP:${stamp}`, `DTSTART:${toUTC(e.date,e.start)}`, `DTEND:${toUTC(e.date,e.end)}`, `SUMMARY:${escapeICS(e.titleEn || e.title)}`, `LOCATION:${escapeICS([e.room,e.board].filter(Boolean).join(' · '))}`, `DESCRIPTION:${escapeICS(`${description}\n${sessionLabel}: ${e.officialStart || e.start}–${e.officialEnd || e.end} AEDT\n${e.url || ''}${project}`)}`, `URL:${e.url || ''}`, 'END:VEVENT');
     }
     lines.push('END:VCALENDAR');
     return lines.map(foldLine).join('\r\n') + '\r\n';
+  }
+  function posterCandidates(papers, date) {
+    const seen=new Set();
+    return papers.flatMap(p=>{
+      const slot=p.poster || (p.sessionType==='Oral' ? null : p);
+      if(p.city!=='Sydney' || !slot || slot.date!==date || seen.has(p.id)) return [];
+      seen.add(p.id);
+      return [{...p, date:slot.date, start:slot.start, end:slot.end, board:slot.board || p.board, room:slot.room || p.room}];
+    }).sort((a,b)=>a.start.localeCompare(b.start) || a.title.localeCompare(b.title));
   }
   function fillRestGaps(events, dates) {
     const result = [];
@@ -100,6 +109,6 @@
     };
     return {position,height:offsets[offsets.length-1]};
   }
-  root.NeuripsCore = { minute, clock, layoutEvents, paperEvent, makeICS, toUTC, fillRestGaps, timeScale };
+  root.NeuripsCore = { minute, clock, layoutEvents, paperEvent, makeICS, toUTC, fillRestGaps, timeScale, posterCandidates };
 })(typeof window === 'undefined' ? globalThis : window);
 
