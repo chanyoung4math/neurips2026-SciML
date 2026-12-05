@@ -4,7 +4,7 @@
   const core = window.NeuripsCore;
   const $ = selector => document.querySelector(selector);
   const $$ = selector => [...document.querySelectorAll(selector)];
-  const categories = { sciml: 'SciML', gmsci: 'Generative Models for Science', qml: 'Quantum ML', robotics: 'Robotics · VLA', lab: 'Our lab', agents: 'Agents · Systems', rest: '휴식', meal: '식사', study: '공부', logistics: '등록' };
+  const categories = { sciml: 'SciML', gmsci: 'Generative Models for Science', qml: 'Quantum ML', robotics: 'Robotics · VLA', lab: 'Our lab', agents: 'Agents · Systems', rest: '휴식', meal: '식사', study: '공부', logistics: '등록', social: '관심 행사' };
   const dates = Array.from({ length: 7 }, (_, i) => `2026-12-${String(i + 6).padStart(2, '0')}`);
   const weekdays = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
   const key = 'mlsc-neurips2026-v1';
@@ -172,7 +172,7 @@
       conflicts += laidOut.filter(e => e.lanes > 1).length;
       laidOut.forEach(e => {
         const duration = core.minute(e.end) - core.minute(e.start);
-        const block = button('',`event ${e.category}${duration <= 20 ? ' short' : ''}`,() => openEvent(e));
+        const block = button('',`event ${e.category}${e.tentative ? ' tentative' : ''}${duration <= 20 ? ' short' : ''}`,() => openEvent(e));
         block.style.top = `${scale.position(core.minute(e.start))}px`;
         block.style.height = `${scale.position(core.minute(e.end)) - scale.position(core.minute(e.start)) - 3}px`;
         block.style.left = `calc(${e.lane * 100/e.lanes}% + 3px)`;
