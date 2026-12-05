@@ -1296,7 +1296,13 @@ window.NEURIPS_DATA = {
       "officialEnd": "10:00",
       "url": "https://neurips.cc/virtual/2026/invited-talk/178413",
       "description": "Tie-Yan Liu. 실제 산업 경험을 반복적인 학습으로 연결하는 문제. 공개 학습 파이프라인, 에이전트 R&D, 과학 특화 모델과 자율 실험실, 산업 협력 기반을 연결한다. 초청강연 후 Poster Session 1로 이동.",
-      "format": "Invited talk"
+      "format": "Invited talk",
+      "speakers": [
+        {
+          "name": "Tie-Yan Liu",
+          "affiliation": null
+        }
+      ]
     },
     {
       "timezone": "Australia/Sydney",
@@ -1322,7 +1328,12 @@ window.NEURIPS_DATA = {
       "shortTitleEn": "Sydney Poster Session 1",
       "descriptionEn": "See the linked poster titles directly below this session in the daily agenda.",
       "shortTitle": "Sydney Poster Session 1",
-      "sessionUrl": "https://neurips.cc/virtual/2026/session/137645"
+      "sessionUrl": "https://neurips.cc/virtual/2026/session/137645",
+      "posterSelection": {
+        "status": "pending",
+        "mustSee": [],
+        "backup": []
+      }
     },
     {
       "id": "evt-1208-lunch",
@@ -1416,7 +1427,12 @@ window.NEURIPS_DATA = {
           "url": "https://neurips.cc/virtual/2026/session/137646"
         }
       ],
-      "sessionUrl": "https://neurips.cc/virtual/2026/session/137646"
+      "sessionUrl": "https://neurips.cc/virtual/2026/session/137646",
+      "posterSelection": {
+        "status": "pending",
+        "mustSee": [],
+        "backup": []
+      }
     },
     {
       "id": "evt-1208-dinner",
@@ -1433,6 +1449,32 @@ window.NEURIPS_DATA = {
       "officialEnd": "21:00",
       "personal": true,
       "description": ""
+    },
+    {
+      "id": "evt-1209-singh",
+      "title": "The Better AIngels of our Future",
+      "titleEn": "The Better AIngels of our Future",
+      "category": "agents",
+      "format": "Invited talk",
+      "date": "2026-12-09",
+      "start": "09:00",
+      "end": "10:00",
+      "officialStart": "09:00",
+      "officialEnd": "10:00",
+      "room": "방 확인 필요",
+      "city": "Sydney",
+      "timezone": "Australia/Sydney",
+      "url": "https://neurips.cc/virtual/2026/invited-talk/178415",
+      "sourceUrl": "https://neurips.cc/virtual/2026/invited-talk/178415",
+      "speakers": [
+        {
+          "name": "Satinder Singh",
+          "affiliation": "Google DeepMind & University of Michigan",
+          "sourceUrl": "https://neurips.cc/virtual/2026/invited-talk/178415"
+        }
+      ],
+      "description": "Satinder Singh은 보상 설계와 장기적 결과를 고려하는 RL을 정렬의 해법으로 제시합니다. 인간이 설계한 보상, 인간을 포함하는 local-world model, 계획을 결합하는 연구 방향을 논하는 입장 발표입니다. Richard Lewis와의 공동 position paper 기반입니다.",
+      "descriptionEn": "A position talk arguing for reinforcement learning and carefully designed rewards as a route to alignment, with long-term consequences and planning through local-world models that include humans. Based on joint work with Richard Lewis."
     },
     {
       "timezone": "Australia/Sydney",
@@ -1459,7 +1501,12 @@ window.NEURIPS_DATA = {
       "titleEn": "Sydney Poster Session 3",
       "shortTitleEn": "Sydney Poster Session 3",
       "descriptionEn": "See the linked poster titles directly below this session in the daily agenda.",
-      "sessionUrl": "https://neurips.cc/virtual/2026/session/137647"
+      "sessionUrl": "https://neurips.cc/virtual/2026/session/137647",
+      "posterSelection": {
+        "status": "pending",
+        "mustSee": [],
+        "backup": []
+      }
     },
     {
       "timezone": "Australia/Sydney",
@@ -1479,7 +1526,15 @@ window.NEURIPS_DATA = {
       "format": "Invited talk",
       "titleEn": "To score or not to score",
       "shortTitleEn": "Cheng Soon Ong · Invited Talk",
-      "descriptionEn": "Cheng Soon Ong discusses scoring in bandit-based adaptive experimental design for scientific discovery, empirical validation across disciplines, and the limits of reducing diverse human experiences to a single scalar score."
+      "descriptionEn": "Cheng Soon Ong discusses scoring in bandit-based adaptive experimental design for scientific discovery, empirical validation across disciplines, and the limits of reducing diverse human experiences to a single scalar score.",
+      "speakers": [
+        {
+          "name": "Cheng Soon Ong",
+          "affiliation": "CSIRO · Australian National University",
+          "affiliationNote": "CSIRO Science Director; ANU Adjunct Professor",
+          "sourceUrl": "https://neurips.cc/virtual/2026/invited-talk/178416"
+        }
+      ]
     },
     {
       "id": "evt-1209-orals2b",
@@ -1488,8 +1543,8 @@ window.NEURIPS_DATA = {
       "category": "robotics",
       "format": "Oral",
       "date": "2026-12-09",
-      "start": "15:30",
-      "end": "17:00",
+      "start": "15:45",
+      "end": "16:30",
       "officialStart": "15:30",
       "officialEnd": "17:00",
       "room": "Darling Harbour Theatre",
@@ -1497,9 +1552,9 @@ window.NEURIPS_DATA = {
       "timezone": "Australia/Sydney",
       "url": "https://neurips.cc/virtual/2026/session/176402",
       "sourceUrl": "https://neurips.cc/virtual/2026/session/176402",
-      "tentative": true,
-      "description": "관심 후보 · 개별 발표의 우선순위는 아직 선택 전입니다. 제공된 세션 날짜는 12월 9일 수요일입니다. 동물 3D 복원, 분류학적 OU prior를 통한 미관측 종 일반화, 자기지도 3D 행동 표현, 반복형 transformer, 인간의 사회적 지각과 표현 정렬을 다룹니다. 세션은 17:00까지이며 제공된 마지막 발표는 16:45에 끝납니다. 이후 구성은 확인 필요입니다.",
-      "descriptionEn": "Interest candidate; individual talk priorities remain undecided. The supplied schedule is Wednesday, 9 December. The five listed talks end at 16:45; the session is listed until 17:00. The remaining segment is unspecified.",
+      "tentative": false,
+      "description": "15:45–16:30 참석: Beyond Family Labels → BEAST3D → Déjà View. 전체 세션은 15:30–17:00이며, 앞뒤 발표는 전체 세션 목록에서 확인할 수 있습니다.",
+      "descriptionEn": "Selected visit: 15:45–16:30, covering Beyond Family Labels, BEAST3D, and Déjà View. The full session runs 15:30–17:00.",
       "parentSession": {
         "title": "Orals 2B 3D Reconstruction & Behavior Understanding",
         "url": "https://neurips.cc/virtual/2026/session/176402",
@@ -1583,7 +1638,12 @@ window.NEURIPS_DATA = {
       "titleEn": "Sydney Poster Session 4",
       "shortTitleEn": "Sydney Poster Session 4",
       "descriptionEn": "See the linked poster titles directly below this session in the daily agenda.",
-      "sessionUrl": "https://neurips.cc/virtual/2026/session/137648"
+      "sessionUrl": "https://neurips.cc/virtual/2026/session/137648",
+      "posterSelection": {
+        "status": "pending",
+        "mustSee": [],
+        "backup": []
+      }
     },
     {
       "timezone": "Australia/Sydney",
@@ -1608,7 +1668,12 @@ window.NEURIPS_DATA = {
       "titleEn": "Sydney Poster Session 5",
       "shortTitleEn": "Sydney Poster Session 5",
       "descriptionEn": "Visit Yechan at S1510 first. Weather and ocean picks: Tyche S4524, Njord S1718, PhysMetrics.Weather S1719, EO-WM S3008. SBNO S2306 and SSFM S4212 are also in this session.",
-      "urlStatus": "공식 세션 URL 확인 필요"
+      "urlStatus": "공식 세션 URL 확인 필요",
+      "posterSelection": {
+        "status": "pending",
+        "mustSee": [],
+        "backup": []
+      }
     },
     {
       "timezone": "Australia/Sydney",
@@ -1734,7 +1799,12 @@ window.NEURIPS_DATA = {
       "titleEn": "Sydney Poster Session 6",
       "shortTitleEn": "Sydney Poster Session 6",
       "descriptionEn": "See the linked poster titles directly below this session in the daily agenda.",
-      "urlStatus": "공식 세션 URL 확인 필요"
+      "urlStatus": "공식 세션 URL 확인 필요",
+      "posterSelection": {
+        "status": "pending",
+        "mustSee": [],
+        "backup": []
+      }
     },
     {
       "id": "evt-1210-koalas",
@@ -1978,5 +2048,16 @@ window.NEURIPS_DATA = {
       "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     }
   ],
-  "scheduleUpdatedAt": "2026-12-05"
+  "scheduleUpdatedAt": "2026-12-05",
+  "itineraryReview": {
+    "status": "pending",
+    "mode": "batch",
+    "note": "후보 목록 정리가 끝나면 참석 여부를 사용자에게 한 번에 확인한다. 개별 후보를 자동 확정하지 않는다.",
+    "posterSelection": {
+      "mustSeeCount": 4,
+      "backupCount": 2,
+      "minutesPerPoster": "20–30",
+      "requiresUserConfirmation": true
+    }
+  }
 };

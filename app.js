@@ -46,6 +46,10 @@
     return content;
   }
   const eventTitle = event => event.titleEn || event.title;
+  const displayEventTitle = event => eventTitle(event) + (event.posterSelection?.status==='pending' ? ' (확정 필요)' : '');
+  function speakerText(event) {
+    return (event.speakers || []).map(s=>`${s.name} · ${s.affiliation || '(소속?)'}${s.affiliationNote ? ' · '+s.affiliationNote : ''}`).join(' / ');
+  }
   function link(label, url, className) {
     const el = node('a', className, label);
     try { const u = new URL(url); el.href = u.protocol === 'https:' ? u.href : '#'; } catch (_) { el.href = '#'; }
@@ -199,10 +203,11 @@
     if (!selectedEvents.length) agenda.append(node('p','muted','No sessions are selected for this day.'));
     for (const event of selectedEvents) {
       const row = node('div','agenda-event');
-      const title = event.sessionUrl || event.url ? link(eventTitle(event),event.sessionUrl || event.url,'agenda-title') : node('span','agenda-title',eventTitle(event));
+      const title = event.sessionUrl || event.url ? link(displayEventTitle(event),event.sessionUrl || event.url,'agenda-title') : node('span','agenda-title',displayEventTitle(event));
       title.addEventListener('click',ev=>ev.stopPropagation());
       row.append(node('span','agenda-time',`${event.start}–${event.end}`),title,node('span','agenda-room',event.room));
       row.append(button('상세','agenda-details',()=>openEvent(event)));
+      if(event.speakers?.length) row.append(node('p','agenda-speakers',speakerText(event)));
       agenda.append(row);
       if(event.urlStatus) agenda.append(node('p','fineprint',event.urlStatus));
       if(event.links?.length) {
@@ -236,8 +241,9 @@
     if(event.format !== 'Poster') return;
     const candidates=core.posterCandidates([...data.papers,...allPapers.filter(p=>state.saved.has(p.id)||state.added.includes(p.id))],state.day);
     const papers=candidates.filter(p=>p.start===(event.officialStart||event.start) && p.end===(event.officialEnd||event.end));
-    if(!papers.length) return;
     const group=node('div','agenda-poster-items');
+    if(event.posterSelection?.status==='pending') group.append(node('p','fineprint','꼭 볼 4편 + 후보 2편 · 선정 및 일괄 검토 후 확정 필요'));
+    if(!papers.length) group.append(node('p','fineprint','논문 목록 선정 전')); 
     if(event.pinned) group.append(node('p','fineprint','본인·연구실 발표 시간입니다. 아래 목록은 관심 후보이며 다른 포스터 방문은 별도 판단이 필요합니다.'));
     const list=node('ul','poster-candidate-list');
     for(const paper of papers) {
@@ -254,7 +260,9 @@
     if (!e) return;
     if (state.day !== e.date) { state.day = e.date; renderCalendar(); }
     const detail = $('#event-detail'); detail.replaceChildren();
-    detail.append(node('div','detail-kind',`${categories[e.category]} · ${dateLabel(e.date)} · AEDT`),node('h3','',eventTitle(e)),node('p','',`Your visit ${e.start}–${e.end}\n${e.personal ? 'Personal plan · 개인 일정' : `Official session ${e.officialStart || e.start}–${e.officialEnd || e.end}`}\n${[e.room,e.board && '#' + e.board].filter(Boolean).join(' · ')}`));
+    detail.append(node('div','detail-kind',`${categories[e.category]} · ${dateLabel(e.date)} · AEDT`),node('h3','',displayEventTitle(e)),node('p','',`Your visit ${e.start}–${e.end}\n${e.personal ? 'Personal plan · 개인 일정' : `Official session ${e.officialStart || e.start}–${e.officialEnd || e.end}`}\n${[e.room,e.board && '#' + e.board].filter(Boolean).join(' · ')}`));
+    if(e.speakers?.length) detail.append(node('p','speaker-affiliations',speakerText(e)));
+    if(e.posterSelection?.status==='pending') detail.append(node('p','fineprint','포스터 관람 목록: 꼭 볼 4편 + 후보 2편 선정 후, 다른 미확정 일정과 함께 사용자에게 일괄 확인합니다. 발표 일정의 확정 여부와는 별개입니다.'));
     if (e.titleEn && e.titleEn !== e.title) { const original = node('p','detail-original',e.title); original.lang='ko'; detail.append(original); }
     if (e.description || e.descriptionEn) detail.append(bilingual(e.descriptionEn,e.description,'event-descriptions'));
     if(e.parentSession) {
@@ -264,7 +272,7 @@
       for(const talk of session.talks) {
         const item=node('li');
         if(talk.start && talk.end) item.append(node('span','poster-candidate-meta',`${talk.start}–${talk.end} AEDT`));
-        item.append(talk.url ? link(talk.title,talk.url) : node('span','',talk.title+' · 공식 URL 확인 필요'),node('span','poster-candidate-meta',talk.authors));talks.append(item);
+        item.append(talk.url ? link(talk.title,talk.url) : node('span','',talk.title+' · 공식 URL 확인 필요'),node('span','poster-candidate-meta',(talk.authors || '') + ' · 저자별 소속: ' + (talk.affiliations || '(소속?)')));talks.append(item);
       }
       detail.append(talks,node('p','fineprint','전달받은 발표 목록입니다. 개별 시간이 확인되지 않은 발표는 참석 블록을 추가하지 않았습니다.'));
     }

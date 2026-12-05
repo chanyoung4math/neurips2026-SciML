@@ -489,3 +489,6 @@ a.agenda-title { text-decoration:underline; text-underline-offset:4px; }
 #calendar .event, #calendar .event.short { min-height:0; padding:1px 3px; gap:0; }
 #calendar .event strong, #calendar .event.short strong { font-size:var(--block-font,28px); line-height:1.05; }
 .timetable-heading { margin:24px 0 16px; }
+
+.agenda-speakers { grid-column:2 / -1; margin:0; color:var(--muted); font-size:16px; }
+@media(max-width:700px) { .agenda-speakers { grid-column:1 / -1; } }
