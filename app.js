@@ -244,13 +244,18 @@
     const group=node('div','agenda-poster-items');
     if(event.posterSelection?.status==='pending') group.append(node('p','fineprint','꼭 볼 4편 + 후보 2편 · 선정 및 일괄 검토 후 확정 필요'));
     if(!papers.length) group.append(node('p','fineprint','논문 목록 선정 전')); 
-    if(event.pinned) group.append(node('p','fineprint','본인·연구실 발표 시간입니다. 아래 목록은 관심 후보이며 다른 포스터 방문은 별도 판단이 필요합니다.'));
+    if(event.attendanceRole==='presenter') group.append(node('p','fineprint','본인 발표 시간입니다. 본인 포스터를 지키며, 아래 다른 논문은 참고 후보입니다.'));
+    if(event.attendanceRole==='visitor' && event.preserveLabReference) {
+      group.append(node('p','fineprint','다른 포스터 관람 가능 · 연구실 동료 발표 정보는 참고용으로 유지합니다.'));
+      const lab=data.lab.find(p=>p.url===event.url);
+      if(lab) group.append(link(lab.title,lab.url),node('span','poster-candidate-meta',`${lab.author} · ${lab.start}–${lab.end} · #${lab.board}`));
+    }
     const list=node('ul','poster-candidate-list');
     for(const paper of papers) {
       const item=node('li');
       if(paper.posterUrl) item.append(link(paper.title,paper.posterUrl));
       else item.append(node('span','',paper.title+' · 공식 포스터 URL 확인 필요'));
-      const presenter=event.pinned && event.paperId===paper.id;
+      const presenter=event.attendanceRole==='presenter' && event.paperId===paper.id;
       item.append(node('span','poster-candidate-meta',`${paper.board ? '#'+paper.board+' · ' : ''}${presenter ? '본인 발표' : '20–30분 / 편'}`));
       list.append(item);
     }

@@ -143,7 +143,7 @@ test('the default itinerary stays inside the official Sydney event windows witho
   }
 });
 
-test('both lab presentations are pinned at their full verified slots', () => {
+test('lab references retain full slots while only the personal presentation requires attendance', () => {
   const expected = {
     '152295': ['2026-12-08', '17:00', '20:00', 'S4215'],
     '153309': ['2026-12-10', '10:00', '13:00', 'S1510']
@@ -155,7 +155,8 @@ test('both lab presentations are pinned at their full verified slots', () => {
     assert.deepEqual([lab.date, lab.start, lab.end, lab.board], expected[lab.id]);
     const event = pinned.find(e => e.url === lab.url);
     assert.ok(event, `${lab.name} is missing from the default itinerary`);
-    assert.equal(event.required, true);
+    assert.equal(event.required, lab.id === '152295');
+    assert.equal(event.attendanceRole, lab.id === '152295' ? 'presenter' : 'visitor');
     assert.equal(event.category, 'lab');
     assert.deepEqual([event.date, event.start, event.end, event.board], expected[lab.id]);
   }

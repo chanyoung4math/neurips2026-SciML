@@ -1434,7 +1434,8 @@ window.NEURIPS_DATA = {
         "mustSee": [],
         "backup": []
       },
-      "attendanceIntent": "attend"
+      "attendanceIntent": "attend",
+      "attendanceRole": "presenter"
     },
     {
       "id": "evt-1208-dinner",
@@ -1663,22 +1664,34 @@ window.NEURIPS_DATA = {
       "officialEnd": "13:00",
       "room": "Hall 1–4",
       "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/153309",
-      "description": "예찬 발표 S1510을 우선 방문합니다. 기상·해양 추천: Tyche S4524, Njord S1718, PhysMetrics.Weather S1719, EO-WM S3008. 같은 세션의 SBNO S2306, SSFM S4212도 선택할 수 있습니다.",
+      "description": "연구실 동료 발표 정보는 제목·시간·위치를 그대로 유지합니다. 이 시간에는 다른 포스터를 자유롭게 관람할 수 있습니다. 방문할 논문 목록은 일괄 검토 후 확정합니다.",
       "format": "Poster",
       "board": "S1510",
-      "required": true,
+      "required": false,
       "pinned": true,
       "shortTitle": "예찬 · CVaR #S1510",
       "titleEn": "Sydney Poster Session 5",
       "shortTitleEn": "Sydney Poster Session 5",
-      "descriptionEn": "Visit Yechan at S1510 first. Weather and ocean picks: Tyche S4524, Njord S1718, PhysMetrics.Weather S1719, EO-WM S3008. SBNO S2306 and SSFM S4212 are also in this session.",
+      "descriptionEn": "Keep the lab colleague’s presentation title, time and location for reference. You may visit other posters during this session; the visit list remains pending batch review.",
       "posterSelection": {
         "status": "pending",
         "mustSee": [],
         "backup": []
       },
       "attendanceIntent": "attend",
-      "sessionUrl": "https://neurips.cc/virtual/2026/session/137649"
+      "sessionUrl": "https://neurips.cc/virtual/2026/session/137649",
+      "attendanceRole": "visitor",
+      "preserveLabReference": true,
+      "links": [
+        {
+          "label": "참고 · Impossibility of Distribution-Free Predictive Inference for Individual Treatment Effects · Oral",
+          "url": "https://neurips.cc/virtual/2026/oral/149452"
+        },
+        {
+          "label": "참고 · Impossibility of Distribution-Free Predictive Inference for Individual Treatment Effects · Poster",
+          "url": "https://neurips.cc/virtual/2026/poster/149451"
+        }
+      ]
     },
     {
       "id": "evt-1210-award",
@@ -2127,7 +2140,7 @@ window.NEURIPS_DATA = {
     "posterSessionAttendance": {
       "target": "all-six",
       "status": "planned",
-      "timingReview": "본인·연구실 발표 및 목요일 외부 행사와의 시간 배분은 일괄 확인 필요"
+      "timingReview": "관람 시간은 일괄 확정 때 조정한다. 본인 발표 12/8 17–20시는 유지한다. 연구실 동료 발표 시간에는 다른 포스터를 관람할 수 있으며 동료 발표 제목·시간·위치 정보는 유지한다."
     },
     "posterBackupCountDecision": "팁은 4+4. 실제 선정 기준을 기존 4+2에서 변경할지는 사용자 답변 대기.",
     "thursdayOralChoice": {
@@ -2173,11 +2186,24 @@ window.NEURIPS_DATA = {
             "Mechanism-Aware Ensemble Conditioning"
           ]
         }
-      ]
+      ],
+      "causalInferencePriority": "낮음: 인과추론 자체에 큰 관심은 없음. ITE 발표를 위해 추천 동선을 변경하지 않음. Oral/Poster 링크는 참고용으로 보존."
     }
   },
   "conferenceTips": [
     "학회 참석 일주일 전, 듣고 싶은 Oral과 Invited Talk을 정한다.",
     "각 포스터 세션마다 꼭 들을 4편과 제목이 관심 가는 후보 4편을 알아둔다."
+  ],
+  "referencePapers": [
+    {
+      "title": "Impossibility of Distribution-Free Predictive Inference for Individual Treatment Effects",
+      "authors": "Chongguang Tao · Zheng Zhou · Yuhong Yang",
+      "oralUrl": "https://neurips.cc/virtual/2026/oral/149452",
+      "posterUrl": "https://neurips.cc/virtual/2026/poster/149451",
+      "sessionUrl": "https://neurips.cc/virtual/2026/session/137649",
+      "date": "2026-12-10",
+      "priority": "reference-only",
+      "affiliation": null
+    }
   ]
 };
