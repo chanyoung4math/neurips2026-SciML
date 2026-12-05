@@ -97,11 +97,18 @@
     }
     return result;
   }
-  function timeScale() {
+  function timeScale(events, hourHeight = 140) {
     // Every minute has the same height, independent of event boundaries or day.
-    const pixelsPerMinute = 8;
+    const pixelsPerMinute = hourHeight / 60;
     return {position: m => (m - 480) * pixelsPerMinute, height: 900 * pixelsPerMinute};
   }
-  root.NeuripsCore = { minute, clock, layoutEvents, paperEvent, makeICS, toUTC, fillRestGaps, timeScale, posterCandidates };
+  function calendarLabel(event) {
+    const format=event.format || event.kind;
+    const labels={'Expo Talk Panel':'Panel','Expo Demonstration':'Demo','Expo Workshop':'Workshop','Invited talk':'Invited Talk','Break':'간식'};
+    if(format) return labels[format] || format;
+    if(event.category==='social') return 'Event';
+    return (event.titleEn || event.title).split(' · ')[0];
+  }
+  root.NeuripsCore = { minute, clock, layoutEvents, paperEvent, makeICS, toUTC, fillRestGaps, timeScale, calendarLabel, posterCandidates };
 })(typeof window === 'undefined' ? globalThis : window);
 

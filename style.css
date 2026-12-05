@@ -484,3 +484,8 @@ a.agenda-title { text-decoration:underline; text-underline-offset:4px; }
 .agenda-poster-items { grid-column:2 / -1; min-width:0; }
 .agenda-poster-items .poster-candidate-list { margin:0; }
 @media(max-width:700px) { .agenda-poster-items { grid-column:1 / -1; } }
+
+/* Compact, proportional timetable. Full titles live in the daily agenda. */
+#calendar .event, #calendar .event.short { min-height:0; padding:1px 3px; gap:0; }
+#calendar .event strong, #calendar .event.short strong { font-size:var(--block-font,28px); line-height:1.05; }
+.timetable-heading { margin:24px 0 16px; }

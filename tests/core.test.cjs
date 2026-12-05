@@ -187,8 +187,8 @@ test('every hour has equal height and all event durations use the same scale', (
   let previous=-1;
   for(let m=480;m<=1380;m++){assert.ok(scale.position(m)>previous);previous=scale.position(m);}
   const hour=scale.position(540)-scale.position(480);
-  for(let h=8;h<23;h++) assert.equal(scale.position((h+1)*60)-scale.position(h*60),hour);
-  for(const e of data.events) assert.equal(scale.position(core.minute(e.end))-scale.position(core.minute(e.start)),(core.minute(e.end)-core.minute(e.start))*hour/60,e.id);
+  for(let h=8;h<23;h++) assert.ok(Math.abs(scale.position((h+1)*60)-scale.position(h*60)-hour)<1e-8);
+  for(const e of data.events) assert.ok(Math.abs(scale.position(core.minute(e.end))-scale.position(core.minute(e.start))-(core.minute(e.end)-core.minute(e.start))*hour/60)<1e-8,e.id);
   assert.equal(core.timeScale([]).height,scale.height);
 });
 
@@ -210,4 +210,18 @@ test('undecided tutorials and orals retain both official choices without replaci
   assert.deepEqual(tuesday.links.map(l=>l.url.split('/').pop()),['176397','176398']);
   assert.equal(tuesday.end,'16:20');assert.equal(tuesday.officialEnd,'17:00');
   assert.equal(data.events.find(e=>e.id==='evt-1208-chanyoung').pinned,true);
+});
+
+
+test('responsive hour blocks retain 9:7 proportions at different column widths',()=>{
+  for(const width of [155,180,320]) {
+    const blockWidth=width-6;
+    const scale=core.timeScale([],blockWidth*7/9+3);
+    const blockHeight=scale.position(540)-scale.position(480)-3;
+    assert.ok(Math.abs(blockWidth/blockHeight-9/7)<1e-10);
+    assert.ok(Math.abs(scale.height-15*(blockHeight+3))<1e-8);
+  }
+  assert.equal(core.calendarLabel(data.events.find(e=>e.id==='evt-1208-posters1')),'Poster');
+  assert.equal(core.calendarLabel(data.events.find(e=>e.id==='evt-1210-ssfm')),'Oral');
+  assert.equal(core.calendarLabel(data.events.find(e=>e.id==='evt-1207-uq')),'Tutorial');
 });

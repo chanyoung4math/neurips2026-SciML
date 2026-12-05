@@ -166,7 +166,7 @@
     const times = node('div','time-labels'); times.style.height = `${scale.height}px`;
     for (let h=8;h<=23;h++) {
       const label = node('div','time-label',`${String(h).padStart(2,'0')}:00`);
-      label.style.top = `${scale.position(h*60)}px`; times.append(label);
+      label.dataset.minute=String(h*60); label.style.top = `${scale.position(h*60)}px`; times.append(label);
     }
     timeColumn.append(times); calendar.append(timeColumn);
     let conflicts = 0;
@@ -174,18 +174,19 @@
       const day = node('div',`day-column${state.day === date ? ' selected' : ''}`); day.dataset.date = date;
       const header = button(weekdays[index],'day-head',() => {state.day=date; renderCalendar();}); header.setAttribute('aria-label',`Select ${dateLabel(date)}`); header.append(node('strong','',`DEC ${Number(date.slice(8))}`));
       const body = node('div','day-body'); body.style.height = `${scale.height}px`;
-      for(let h=8;h<=23;h++) {const line=node('div','hour-line');line.style.top=`${scale.position(h*60)}px`;body.append(line);}
+      for(let h=8;h<=23;h++) {const line=node('div','hour-line');line.dataset.minute=String(h*60);line.style.top=`${scale.position(h*60)}px`;body.append(line);}
       const laidOut = core.layoutEvents(events.filter(e => e.date === date));
       conflicts += laidOut.filter(e => e.lanes > 1).length;
       laidOut.forEach(e => {
         const duration = core.minute(e.end) - core.minute(e.start);
         const block = button('',`event ${e.category}${e.tentative ? ' tentative' : ''}${duration <= 20 ? ' short' : ''}`,() => openEvent(e));
+        block.dataset.start=String(core.minute(e.start)); block.dataset.end=String(core.minute(e.end));
         block.style.top = `${scale.position(core.minute(e.start))}px`;
         block.style.height = `${scale.position(core.minute(e.end)) - scale.position(core.minute(e.start)) - 3}px`;
         block.style.left = `calc(${e.lane * 100/e.lanes}% + 3px)`;
         block.style.width = `calc(${100/e.lanes}% - 6px)`;
         block.title = `${e.start}–${e.end} · ${eventTitle(e)}`; block.setAttribute('aria-label',`${dateLabel(e.date)} ${e.start}–${e.end} ${eventTitle(e)}`);
-        block.append(node('strong','',eventTitle(e)));
+        block.append(node('strong','',core.calendarLabel(e)));
         body.append(block);
       });
       day.append(header,body); calendar.append(day);
@@ -211,7 +212,25 @@
       }
       renderSessionPosters(event,row);
     }
+    resizeCalendar();
     $('#conflicts').textContent = conflicts ? `${conflicts} events have overlapping times and are shown side by side. Choose between the overlapping candidates in their details.` : '';
+  }
+  function resizeCalendar() {
+    const calendar=$('#calendar');
+    const body=[...calendar.querySelectorAll('.day-body')].find(el=>el.clientWidth>0);
+    if(!body) return;
+    // Full-width blocks have a 6px horizontal gutter and a 3px vertical gutter.
+    // Their one-hour visible rectangle therefore has an exact 9:7 aspect ratio.
+    const hourHeight=(body.clientWidth-6)*7/9+3;
+    const scale=core.timeScale([],hourHeight);
+    calendar.querySelectorAll('.day-body,.time-labels').forEach(el=>{el.style.height=`${scale.height}px`;});
+    calendar.querySelectorAll('[data-minute]').forEach(el=>{el.style.top=`${scale.position(Number(el.dataset.minute))}px`;});
+    calendar.querySelectorAll('.event').forEach(el=>{
+      const height=scale.position(Number(el.dataset.end))-scale.position(Number(el.dataset.start))-3;
+      el.style.top=`${scale.position(Number(el.dataset.start))}px`;
+      el.style.height=`${height}px`;
+      el.style.setProperty('--block-font',`${Math.min(28,Math.max(10,height-4))}px`);
+    });
   }
   function renderSessionPosters(event,agenda) {
     if(event.format !== 'Poster') return;
@@ -291,5 +310,15 @@
   }));
   $('#updated').textContent=`Papers verified ${data.updatedAt}${data.scheduleUpdatedAt ? ' · Schedule updated ' + data.scheduleUpdatedAt : ''}`;
   renderLab(); renderPapers(); renderCalendar();
+  if(typeof ResizeObserver !== 'undefined') {
+    let lastWidth=-1;
+    new ResizeObserver(entries=>{
+      const width=entries[0].contentRect.width;
+      if(width!==lastWidth) {lastWidth=width; resizeCalendar();}
+    }).observe($('#calendar'));
+  }
+  window.addEventListener('resize',resizeCalendar);
+  window.addEventListener('beforeprint',resizeCalendar);
+  window.addEventListener('afterprint',resizeCalendar);
 })();
 

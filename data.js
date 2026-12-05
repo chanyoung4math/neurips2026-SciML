@@ -1065,7 +1065,8 @@ window.NEURIPS_DATA = {
       "sourceUrl": "https://neurips.cc/virtual/2026/registration-desk/181366",
       "description": "등록 후 발표장으로 이동. 이미 배지를 받았다면 생략.",
       "officialStart": "10:00",
-      "officialEnd": "19:00"
+      "officialEnd": "19:00",
+      "format": "Registration"
     },
     {
       "id": "evt-1206-tkcc",
@@ -1083,7 +1084,8 @@ window.NEURIPS_DATA = {
       "description": "참석 선택 확정 · Together AI · Reyna Abhyankar / Will Van Eaton. TKCC: Block Capture로 실행된 forward pass를 포착하고, Block Optimizer의 병렬 에이전트 탐색으로 fused kernel 블록을 최적화하며, Block Persistent Engine으로 속도와 수치 정확성을 검증. 같은 시간의 Model Is Not the Agent 대신 선택.",
       "officialStart": "11:00",
       "officialEnd": "12:00",
-      "shortTitleEn": "TKCC · Agentic Kernel Optimization"
+      "shortTitleEn": "TKCC · Agentic Kernel Optimization",
+      "format": "Expo Talk Panel"
     },
     {
       "id": "evt-1206-google-harnesses",
@@ -1101,7 +1103,8 @@ window.NEURIPS_DATA = {
       "description": "Google Cloud AI Research · Violet Peng 외. 자율 과학 연구, 시스템 최적화와 self-evolving harnesses, LEAP 및 Lean 기반 수학 증명, 예측·엔지니어링 에이전트, 형식적 안전장치와 실행 검증을 다루는 데모. LEAP는 이 세션의 여러 주제 중 하나. 공식 운영 12:00–14:00, 추천 방문 12:10–13:10. 개별 데모 순서는 현장 확인. 사용자 제공 공식 제목·URL·초록으로 갱신.",
       "officialStart": "12:00",
       "officialEnd": "14:00",
-      "shortTitleEn": "Harnesses in the Real World: From Autonomous Discovery and Formal Proof to Verified Enterprise Agents"
+      "shortTitleEn": "Harnesses in the Real World: From Autonomous Discovery and Formal Proof to Verified Enterprise Agents",
+      "format": "Expo Demonstration"
     },
     {
       "id": "evt-1206-lunch",
@@ -1135,7 +1138,8 @@ window.NEURIPS_DATA = {
       "description": "1순위 워크숍 · Baseten. 학습 스택 검증, reward hacking 감사, pass@k와 그룹 통계, SFT·증류와 RL 관계. Loops SDK로 환경·보상 정의부터 rollout 점검과 배포까지 데모. 페이지 상단은 14–16시이나 초록의 proposed format은 180분: 종료 및 라이브 데모 시각 현장 확인.",
       "officialStart": "14:00",
       "officialEnd": "16:00",
-      "shortTitleEn": "RL in the wild"
+      "shortTitleEn": "RL in the wild",
+      "format": "Expo Workshop"
     },
     {
       "id": "evt-1206-rest",
@@ -1166,7 +1170,8 @@ window.NEURIPS_DATA = {
       "sourceUrl": "https://neurips.cc/virtual/2026/break/180649",
       "description": "간식은 짧게 먹고 16:40부터 로보틱스 발표장으로 이동·착석. 공식 휴식 시간은 16:30–17:30.",
       "officialStart": "16:30",
-      "officialEnd": "17:30"
+      "officialEnd": "17:30",
+      "format": "Break"
     },
     {
       "id": "evt-1206-seating",
@@ -1198,7 +1203,8 @@ window.NEURIPS_DATA = {
       "description": "참석 예정 · Google / Krzysztof Choromanski. 로봇 foundation model과 3D reasoning.",
       "officialStart": "17:00",
       "officialEnd": "18:00",
-      "shortTitleEn": "3D Robotics Models"
+      "shortTitleEn": "3D Robotics Models",
+      "format": "Expo Talk Panel"
     },
     {
       "id": "evt-1206-private-rest",
@@ -1244,7 +1250,8 @@ window.NEURIPS_DATA = {
       "room": "Grand Ballroom B2–B3 (공식 방 확인 필요)",
       "url": "https://neurips.cc/virtual/2026/137737",
       "description": "월요일 오전 선택. Artem Shelmanov · Ekaterina Fadeeva · Maxim Panov. 초록 미공개. 환각 탐지부터 추론·에이전트의 신뢰성까지 다루는 제목에 관심. 방은 공개 프로그램 색인 기준이며 공식 확인 필요.",
-      "shortTitleEn": "Uncertainty Quantification · LLMs & Agents"
+      "shortTitleEn": "Uncertainty Quantification · LLMs & Agents",
+      "format": "Tutorial"
     },
     {
       "id": "evt-1207-choice",
@@ -1271,7 +1278,8 @@ window.NEURIPS_DATA = {
           "url": "https://neurips.cc/virtual/2026/137740"
         }
       ],
-      "description": "두 튜토리얼은 같은 시간대이므로 하나를 선택해야 합니다. CRL: 관측 데이터에서 개입·환경 변화에도 유효한 표현을 학습하는 문제. Formal Guarantees: 수학적 명세와 가정 아래 AI의 성질을 보장하는 문제. 아직 선택하지 않음."
+      "description": "두 튜토리얼은 같은 시간대이므로 하나를 선택해야 합니다. CRL: 관측 데이터에서 개입·환경 변화에도 유효한 표현을 학습하는 문제. Formal Guarantees: 수학적 명세와 가정 아래 AI의 성질을 보장하는 문제. 아직 선택하지 않음.",
+      "format": "Tutorial"
     },
     {
       "id": "evt-1208-liu",
@@ -1287,7 +1295,8 @@ window.NEURIPS_DATA = {
       "officialStart": "09:00",
       "officialEnd": "10:00",
       "url": "https://neurips.cc/virtual/2026/invited-talk/178413",
-      "description": "Tie-Yan Liu. 실제 산업 경험을 반복적인 학습으로 연결하는 문제. 공개 학습 파이프라인, 에이전트 R&D, 과학 특화 모델과 자율 실험실, 산업 협력 기반을 연결한다. 초청강연 후 Poster Session 1로 이동."
+      "description": "Tie-Yan Liu. 실제 산업 경험을 반복적인 학습으로 연결하는 문제. 공개 학습 파이프라인, 에이전트 R&D, 과학 특화 모델과 자율 실험실, 산업 협력 기반을 연결한다. 초청강연 후 Poster Session 1로 이동.",
+      "format": "Invited talk"
     },
     {
       "timezone": "Australia/Sydney",
@@ -1356,7 +1365,8 @@ window.NEURIPS_DATA = {
           "url": "https://neurips.cc/virtual/2026/session/176398"
         }
       ],
-      "description": "공식 세션은 15:30–17:00. 본인 포스터 준비를 위해 추천 관람은 16:20까지이며 이후 일부 발표는 놓칩니다. 두 세션 중 선택 필요. 1B에는 LoRAcles, IDEA, Decomposing Earth Embeddings with Sparse Autoencoders 등이 포함됩니다. 1C에는 ProCompNav, PhaseLoRA, Resilience Matters, HeMeR, HABIT이 포함됩니다. 개별 발표 시각은 미확정."
+      "description": "공식 세션은 15:30–17:00. 본인 포스터 준비를 위해 추천 관람은 16:20까지이며 이후 일부 발표는 놓칩니다. 두 세션 중 선택 필요. 1B에는 LoRAcles, IDEA, Decomposing Earth Embeddings with Sparse Autoencoders 등이 포함됩니다. 1C에는 ProCompNav, PhaseLoRA, Resilience Matters, HeMeR, HABIT이 포함됩니다. 개별 발표 시각은 미확정.",
+      "format": "Oral"
     },
     {
       "id": "evt-1208-setup",
