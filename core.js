@@ -58,7 +58,7 @@
     const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MLSC//NeurIPS2026//KO', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:MLSC NeurIPS 2026', 'X-WR-TIMEZONE:Australia/Sydney'];
     for (const e of [...events].sort((a,b) => (a.date+a.start).localeCompare(b.date+b.start))) {
       const description = e.descriptionEn ? `EN\n${e.descriptionEn}${e.description ? '\n\nKO\n' + e.description : ''}` : (e.description || '');
-      const sessionLabel = e.descriptionEn ? 'Official session' : '공식 세션';
+      const sessionLabel = e.personal ? 'Personal plan / 개인 일정' : (e.descriptionEn ? 'Official session' : '공식 세션');
       const project = e.projectUrl ? `\nProject: ${e.projectUrl}` : '';
       lines.push('BEGIN:VEVENT', `UID:${e.id}@neurips2026-sciml`, `DTSTAMP:${stamp}`, `DTSTART:${toUTC(e.date,e.start)}`, `DTEND:${toUTC(e.date,e.end)}`, `SUMMARY:${escapeICS(e.titleEn || e.title)}`, `LOCATION:${escapeICS([e.room,e.board].filter(Boolean).join(' · '))}`, `DESCRIPTION:${escapeICS(`${description}\n${sessionLabel}: ${e.officialStart || e.start}–${e.officialEnd || e.end} AEDT\n${e.url || ''}${project}`)}`, `URL:${e.url || ''}`, 'END:VEVENT');
     }
@@ -67,3 +67,4 @@
   }
   root.NeuripsCore = { minute, clock, layoutEvents, paperEvent, makeICS, toUTC };
 })(typeof window === 'undefined' ? globalThis : window);
+

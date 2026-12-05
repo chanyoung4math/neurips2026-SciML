@@ -428,3 +428,15 @@ dialog a{font-size:14px}
   .empty{font-size:17px}
   #toast{font-size:16px}
 }
+
+
+/* Personal itinerary and agent sessions */
+.event.agents { background: #263c54; border-color: #71b8ea; }
+.event.rest { background: #303b3e; border-color: #8ba6ac; }
+.event.meal { background: #4a3928; border-color: #e0b47d; }
+.event.study { background: #343149; border-color: #b1a4d4; }
+.event.logistics { background: #303b3e; border-color: #8ba6ac; }
+.legend-dot.agents { background: #71b8ea; }
+.legend-dot.rest { background: #8ba6ac; }
+.legend-dot.meal { background: #e0b47d; }
+.legend-dot.study { background: #b1a4d4; }

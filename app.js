@@ -4,7 +4,7 @@
   const core = window.NeuripsCore;
   const $ = selector => document.querySelector(selector);
   const $$ = selector => [...document.querySelectorAll(selector)];
-  const categories = { sciml: 'SciML', gmsci: 'Generative Models for Science', qml: 'Quantum ML', robotics: 'Robotics · VLA', lab: 'Our lab' };
+  const categories = { sciml: 'SciML', gmsci: 'Generative Models for Science', qml: 'Quantum ML', robotics: 'Robotics · VLA', lab: 'Our lab', agents: 'Agents · Systems', rest: '휴식', meal: '식사', study: '공부', logistics: '등록' };
   const dates = Array.from({ length: 7 }, (_, i) => `2026-12-${String(i + 6).padStart(2, '0')}`);
   const weekdays = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
   const key = 'mlsc-neurips2026-v1';
@@ -18,7 +18,7 @@
   const allPapers = [...currentPapers, ...(data.archivedPapers || []).filter(p => !currentPapers.some(c => c.id === p.id))];
   const paperIds = new Set(allPapers.map(p => p.id));
   const state = {
-    category: 'sciml', view: 'recommended', query: '', city: 'all', day: '2026-12-08',
+    category: 'sciml', view: 'recommended', query: '', city: 'all', day: '2026-12-06',
     saved: new Set((Array.isArray(stored.saved) ? stored.saved : []).filter(id => paperIds.has(id))),
     removed: new Set((Array.isArray(stored.removed) ? stored.removed : []).filter(id => data.events.some(e => e.id === id && !e.pinned))),
     added: (Array.isArray(stored.added) ? stored.added : []).filter(id => paperIds.has(id)),
@@ -195,10 +195,11 @@
     if (!e) return;
     if (state.day !== e.date) { state.day = e.date; renderCalendar(); }
     const detail = $('#event-detail'); detail.replaceChildren();
-    detail.append(node('div','detail-kind',`${categories[e.category]} · ${dateLabel(e.date)} · AEDT`),node('h3','',eventTitle(e)),node('p','',`Your visit ${e.start}–${e.end}\nOfficial session ${e.officialStart || e.start}–${e.officialEnd || e.end}\n${[e.room,e.board && '#' + e.board].filter(Boolean).join(' · ')}`));
+    detail.append(node('div','detail-kind',`${categories[e.category]} · ${dateLabel(e.date)} · AEDT`),node('h3','',eventTitle(e)),node('p','',`Your visit ${e.start}–${e.end}\n${e.personal ? 'Personal plan · 개인 일정' : `Official session ${e.officialStart || e.start}–${e.officialEnd || e.end}`}\n${[e.room,e.board && '#' + e.board].filter(Boolean).join(' · ')}`));
     if (e.titleEn && e.titleEn !== e.title) { const original = node('p','detail-original',e.title); original.lang='ko'; detail.append(original); }
     if (e.description || e.descriptionEn) detail.append(bilingual(e.descriptionEn,e.description,'event-descriptions'));
-    const links = node('div','dialog-buttons'); links.append(link('Schedule source ↗',e.url));
+    const links = node('div','dialog-buttons'); if (e.url) links.append(link(e.sourceLabel || (e.personal ? 'Map / details ↗' : 'Schedule source ↗'),e.url));
+    if (e.urlStatus) detail.append(node('p','fineprint',e.urlStatus));
     if (e.paperUrl) links.append(link('Paper & resources ↗',e.paperUrl));
     if (e.projectUrl) links.append(link('NVQLS Website ↗',e.projectUrl,'project-link'));
     detail.append(links);
@@ -239,6 +240,7 @@
   $$('[data-map]').forEach(el => el.addEventListener('click',() => {
     syncButtons('data-map',el.dataset.map); $('#map-frame').src=`https://maps.google.com/maps?q=${encodeURIComponent(el.dataset.map)}&z=15&output=embed`; $('#map-frame').title=`${el.textContent} on Google Maps`;
   }));
-  $('#updated').textContent=`Verified ${data.updatedAt}`;
+  $('#updated').textContent=`Papers verified ${data.updatedAt}${data.scheduleUpdatedAt ? ' · Schedule updated ' + data.scheduleUpdatedAt : ''}`;
   renderLab(); renderPapers(); renderCalendar();
 })();
+

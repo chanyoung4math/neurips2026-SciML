@@ -1,0 +1,19 @@
+Research preferences — 김찬영
+Updated: 2026-12-05 (conversation-based; update as preferences become clearer)
+
+[명시한 선호]
+- 구체적인 방법론이 있는 발표를 선호한다. 넓은 주제명보다 실제 문제, 알고리즘·시스템 구성, 실험·검증 방법을 보고 선택한다.
+- 대표 사례: TKCC의 Block Capture → Block Optimizer → Block Persistent Engine처럼 구체적인 구성 요소와 최적화·수치 정확성 검증이 설명된 발표에 흥미를 보였다.
+- 관심 범위: SciML을 중심으로 에이전트, formal mathematics/LEAP, GPU kernel 최적화, 실용적인 RL post-training, 로보틱스·VLA·3D reasoning까지 탐색한다. 분야 간 고정 순위는 아직 정하지 않았다.
+- 이번 선택: AI That Optimizes AI를 같은 시간의 The Model Is Not the Agent보다 우선. 오후에는 Protein Biology보다 RL in the wild를 우선한다. 생물학은 익숙하지 않다는 이유이며 영구적인 배제는 아니다.
+
+[일정 원칙]
+- 1순위 주요 발표 → 2순위 사야 하는 것·가고 싶은 곳 → 3순위 공부.
+- 공부는 아침·빈 시간·저녁에 최대한 유지한다. 부족하면 사용자와 상의해 낮은 우선순위 발표를 조정한다.
+- 겹치는 발표는 내용을 비교하고 사용자에게 선호를 묻는다.
+- 공식 URL이 확인되지 않은 학술 발표는 사용자에게 요청한다. URL이나 행사 동일성을 추측하지 않는다.
+- ICC 내부는 방 이름만 기록한다. 외부 장소는 주소·지도·이동 여유를 기록한다.
+- 점심·저녁은 우선 시간 블록만 확보하고 식당은 함께 고른다.
+- 학회 제공 간식·식사는 챙긴다. 제공 여부가 확인된 것만 일정에 반영한다.
+- 수영복 구매·이동 등은 휴식 일정으로 표시한다.
+- 대화에서 새 선호가 명시되면 이 파일을 갱신한다. 추론은 명시된 선호와 구분한다.

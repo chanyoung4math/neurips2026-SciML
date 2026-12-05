@@ -133,7 +133,7 @@ test('the default itinerary stays inside the official Sydney event windows witho
     assert.equal(event.timezone, 'Australia/Sydney', event.id);
     assert.ok(event.date >= '2026-12-06' && event.date <= '2026-12-12', event.id);
     assert.ok(event.start < event.end, event.id);
-    assert.ok(event.officialStart <= event.start && event.end <= event.officialEnd, event.id);
+    if (!event.personal) assert.ok(event.officialStart <= event.start && event.end <= event.officialEnd, event.id);
   }
   for (let i = 0; i < data.events.length; i++) {
     for (const b of data.events.slice(i + 1)) {
@@ -160,3 +160,4 @@ test('both lab presentations are pinned at their full verified slots', () => {
     assert.deepEqual([event.date, event.start, event.end, event.board], expected[lab.id]);
   }
 });
+
