@@ -1490,12 +1490,12 @@ window.NEURIPS_DATA = {
       "category": "sciml",
       "date": "2026-12-10",
       "start": "17:15",
-      "end": "18:15",
+      "end": "17:30",
       "officialStart": "17:00",
       "officialEnd": "20:00",
       "room": "Hall 1–4 · S2004",
       "url": "https://neurips.cc/Conferences/2026/Schedule",
-      "description": "Geometry-Aware Post-Hoc Uncertainty Quantification in Operator Learning S2004를 우선합니다. QML 확장 관심이면 One More Time: Revisiting Neural Quantum States from a Reinforcement Learning Perspective S2005도 같은 세션에 있습니다.",
+      "description": "17:15–17:30 짧게 관람 후 외부 행사 이동을 위해 출발. Geometry-Aware Post-Hoc Uncertainty Quantification in Operator Learning S2004 우선.",
       "format": "Poster",
       "categories": [
         "sciml",
@@ -1503,7 +1503,7 @@ window.NEURIPS_DATA = {
       ],
       "titleEn": "Poster Session 6 · Post-Hoc UQ for Operator Learning",
       "shortTitleEn": "Poster 6 · Operator UQ",
-      "descriptionEn": "Prioritize Geometry-Aware Post-Hoc Uncertainty Quantification in Operator Learning S2004. For a broader QML perspective, One More Time: Revisiting Neural Quantum States from a Reinforcement Learning Perspective S2005 is in the same session."
+      "descriptionEn": "Brief poster visit, 17:15–17:30; then allow 30 minutes to reach the 18:00 side event. Prioritize Geometry-Aware Post-Hoc Uncertainty Quantification in Operator Learning, S2004."
     },
     {
       "id": "evt-1210-koalas",
@@ -1519,7 +1519,7 @@ window.NEURIPS_DATA = {
       "category": "social",
       "room": "WILD LIFE Sydney Zoo · Koala Rooftop · 1–5 Wheat Road",
       "url": "https://luma.com/hxduf68y",
-      "description": "관심 일정 · 참석 확정 아님. 주최자 승인 필요. 공개 행사 안내에 음식·음료 제공 명시. 기존 17:15–18:15 포스터와 시작 시간이 겹치며 외부 이동도 필요. 우선순위 사용자 확인 대기.",
+      "description": "참석 우선 선택 · 주최자 승인 여부 미확인. 18시 시작에 맞춰 포스터는 17:30까지 관람하고 30분 이동 여유 확보. 공개 안내에 음식·음료 제공 명시.",
       "tentative": true,
       "shortTitleEn": "관심 · [Sydney] Build AI x NeurIPS: Physical AI & Koalas After Dark"
     },
@@ -1557,31 +1557,12 @@ window.NEURIPS_DATA = {
       "officialEnd": "13:35",
       "room": "MR C3.2",
       "url": "https://eethanshi.github.io/stochastic-dynamics-2026/",
-      "description": "주최자 프로그램에서 확인한 초청강연입니다. 개별 강연 제목은 미공개이며, 이후 RealPDE 합류를 선택할 수 있습니다.",
+      "description": "이동 확인 전 후보. Snorkel Safari를 우선하므로 집결지·집합 시각에 따라 이 강연은 참석하지 못할 수 있음. 개별 강연 제목 미공개.",
       "format": "Workshop",
       "titleEn": "AI for Stochastic Dynamics · Nikola Kovachki",
       "shortTitleEn": "Nikola Kovachki · Invited Talk",
-      "descriptionEn": "An invited talk confirmed in the organizer’s program. The individual talk title is not published. Joining RealPDE afterward is an option."
-    },
-    {
-      "timezone": "Australia/Sydney",
-      "sourceUrl": "https://realpdecompetition.github.io/",
-      "city": "Sydney",
-      "id": "evt-1211-realpde",
-      "title": "RealPDE Competition · 일부 참석",
-      "category": "sciml",
-      "date": "2026-12-11",
-      "start": "13:45",
-      "end": "15:15",
-      "officialStart": "13:00",
-      "officialEnd": "15:15",
-      "room": "MR C4.3",
-      "url": "https://realpdecompetition.github.io/",
-      "description": "공식 세션은 13:00 시작입니다. 13:45는 Kovachki 강연 이후의 추천 합류 시각으로, RealPDE 앞부분은 놓칩니다. 실측 유체 데이터와 sim-to-real 평가에 관심이 있으면 선택합니다.",
-      "format": "Competition",
-      "titleEn": "RealPDE Competition · Partial Attendance",
-      "shortTitleEn": "RealPDE Competition",
-      "descriptionEn": "The official session starts at 13:00. The suggested arrival at 13:45 follows Kovachki’s talk and misses the beginning of RealPDE. An option for those interested in measured fluid data and sim-to-real evaluation."
+      "descriptionEn": "Tentative pending the Snorkel Safari meeting point and check-in time. The side event takes priority; travel may require skipping this talk.",
+      "tentative": true
     },
     {
       "id": "evt-1211-snorkel",
@@ -1597,7 +1578,7 @@ window.NEURIPS_DATA = {
       "category": "social",
       "room": "장소 확인 필요 (외부 목록: Manly Beach)",
       "url": "https://luma.com/6t8yvava",
-      "description": "관심 일정 · 참석 확정 아님. 날짜·시간은 사용자 제공. 공식 페이지 본문 접근 불가. 외부 목록은 Manly Beach 및 주최자 승인 필요로 안내하나 집결지·참가 조건은 공식 확인 필요. RealPDE(13:45–15:15)와 겹침. 외부 이동을 고려하면 13:00–13:35 Kovachki 강연도 조정 가능성이 있어 이동 확정 전 참석 조합을 확정하지 않음.",
+      "description": "RealPDE보다 우선하기로 선택. 행사 시간 14:00–17:30은 사용자 제공. 실제 참가 승인 여부는 미확인. 집결 장소·집합 시각 사용자에게 요청 중. 외부 목록은 Manly Beach로 안내하나 공식 확인 필요. 이동에 따라 13시 Kovachki 강연은 포기해야 할 수 있음.",
       "tentative": true,
       "shortTitleEn": "관심 · [Neurips Edition] Snorkel Safari"
     },
