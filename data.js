@@ -1475,15 +1475,94 @@ window.NEURIPS_DATA = {
       "officialEnd": "15:00",
       "room": "TikTok Entertainment Center",
       "url": "https://neurips.cc/virtual/2026/invited-talk/178416",
-      "description": "과학적 발견을 위한 모델 평가와 실험 선택 관점을 넓히는 초청강연입니다.",
+      "description": "Cheng Soon Ong. 과학적 발견을 위한 적응적 실험 설계에서 어떤 점수를 최적화할 것인가? Bandit 기반 실험 선택의 이론·실제와 실험실 검증을 다룹니다. 이어 인간 경험의 다양성을 하나의 스칼라 점수로 환원해 최적화하는 것의 한계, 점수를 매기는 것과 매기지 않는 것 사이의 가능성을 논합니다.",
       "format": "Invited talk",
       "titleEn": "To score or not to score",
       "shortTitleEn": "Cheng Soon Ong · Invited Talk",
-      "descriptionEn": "An invited talk offering perspectives on model evaluation and experimental selection for scientific discovery."
+      "descriptionEn": "Cheng Soon Ong discusses scoring in bandit-based adaptive experimental design for scientific discovery, empirical validation across disciplines, and the limits of reducing diverse human experiences to a single scalar score."
+    },
+    {
+      "id": "evt-1209-orals2b",
+      "title": "Orals 2B 3D Reconstruction & Behavior Understanding",
+      "titleEn": "Orals 2B 3D Reconstruction & Behavior Understanding",
+      "category": "robotics",
+      "format": "Oral",
+      "date": "2026-12-09",
+      "start": "15:30",
+      "end": "17:00",
+      "officialStart": "15:30",
+      "officialEnd": "17:00",
+      "room": "Darling Harbour Theatre",
+      "city": "Sydney",
+      "timezone": "Australia/Sydney",
+      "url": "https://neurips.cc/virtual/2026/session/176402",
+      "sourceUrl": "https://neurips.cc/virtual/2026/session/176402",
+      "tentative": true,
+      "description": "관심 후보 · 개별 발표의 우선순위는 아직 선택 전입니다. 제공된 세션 날짜는 12월 9일 수요일입니다. 동물 3D 복원, 분류학적 OU prior를 통한 미관측 종 일반화, 자기지도 3D 행동 표현, 반복형 transformer, 인간의 사회적 지각과 표현 정렬을 다룹니다. 세션은 17:00까지이며 제공된 마지막 발표는 16:45에 끝납니다. 이후 구성은 확인 필요입니다.",
+      "descriptionEn": "Interest candidate; individual talk priorities remain undecided. The supplied schedule is Wednesday, 9 December. The five listed talks end at 16:45; the session is listed until 17:00. The remaining segment is unspecified.",
+      "parentSession": {
+        "title": "Orals 2B 3D Reconstruction & Behavior Understanding",
+        "url": "https://neurips.cc/virtual/2026/session/176402",
+        "start": "15:30",
+        "end": "17:00",
+        "eventCount": 5,
+        "talks": [
+          {
+            "title": "SAM 3D Animal: Promptable Animal 3D Reconstruction from Images in the Wild",
+            "url": "https://neurips.cc/virtual/2026/oral/155675",
+            "start": "15:30",
+            "end": "15:45",
+            "authors": "Xuyi Hu · Jin Lyu · Jiuming Liu · Yebin Liu · Silvia Zuffi · Liang An · Stefan Goetz"
+          },
+          {
+            "title": "Beyond Family Labels: A Taxonomic Ornstein-Uhlenbeck Prior for Avian 3D Shape Recovery",
+            "url": "https://neurips.cc/virtual/2026/oral/151997",
+            "start": "15:45",
+            "end": "16:00",
+            "authors": "Yunchan Jeon · SooGon Kim · Seungwook Kim · CheolWon Lee · Jongmin Lee"
+          },
+          {
+            "title": "BEAST3D: animal behavioral analysis and neural encoding from multi-view video via Gaussian splatting",
+            "url": "https://neurips.cc/virtual/2026/oral/149763",
+            "start": "16:00",
+            "end": "16:15",
+            "authors": "Yanchen Wang · Lenny Aharon · Wangshu Zhu · Kyle Daruwalla · Linghua Zhang · Jiaru Zou · Selmaan N Chettih · X Helen Hou · Liam Paninski · Matthew Whiteway"
+          },
+          {
+            "title": "Déjà View: Looping Transformers for Multi-View 3D Reconstruction",
+            "url": "",
+            "start": "16:15",
+            "end": "16:30",
+            "authors": "Alessandro Burzio · Tobias Fischer · Sven Elflein · Qunjie Zhou · Riccardo de Lutio · Jiawei Ren · Jiahui Huang · Shengyu Huang · Marc Pollefeys · Laura Leal-Taixé · Zan Gojcic · Haithem Turki"
+          },
+          {
+            "title": "Behavioral Geometric Supervision Aligns Video Foundation Models with Human Social Perception",
+            "url": "",
+            "start": "16:30",
+            "end": "16:45",
+            "authors": "Kathy Garcia · Leyla Isik"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "15:30–15:45 · SAM 3D Animal: Promptable Animal 3D Reconstruction from Images in the Wild",
+          "url": "https://neurips.cc/virtual/2026/oral/155675"
+        },
+        {
+          "label": "15:45–16:00 · Beyond Family Labels: A Taxonomic Ornstein-Uhlenbeck Prior for Avian 3D Shape Recovery",
+          "url": "https://neurips.cc/virtual/2026/oral/151997"
+        },
+        {
+          "label": "16:00–16:15 · BEAST3D: animal behavioral analysis and neural encoding from multi-view video via Gaussian splatting",
+          "url": "https://neurips.cc/virtual/2026/oral/149763"
+        }
+      ],
+      "urlStatus": "Déjà View 및 Behavioral Geometric Supervision의 개별 공식 URL 확인 필요 · 세션 URL은 확인됨"
     },
     {
       "timezone": "Australia/Sydney",
-      "sourceUrl": "https://neurips.cc/Conferences/2026/Schedule",
+      "sourceUrl": "https://neurips.cc/virtual/2026/session/137648",
       "city": "Sydney",
       "id": "evt-1209-posters4",
       "title": "Sydney Poster Session 4",
@@ -1494,7 +1573,7 @@ window.NEURIPS_DATA = {
       "officialStart": "17:00",
       "officialEnd": "20:00",
       "room": "Hall 1–4",
-      "url": "",
+      "url": "https://neurips.cc/virtual/2026/session/137648",
       "description": "관심 포스터 제목과 공식 링크는 날짜별 일정의 이 세션 바로 아래에서 확인할 수 있습니다.",
       "format": "Poster",
       "categories": [
@@ -1504,7 +1583,7 @@ window.NEURIPS_DATA = {
       "titleEn": "Sydney Poster Session 4",
       "shortTitleEn": "Sydney Poster Session 4",
       "descriptionEn": "See the linked poster titles directly below this session in the daily agenda.",
-      "urlStatus": "공식 세션 URL 확인 필요"
+      "sessionUrl": "https://neurips.cc/virtual/2026/session/137648"
     },
     {
       "timezone": "Australia/Sydney",

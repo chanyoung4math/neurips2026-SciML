@@ -261,7 +261,11 @@
       const session=e.parentSession;
       detail.append(link(session.title,session.url),node('p','',`전체 세션 ${session.start}–${session.end} AEDT · ${session.eventCount}개 발표`));
       const talks=node('ul','poster-candidate-list');
-      for(const talk of session.talks) {const item=node('li');item.append(link(talk.title,talk.url),node('span','poster-candidate-meta',talk.authors));talks.append(item);}
+      for(const talk of session.talks) {
+        const item=node('li');
+        if(talk.start && talk.end) item.append(node('span','poster-candidate-meta',`${talk.start}–${talk.end} AEDT`));
+        item.append(talk.url ? link(talk.title,talk.url) : node('span','',talk.title+' · 공식 URL 확인 필요'),node('span','poster-candidate-meta',talk.authors));talks.append(item);
+      }
       detail.append(talks,node('p','fineprint','전달받은 발표 목록입니다. 개별 시간이 확인되지 않은 발표는 참석 블록을 추가하지 않았습니다.'));
     }
 
