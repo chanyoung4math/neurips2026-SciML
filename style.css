@@ -440,3 +440,13 @@ dialog a{font-size:14px}
 .legend-dot.rest { background: #8ba6ac; }
 .legend-dot.meal { background: #e0b47d; }
 .legend-dot.study { background: #b1a4d4; }
+
+/* Expand short intervals consistently across all seven days. */
+#calendar .day-body { background:none; }
+#calendar .time-labels { position:relative; margin-bottom:22px; }
+#calendar .time-label { position:absolute; left:0; right:0; height:auto; transform:translateY(-50%); }
+#calendar .hour-line { position:absolute; left:0; right:0; border-top:1px solid #252c3b70; pointer-events:none; }
+#calendar .event, #calendar .event.short { padding:8px; font-size:14px; line-height:1.4; white-space:normal; overflow:auto; display:flex; flex-direction:column; justify-content:flex-start; gap:4px; }
+#calendar .event strong, #calendar .event.short strong { display:block; font-size:14px; line-height:1.4; overflow-wrap:anywhere; }
+#calendar .event small, #calendar .event.short small { display:block; font-size:12px; line-height:1.3; margin:0; flex-shrink:0; }
+#calendar .event.rest { background:#202930; color:#c5d0d6; }

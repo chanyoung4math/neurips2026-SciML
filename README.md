@@ -51,7 +51,7 @@ MLSC 연구실을 위한 NeurIPS 2026 논문 가이드와 시드니 현장 일�
 
 논문의 `date/start/end`는 해당 `sessionType`의 공식 시간입니다. `sessionType` 생략 시 포스터로 취급합니다. 포스터 외 별도 구두발표가 있으면 `oral` 객체에 날짜·시작·종료·방을 넣으세요. Oral이 기본인 논문의 포스터 정보는 `poster` 객체에 기록할 수 있습니다. 다른 도시의 발표 시각은 현장 일정으로 가져오지 않습니다.
 
-일정의 `start/end`는 **추천 참석 시간**, `officialStart/officialEnd`는 **공식 세션 시간**입니다. Sydney 현지 AEDT(UTC+11)의 `HH:MM`을 사용하세요. 시간표 범위는 12월 6–12일, 매일 08:00–20:00입니다. 빈 구간에는 항목을 만들지 않습니다. `paperId`로 논문과 연결하면 중복 추가를 막습니다. `pinned: true`는 고정 연구실 발표에 사용합니다.
+일정의 `start/end`는 **추천 참석 시간**, `officialStart/officialEnd`는 **공식 세션 시간**입니다. Sydney 현지 AEDT(UTC+11)의 `HH:MM`을 사용하세요. 시간표 범위는 12월 6–12일, 매일 08:00–23:00입니다. 화면과 ICS에서 빈 구간은 휴식으로 자동 채웁니다. 공개 휴식 블록에는 구매 목적·이동 장소 등 개인 상세를 기록하지 않습니다. `paperId`로 논문과 연결하면 중복 추가를 막습니다. `pinned: true`는 고정 연구실 발표에 사용합니다.
 
 새 논문은 [Issue로 제안](https://github.com/chanyoung4math/neurips2026-SciML/issues/new)할 수도 있습니다. 사이트에 즉시 반영되지는 않으며 관리자가 내용을 확인하고 `data.js`를 수정합니다.
 
@@ -81,3 +81,4 @@ node tests/core.test.cjs
 CSS/DOM 정적 검토 및 위 동작 검증을 수행했습니다. 실브라우저 시각 검증은 별도로 필요합니다. 외부 Google Maps는 네트워크·쿠키 설정에 따라 표시가 제한될 수 있으며 도보 길찾기 링크로도 열 수 있습니다.
 
 GM 추천은 날씨 예측을 우선으로 재선정했습니다. STRATA는 결정론적 비교 모델, PhysMetrics.Weather와 OroPrecipBench는 평가용 논문으로 표시합니다. 기존 추천에서 제외된 논문은 `archivedPapers`에 남겨 이전 관심 표시와 개인 추가 일정을 유지합니다. 공식 포스터 제목은 최신 공개 프로그램과 대조했습니다.
+

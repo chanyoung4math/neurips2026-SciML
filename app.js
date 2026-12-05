@@ -74,7 +74,7 @@
       if (e.editable && times && validWindow(e, times.start, times.end)) { e.start = times.start; e.end = times.end; }
       events.push(e);
     }
-    return events;
+    return core.fillRestGaps(events, dates);
   }
   function validWindow(e, start, end) {
     const pattern = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -155,21 +155,26 @@
   function renderCalendar() {
     const calendar = $('#calendar'); calendar.replaceChildren(); $('#day-tabs').replaceChildren();
     const timeColumn = node('div','time-column'); timeColumn.append(node('div','day-head','AEDT'));
-    const times = node('div','time-labels');
-    for (let h=8;h<20;h++) times.append(node('div','time-label',`${String(h).padStart(2,'0')}:00`));
+    const events = getEvents(); const scale = core.timeScale(events);
+    const times = node('div','time-labels'); times.style.height = `${scale.height}px`;
+    for (let h=8;h<=23;h++) {
+      const label = node('div','time-label',`${String(h).padStart(2,'0')}:00`);
+      label.style.top = `${scale.position(h*60)}px`; times.append(label);
+    }
     timeColumn.append(times); calendar.append(timeColumn);
-    const events = getEvents(); let conflicts = 0;
+    let conflicts = 0;
     dates.forEach((date,index) => {
       const day = node('div',`day-column${state.day === date ? ' selected' : ''}`); day.dataset.date = date;
       const header = node('div','day-head',weekdays[index]); header.append(node('strong','',`DEC ${Number(date.slice(8))}`));
-      const body = node('div','day-body');
+      const body = node('div','day-body'); body.style.height = `${scale.height}px`;
+      for(let h=8;h<=23;h++) {const line=node('div','hour-line');line.style.top=`${scale.position(h*60)}px`;body.append(line);}
       const laidOut = core.layoutEvents(events.filter(e => e.date === date));
       conflicts += laidOut.filter(e => e.lanes > 1).length;
       laidOut.forEach(e => {
         const duration = core.minute(e.end) - core.minute(e.start);
         const block = button('',`event ${e.category}${duration <= 20 ? ' short' : ''}`,() => openEvent(e));
-        block.style.top = `${(core.minute(e.start) - 480) * 1.2}px`;
-        block.style.height = `${Math.max(16,duration * 1.2 - 2)}px`;
+        block.style.top = `${scale.position(core.minute(e.start))}px`;
+        block.style.height = `${scale.position(core.minute(e.end)) - scale.position(core.minute(e.start)) - 3}px`;
         block.style.left = `calc(${e.lane * 100/e.lanes}% + 3px)`;
         block.style.width = `calc(${100/e.lanes}% - 6px)`;
         block.title = `${e.start}–${e.end} · ${eventTitle(e)}`; block.setAttribute('aria-label',`${dateLabel(e.date)} ${e.start}–${e.end} ${eventTitle(e)}`);
@@ -218,7 +223,7 @@
         state.times[e.paperId]={start:start.value,end:end.value}; persist(); renderCalendar(); $('#event-dialog').close(); toast('Your visit time has been updated.');
       }); detail.append(form);
     }
-    if (!e.pinned) detail.append(button('Remove from my schedule','outline remove-event',() => {
+    if (!e.pinned && !e.id.startsWith('rest-')) detail.append(button('Remove from my schedule','outline remove-event',() => {
       if (e.id.startsWith('paper-')) { state.added=state.added.filter(id => id!==e.paperId); delete state.times[e.paperId]; }
       else state.removed.add(e.id);
       persist(); renderCalendar(); renderPapers(); $('#event-dialog').close();

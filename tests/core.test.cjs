@@ -161,3 +161,30 @@ test('both lab presentations are pinned at their full verified slots', () => {
   }
 });
 
+
+test('public agenda fills every day through 23:00 and merges adjacent private rest blocks', () => {
+  const dates=Array.from({length:7},(_,i)=>`2026-12-${String(i+6).padStart(2,'0')}`);
+  const events=core.fillRestGaps(data.events,dates);
+  for(const date of dates) {
+    const day=events.filter(e=>e.date===date);
+    assert.equal(day[0].start,'08:00');
+    assert.equal(day.at(-1).end,'23:00');
+    for(let i=1;i<day.length;i++) assert.equal(day[i-1].end,day[i].start);
+  }
+  const evening=events.find(e=>e.date==='2026-12-06'&&e.start==='18:00');
+  assert.equal(evening.end,'19:00');assert.equal(evening.title,'휴식');
+  for(const e of events.filter(e=>e.personal&&e.category==='rest')) {
+    assert.equal(e.title,'휴식');assert.equal(e.room,'');assert.equal(e.description,'');assert.ok(!e.url);
+  }
+  const ics=core.makeICS(events);
+  assert.ok(ics.includes('DTEND:20261206T120000Z'));
+  assert.ok(!/수영복|Myer|436 George|swim/i.test(JSON.stringify(events)));
+});
+
+test('expanded time positions are aligned across days and reserve space for short events', () => {
+  const scale=core.timeScale(data.events);
+  assert.equal(scale.position(480),0);assert.equal(scale.position(1380),scale.height);
+  let previous=-1;
+  for(let m=480;m<=1380;m++){assert.ok(scale.position(m)>previous);previous=scale.position(m);}
+  for(const e of data.events) assert.ok(scale.position(core.minute(e.end))-scale.position(core.minute(e.start))>=128,e.id);
+});
