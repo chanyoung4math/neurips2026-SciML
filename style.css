@@ -479,3 +479,8 @@ a.agenda-title { text-decoration:underline; text-underline-offset:4px; }
 .agenda-details { padding:8px 12px; font-size:15px; }
 .session-posters { padding:4px 20px 24px; margin:0 0 24px 120px; border-left:2px solid var(--line); }
 @media(max-width:700px) { .agenda-event { grid-template-columns:90px minmax(0,1fr) auto; } .agenda-room { grid-column:2; } .session-posters { margin-left:0; } }
+
+/* Poster links are part of the session's agenda row, without a separate panel. */
+.agenda-poster-items { grid-column:2 / -1; min-width:0; }
+.agenda-poster-items .poster-candidate-list { margin:0; }
+@media(max-width:700px) { .agenda-poster-items { grid-column:1 / -1; } }

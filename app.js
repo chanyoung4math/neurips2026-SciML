@@ -209,7 +209,7 @@
         event.links.forEach(item=>choices.append(link(item.label,item.url)));
         agenda.append(choices);
       }
-      renderSessionPosters(event,agenda);
+      renderSessionPosters(event,row);
     }
     $('#conflicts').textContent = conflicts ? `${conflicts} events have overlapping times and are shown side by side. Choose between the overlapping candidates in their details.` : '';
   }
@@ -217,11 +217,9 @@
     if(event.format !== 'Poster') return;
     const candidates=core.posterCandidates([...data.papers,...allPapers.filter(p=>state.saved.has(p.id)||state.added.includes(p.id))],state.day);
     const papers=candidates.filter(p=>p.start===(event.officialStart||event.start) && p.end===(event.officialEnd||event.end));
-    const group=node('section','session-posters');
-    group.setAttribute('aria-label',eventTitle(event)+' 관심 포스터');
-    group.append(node('p','muted','관심 포스터 · 한 편당 20–30분 방문 기준'));
+    if(!papers.length) return;
+    const group=node('div','agenda-poster-items');
     if(event.pinned) group.append(node('p','fineprint','본인·연구실 발표 시간입니다. 아래 목록은 관심 후보이며 다른 포스터 방문은 별도 판단이 필요합니다.'));
-    if(!papers.length) group.append(node('p','muted','선택한 관심 포스터가 없습니다.'));
     const list=node('ul','poster-candidate-list');
     for(const paper of papers) {
       const item=node('li');
@@ -240,6 +238,14 @@
     detail.append(node('div','detail-kind',`${categories[e.category]} · ${dateLabel(e.date)} · AEDT`),node('h3','',eventTitle(e)),node('p','',`Your visit ${e.start}–${e.end}\n${e.personal ? 'Personal plan · 개인 일정' : `Official session ${e.officialStart || e.start}–${e.officialEnd || e.end}`}\n${[e.room,e.board && '#' + e.board].filter(Boolean).join(' · ')}`));
     if (e.titleEn && e.titleEn !== e.title) { const original = node('p','detail-original',e.title); original.lang='ko'; detail.append(original); }
     if (e.description || e.descriptionEn) detail.append(bilingual(e.descriptionEn,e.description,'event-descriptions'));
+    if(e.parentSession) {
+      const session=e.parentSession;
+      detail.append(link(session.title,session.url),node('p','',`전체 세션 ${session.start}–${session.end} AEDT · ${session.eventCount}개 발표`));
+      const talks=node('ul','poster-candidate-list');
+      for(const talk of session.talks) {const item=node('li');item.append(link(talk.title,talk.url),node('span','poster-candidate-meta',talk.authors));talks.append(item);}
+      detail.append(talks,node('p','fineprint','전달받은 발표 목록입니다. 개별 시간이 확인되지 않은 발표는 참석 블록을 추가하지 않았습니다.'));
+    }
+
     const links = node('div','dialog-buttons'); if(e.sessionUrl) links.append(link('Official session ↗',e.sessionUrl)); if (e.url) links.append(link(e.sourceLabel || (e.personal ? 'Map / details ↗' : 'Official page ↗'),e.url));
     (e.links || []).forEach(item=>links.append(link(item.label,item.url)));
     if (e.urlStatus) detail.append(node('p','fineprint',e.urlStatus));

@@ -479,7 +479,7 @@ window.NEURIPS_DATA = {
     },
     {
       "category": "gmsci",
-      "sourceUrl": "https://neurips.cc/Conferences/2026/Schedule",
+      "sourceUrl": "https://neurips.cc/virtual/2026/oral/149476",
       "tierSource": "https://neurips.cc/Conferences/2026/Schedule",
       "city": "Sydney",
       "timezone": "Australia/Sydney",
@@ -509,7 +509,8 @@ window.NEURIPS_DATA = {
       ],
       "reasonEn": "Learns pathwise SDE solution operators to sample molecular systems in fewer steps. A priority oral connecting the numerical analysis of generative models with SciML.",
       "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/149475",
-      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv",
+      "oralUrl": "https://neurips.cc/virtual/2026/oral/149476"
     },
     {
       "category": "gmsci",
@@ -1425,7 +1426,7 @@ window.NEURIPS_DATA = {
     },
     {
       "timezone": "Australia/Sydney",
-      "sourceUrl": "https://neurips.cc/Conferences/2026/Schedule",
+      "sourceUrl": "https://neurips.cc/virtual/2026/session/137647",
       "city": "Sydney",
       "id": "evt-1209-posters3",
       "title": "Sydney Poster Session 3",
@@ -1436,7 +1437,7 @@ window.NEURIPS_DATA = {
       "officialStart": "10:00",
       "officialEnd": "13:00",
       "room": "Hall 1–4",
-      "url": "",
+      "url": "https://neurips.cc/virtual/2026/session/137647",
       "description": "관심 포스터 제목과 공식 링크는 날짜별 일정의 이 세션 바로 아래에서 확인할 수 있습니다.",
       "format": "Poster",
       "categories": [
@@ -1448,11 +1449,11 @@ window.NEURIPS_DATA = {
       "titleEn": "Sydney Poster Session 3",
       "shortTitleEn": "Sydney Poster Session 3",
       "descriptionEn": "See the linked poster titles directly below this session in the daily agenda.",
-      "urlStatus": "공식 세션 URL 확인 필요"
+      "sessionUrl": "https://neurips.cc/virtual/2026/session/137647"
     },
     {
       "timezone": "Australia/Sydney",
-      "sourceUrl": "https://neurips.cc/Conferences/2026/Schedule",
+      "sourceUrl": "https://neurips.cc/virtual/2026/invited-talk/178416",
       "city": "Sydney",
       "id": "evt-1209-ong",
       "title": "To score or not to score",
@@ -1463,13 +1464,12 @@ window.NEURIPS_DATA = {
       "officialStart": "14:00",
       "officialEnd": "15:00",
       "room": "TikTok Entertainment Center",
-      "url": "",
+      "url": "https://neurips.cc/virtual/2026/invited-talk/178416",
       "description": "과학적 발견을 위한 모델 평가와 실험 선택 관점을 넓히는 초청강연입니다.",
       "format": "Invited talk",
       "titleEn": "To score or not to score",
       "shortTitleEn": "Cheng Soon Ong · Invited Talk",
-      "descriptionEn": "An invited talk offering perspectives on model evaluation and experimental selection for scientific discovery.",
-      "urlStatus": "공식 개별 발표 URL 확인 필요"
+      "descriptionEn": "An invited talk offering perspectives on model evaluation and experimental selection for scientific discovery."
     },
     {
       "timezone": "Australia/Sydney",
@@ -1523,7 +1523,7 @@ window.NEURIPS_DATA = {
     },
     {
       "timezone": "Australia/Sydney",
-      "sourceUrl": "https://neurips.cc/Conferences/2026/Schedule",
+      "sourceUrl": "https://neurips.cc/virtual/2026/oral/149476",
       "city": "Sydney",
       "id": "evt-1210-ssfm",
       "title": "Strong Stochastic Flow Maps",
@@ -1534,7 +1534,7 @@ window.NEURIPS_DATA = {
       "officialStart": "15:30",
       "officialEnd": "15:45",
       "room": "Darling Harbour Theatre",
-      "url": "",
+      "url": "https://neurips.cc/virtual/2026/oral/149476",
       "description": "SDE의 경로별 solution map과 적은 단계의 분자 샘플링을 연결하는 우선 추천 oral입니다.",
       "format": "Oral",
       "paperId": "gm-ssfm",
@@ -1543,7 +1543,36 @@ window.NEURIPS_DATA = {
       "titleEn": "Strong Stochastic Flow Maps",
       "shortTitleEn": "SSFM · Oral",
       "descriptionEn": "A priority oral connecting pathwise SDE solution maps with molecular sampling in fewer steps.",
-      "urlStatus": "공식 Oral URL 확인 필요"
+      "parentSession": {
+        "title": "Orals 3B Diffusion & Generative Modeling",
+        "url": "https://neurips.cc/virtual/2026/session/176407",
+        "start": "15:30",
+        "end": "17:00",
+        "eventCount": 5,
+        "talks": [
+          {
+            "title": "Strong Stochastic Flow Maps",
+            "url": "https://neurips.cc/virtual/2026/oral/149476",
+            "authors": "Sam McCallum · Zander Blasingame · Timothy Herschell · Niklas Rindtorff · Alexander Tong · James Foster"
+          },
+          {
+            "title": "Colored Noise Diffusion Sampling",
+            "url": "https://neurips.cc/virtual/2026/oral/148998",
+            "authors": "Hadar Davidson · Noam Issachar · Sagie Benaim"
+          },
+          {
+            "title": "ParetoSlider: Diffusion Models Post-Training for Continuous Reward Control",
+            "url": "https://neurips.cc/virtual/2026/oral/154173",
+            "authors": "Shelly Golan · Michael Finkelson · Ariel Bereslavsky · Yotam Nitzan · Or Patashnik"
+          }
+        ]
+      },
+      "links": [
+        {
+          "label": "Orals 3B Diffusion & Generative Modeling ↗",
+          "url": "https://neurips.cc/virtual/2026/session/176407"
+        }
+      ]
     },
     {
       "timezone": "Australia/Sydney",
