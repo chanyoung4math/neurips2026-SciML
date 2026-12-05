@@ -1333,7 +1333,8 @@ window.NEURIPS_DATA = {
         "status": "pending",
         "mustSee": [],
         "backup": []
-      }
+      },
+      "attendanceIntent": "attend"
     },
     {
       "id": "evt-1208-lunch",
@@ -1432,7 +1433,8 @@ window.NEURIPS_DATA = {
         "status": "pending",
         "mustSee": [],
         "backup": []
-      }
+      },
+      "attendanceIntent": "attend"
     },
     {
       "id": "evt-1208-dinner",
@@ -1506,7 +1508,8 @@ window.NEURIPS_DATA = {
         "status": "pending",
         "mustSee": [],
         "backup": []
-      }
+      },
+      "attendanceIntent": "attend"
     },
     {
       "timezone": "Australia/Sydney",
@@ -1643,7 +1646,8 @@ window.NEURIPS_DATA = {
         "status": "pending",
         "mustSee": [],
         "backup": []
-      }
+      },
+      "attendanceIntent": "attend"
     },
     {
       "timezone": "Australia/Sydney",
@@ -1668,12 +1672,40 @@ window.NEURIPS_DATA = {
       "titleEn": "Sydney Poster Session 5",
       "shortTitleEn": "Sydney Poster Session 5",
       "descriptionEn": "Visit Yechan at S1510 first. Weather and ocean picks: Tyche S4524, Njord S1718, PhysMetrics.Weather S1719, EO-WM S3008. SBNO S2306 and SSFM S4212 are also in this session.",
-      "urlStatus": "공식 세션 URL 확인 필요",
       "posterSelection": {
         "status": "pending",
         "mustSee": [],
         "backup": []
-      }
+      },
+      "attendanceIntent": "attend",
+      "sessionUrl": "https://neurips.cc/virtual/2026/session/137649"
+    },
+    {
+      "id": "evt-1210-award",
+      "title": "Sejnowski - Hinton Award: Overcoming catastrophic forgetting in neural networks",
+      "titleEn": "Sejnowski - Hinton Award: Overcoming catastrophic forgetting in neural networks",
+      "category": "agents",
+      "format": "Award",
+      "date": "2026-12-10",
+      "start": "13:30",
+      "end": "14:00",
+      "officialStart": "13:30",
+      "officialEnd": "14:00",
+      "city": "Sydney",
+      "timezone": "Australia/Sydney",
+      "room": "방 확인 필요",
+      "url": "https://neurips.cc/virtual/2026/award/180677",
+      "sourceUrl": "https://neurips.cc/virtual/2026/award/180677",
+      "tentative": true,
+      "reviewStatus": "pending",
+      "description": "관심 일정. 새 과제를 순차적으로 배울 때 이전 과제의 능력을 유지하는 문제를 다룹니다. 이전 과제에 중요한 가중치의 학습을 선택적으로 늦추는 접근이며, 제공된 초록에는 MNIST 분류와 Atari 게임 순차 학습 실험이 소개됩니다. 나열된 이름은 논문 저자이며 실제 현장 발표자·소속은 확인 필요입니다.",
+      "descriptionEn": "Interest candidate on preserving previously learned tasks during sequential learning, by selectively slowing learning on weights important to earlier tasks. The supplied abstract describes MNIST and sequential Atari experiments. Listed names are paper authors; the on-stage speaker and affiliation are unconfirmed.",
+      "speakers": [
+        {
+          "name": "현장 발표자 확인 필요",
+          "affiliation": null
+        }
+      ]
     },
     {
       "timezone": "Australia/Sydney",
@@ -1689,14 +1721,14 @@ window.NEURIPS_DATA = {
       "officialEnd": "15:45",
       "room": "Darling Harbour Theatre",
       "url": "https://neurips.cc/virtual/2026/oral/149476",
-      "description": "SDE의 경로별 solution map과 적은 단계의 분자 샘플링을 연결하는 우선 추천 oral입니다.",
+      "description": "기존 참석안은 15:30–15:45 SSFM입니다. 현재 Orals 3B / 3D / 3E를 비교 중이며 최종 선택 전입니다. 추천 혼합안: 15:30–16:15 Orals 3B의 SSFM·Colored Noise·ParetoSlider → 16:15–16:30 방 이동 여유 → 16:30–17:00 Pyrmont Theatre의 DIAGNO·Mechanism-Aware. 이 추천 혼합안은 아직 확정하지 않았습니다.",
       "format": "Oral",
       "paperId": "gm-ssfm",
       "shortTitle": "SSFM · Oral",
       "paperUrl": "https://www.alextong.net/publication/mccallum-2026-strongstochasticflowmaps/",
       "titleEn": "Strong Stochastic Flow Maps",
       "shortTitleEn": "SSFM · Oral",
-      "descriptionEn": "A priority oral connecting pathwise SDE solution maps with molecular sampling in fewer steps.",
+      "descriptionEn": "Existing visit: SSFM, 15:30–15:45. Thursday oral selection is pending. Proposed route: Orals 3B 15:30–16:15, transfer buffer 16:15–16:30, then DIAGNO and Mechanism-Aware in Orals 3D 16:30–17:00. The proposed extension has not been selected.",
       "parentSession": {
         "title": "Orals 3B Diffusion & Generative Modeling",
         "url": "https://neurips.cc/virtual/2026/session/176407",
@@ -1707,26 +1739,42 @@ window.NEURIPS_DATA = {
           {
             "title": "Strong Stochastic Flow Maps",
             "url": "https://neurips.cc/virtual/2026/oral/149476",
-            "authors": "Sam McCallum · Zander Blasingame · Timothy Herschell · Niklas Rindtorff · Alexander Tong · James Foster"
+            "authors": "Sam McCallum · Zander Blasingame · Timothy Herschell · Niklas Rindtorff · Alexander Tong · James Foster",
+            "start": "15:30",
+            "end": "15:45"
           },
           {
             "title": "Colored Noise Diffusion Sampling",
             "url": "https://neurips.cc/virtual/2026/oral/148998",
-            "authors": "Hadar Davidson · Noam Issachar · Sagie Benaim"
+            "authors": "Hadar Davidson · Noam Issachar · Sagie Benaim",
+            "start": "15:45",
+            "end": "16:00"
           },
           {
             "title": "ParetoSlider: Diffusion Models Post-Training for Continuous Reward Control",
             "url": "https://neurips.cc/virtual/2026/oral/154173",
-            "authors": "Shelly Golan · Michael Finkelson · Ariel Bereslavsky · Yotam Nitzan · Or Patashnik"
+            "authors": "Shelly Golan · Michael Finkelson · Ariel Bereslavsky · Yotam Nitzan · Or Patashnik",
+            "start": "16:00",
+            "end": "16:15"
           }
         ]
       },
       "links": [
         {
-          "label": "Orals 3B Diffusion & Generative Modeling ↗",
+          "label": "Orals 3B Diffusion & Generative Modeling · Darling Harbour Theatre",
           "url": "https://neurips.cc/virtual/2026/session/176407"
+        },
+        {
+          "label": "Orals 3D Time Series, Earth & Climate Modeling · Pyrmont Theatre",
+          "url": "https://neurips.cc/virtual/2026/session/176409"
+        },
+        {
+          "label": "Orals 3E Uncertainty Quantification & Calibration · Parkside 1",
+          "url": "https://neurips.cc/virtual/2026/session/176410"
         }
-      ]
+      ],
+      "reviewStatus": "pending",
+      "tentative": true
     },
     {
       "timezone": "Australia/Sydney",
@@ -1750,7 +1798,15 @@ window.NEURIPS_DATA = {
       "titleEn": "DIAGNO: Diagonal Spherical Neural Operators for Heterogeneous Earth Dynamics Modeling",
       "shortTitleEn": "DIAGNO · Oral",
       "descriptionEn": "DIAGNO: Diagonal Spherical Neural Operators for Heterogeneous Earth Dynamics Modeling. Compare its spherical spectral-space operator design with methods used in the lab.",
-      "urlStatus": "공식 Oral URL 확인 필요"
+      "urlStatus": "공식 Oral URL 확인 필요",
+      "links": [
+        {
+          "label": "Orals 3D Time Series, Earth & Climate Modeling · Pyrmont Theatre",
+          "url": "https://neurips.cc/virtual/2026/session/176409"
+        }
+      ],
+      "reviewStatus": "pending",
+      "tentative": true
     },
     {
       "timezone": "Australia/Sydney",
@@ -1774,11 +1830,19 @@ window.NEURIPS_DATA = {
       "titleEn": "Mechanism-Aware Ensemble Conditioning for Data-Limited Emulation of Extreme Events",
       "shortTitleEn": "Mechanism-Aware · Oral",
       "descriptionEn": "An approach to emulating extreme events with limited data. An optional oral immediately following DIAGNO in the same room.",
-      "urlStatus": "공식 Oral URL 확인 필요"
+      "urlStatus": "공식 Oral URL 확인 필요",
+      "links": [
+        {
+          "label": "Orals 3D Time Series, Earth & Climate Modeling · Pyrmont Theatre",
+          "url": "https://neurips.cc/virtual/2026/session/176409"
+        }
+      ],
+      "reviewStatus": "pending",
+      "tentative": true
     },
     {
       "timezone": "Australia/Sydney",
-      "sourceUrl": "https://neurips.cc/Conferences/2026/Schedule",
+      "sourceUrl": "https://neurips.cc/virtual/2026/session/137650",
       "city": "Sydney",
       "id": "evt-1210-posters6",
       "title": "Sydney Poster Session 6",
@@ -1789,7 +1853,7 @@ window.NEURIPS_DATA = {
       "officialStart": "17:00",
       "officialEnd": "20:00",
       "room": "Hall 1–4 · S2004",
-      "url": "",
+      "url": "https://neurips.cc/virtual/2026/session/137650",
       "description": "관심 포스터 제목과 공식 링크는 날짜별 일정의 이 세션 바로 아래에서 확인할 수 있습니다.",
       "format": "Poster",
       "categories": [
@@ -1799,12 +1863,13 @@ window.NEURIPS_DATA = {
       "titleEn": "Sydney Poster Session 6",
       "shortTitleEn": "Sydney Poster Session 6",
       "descriptionEn": "See the linked poster titles directly below this session in the daily agenda.",
-      "urlStatus": "공식 세션 URL 확인 필요",
       "posterSelection": {
         "status": "pending",
         "mustSee": [],
         "backup": []
-      }
+      },
+      "attendanceIntent": "attend",
+      "sessionUrl": "https://neurips.cc/virtual/2026/session/137650"
     },
     {
       "id": "evt-1210-koalas",
@@ -2058,6 +2123,61 @@ window.NEURIPS_DATA = {
       "backupCount": 2,
       "minutesPerPoster": "20–30",
       "requiresUserConfirmation": true
+    },
+    "posterSessionAttendance": {
+      "target": "all-six",
+      "status": "planned",
+      "timingReview": "본인·연구실 발표 및 목요일 외부 행사와의 시간 배분은 일괄 확인 필요"
+    },
+    "posterBackupCountDecision": "팁은 4+4. 실제 선정 기준을 기존 4+2에서 변경할지는 사용자 답변 대기.",
+    "thursdayOralChoice": {
+      "status": "pending",
+      "options": [
+        {
+          "label": "Orals 3B Diffusion & Generative Modeling · Darling Harbour Theatre",
+          "url": "https://neurips.cc/virtual/2026/session/176407"
+        },
+        {
+          "label": "Orals 3D Time Series, Earth & Climate Modeling · Pyrmont Theatre",
+          "url": "https://neurips.cc/virtual/2026/session/176409"
+        },
+        {
+          "label": "Orals 3E Uncertainty Quantification & Calibration · Parkside 1",
+          "url": "https://neurips.cc/virtual/2026/session/176410"
+        }
+      ],
+      "recommendedRoute": [
+        {
+          "start": "15:30",
+          "end": "16:15",
+          "session": "Orals 3B",
+          "room": "Darling Harbour Theatre",
+          "talks": [
+            "Strong Stochastic Flow Maps",
+            "Colored Noise Diffusion Sampling",
+            "ParetoSlider"
+          ]
+        },
+        {
+          "start": "16:15",
+          "end": "16:30",
+          "activity": "이동 여유 · 실제 방 간 이동 시간 미확인"
+        },
+        {
+          "start": "16:30",
+          "end": "17:00",
+          "session": "Orals 3D",
+          "room": "Pyrmont Theatre",
+          "talks": [
+            "DIAGNO",
+            "Mechanism-Aware Ensemble Conditioning"
+          ]
+        }
+      ]
     }
-  }
+  },
+  "conferenceTips": [
+    "학회 참석 일주일 전, 듣고 싶은 Oral과 Invited Talk을 정한다.",
+    "각 포스터 세션마다 꼭 들을 4편과 제목이 관심 가는 후보 4편을 알아둔다."
+  ]
 };

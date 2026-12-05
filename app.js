@@ -46,7 +46,7 @@
     return content;
   }
   const eventTitle = event => event.titleEn || event.title;
-  const displayEventTitle = event => eventTitle(event) + (event.posterSelection?.status==='pending' ? ' (확정 필요)' : '');
+  const displayEventTitle = event => eventTitle(event) + (event.posterSelection?.status==='pending' || event.reviewStatus==='pending' ? ' (확정 필요)' : '');
   function speakerText(event) {
     return (event.speakers || []).map(s=>`${s.name} · ${s.affiliation || '(소속?)'}${s.affiliationNote ? ' · '+s.affiliationNote : ''}`).join(' / ');
   }
