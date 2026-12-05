@@ -17,5 +17,7 @@ Updated: 2026-12-05 · 대화에서 확인한 연구 관심
 
 - Overcoming catastrophic forgetting 수상 발표에 관심을 보였다. 목요일에는 생성모델·수치해석(3B), 시계열·지구 시스템(3D), 불확실성·보장(3E)을 비교 중이며 최종 선택 전이다.
 
+- The Future of AI Evaluation 참석을 선택했다. Physical Understanding, Diffusion Language Models, World Models in Physical AI, RealPDE 프로그램에 관심을 보였다. 이들 사이의 고정 우선순위나 개별 발표 선택은 아직 확정하지 않았다.
+
 새로운 선택과 이유를 확인하면서 갱신한다. 추론한 취향은 명시한 선호와 구분한다. 생활 일정은 기록하지 않는다.
 

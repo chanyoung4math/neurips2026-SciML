@@ -1721,6 +1721,33 @@ window.NEURIPS_DATA = {
       ]
     },
     {
+      "id": "evt-1210-evaluation",
+      "title": "The Future of AI Evaluation",
+      "titleEn": "The Future of AI Evaluation",
+      "date": "2026-12-10",
+      "start": "14:00",
+      "end": "15:00",
+      "officialStart": "14:00",
+      "officialEnd": "15:00",
+      "format": "Invited talk",
+      "category": "agents",
+      "city": "Sydney",
+      "timezone": "Australia/Sydney",
+      "room": "방 확인 필요",
+      "url": "https://neurips.cc/virtual/2026/invited-talk/178418",
+      "sourceUrl": "https://neurips.cc/virtual/2026/invited-talk/178418",
+      "speakers": [
+        {
+          "name": "José Hernández-Orallo",
+          "affiliation": "University of Cambridge / TU Valencia",
+          "affiliationNote": "Director of Research / Professor (partial leave)",
+          "sourceUrl": "https://neurips.cc/virtual/2026/invited-talk/178418"
+        }
+      ],
+      "description": "단일 벤치마크 점수를 넘어 능력과 행동 성향을 평가하고, 실제 성능과 위험을 예측하는 문제를 다룹니다. 지속학습, 평가 인식, sandbagging과 평가자 조작, 감독의 자동화 범위를 논합니다.",
+      "descriptionEn": "Evaluating capability and propensity profiles beyond benchmark averages, with continual learning, evaluation awareness, sandbagging, judge manipulation and scalable oversight."
+    },
+    {
       "timezone": "Australia/Sydney",
       "sourceUrl": "https://neurips.cc/virtual/2026/oral/149476",
       "city": "Sydney",
@@ -1916,11 +1943,25 @@ window.NEURIPS_DATA = {
       "officialEnd": "10:20",
       "room": "MR C3.2",
       "url": "https://eethanshi.github.io/stochastic-dynamics-2026/",
-      "description": "주최자 프로그램 확인: Anima Anandkumar 09:10–09:45, Zongyi Li 09:45–10:20. 개별 강연 제목은 미공개. Neural operators, SDE/SPDE, 과학 응용을 연결하는 워크숍입니다.",
+      "description": "주최자 프로그램 확인: Anima Anandkumar 09:10–09:45, Zongyi Li 09:45–10:20. 개별 강연 제목은 미공개. Neural operators, SDE/SPDE, 과학 응용을 연결하는 워크숍입니다. 금요일 다른 워크숍과 비교 중입니다. Physical Understanding의 10:30 Sergey Levine, 10:50 Shuang Li, 11:10 Lu Lu를 우선 검토합니다. 현 위치에서의 방 이동은 확인 필요이며 아직 참석 블록을 추가하지 않았습니다.",
       "format": "Workshop",
       "titleEn": "AI for Stochastic Dynamics · Morning Invited Talks",
       "shortTitleEn": "Stochastic Dynamics · Invited Talks",
-      "descriptionEn": "Confirmed in the organizer’s program: Anima Anandkumar 09:10–09:45 and Zongyi Li 09:45–10:20. Individual talk titles are not published. The workshop connects neural operators, SDEs/SPDEs, and scientific applications."
+      "descriptionEn": "Confirmed in the organizer’s program: Anima Anandkumar 09:10–09:45 and Zongyi Li 09:45–10:20. Individual talk titles are not published. The workshop connects neural operators, SDEs/SPDEs, and scientific applications.",
+      "links": [
+        {
+          "label": "금요일 비교 후보 · Physical Understanding for Decision-Making: Bridging Foundation Models and Reliable Agents",
+          "url": "https://neurips.cc/virtual/2026/workshop/137526"
+        },
+        {
+          "label": "금요일 비교 후보 · Diffusion Language Models: Foundations, Efficiency, and Reasoning",
+          "url": "https://neurips.cc/virtual/2026/workshop/137483"
+        },
+        {
+          "label": "금요일 비교 후보 · World Models in Physical AI",
+          "url": "https://neurips.cc/virtual/2026/workshop/137511"
+        }
+      ]
     },
     {
       "timezone": "Australia/Sydney",
@@ -1941,7 +1982,13 @@ window.NEURIPS_DATA = {
       "titleEn": "AI for Stochastic Dynamics · Nikola Kovachki",
       "shortTitleEn": "Nikola Kovachki · Invited Talk",
       "descriptionEn": "Tentative pending the Snorkel Safari meeting point and check-in time. The side event takes priority; travel may require skipping this talk.",
-      "tentative": true
+      "tentative": true,
+      "links": [
+        {
+          "label": "비교 후보 · NeurIPS 2026 RealPDE Competition: Scientific ML for Real-world Physical Systems",
+          "url": "https://neurips.cc/virtual/2026/competition/137695"
+        }
+      ]
     },
     {
       "id": "evt-1211-snorkel",
@@ -2188,6 +2235,131 @@ window.NEURIPS_DATA = {
         }
       ],
       "causalInferencePriority": "낮음: 인과추론 자체에 큰 관심은 없음. ITE 발표를 위해 추천 동선을 변경하지 않음. Oral/Poster 링크는 참고용으로 보존."
+    },
+    "fridayCandidates": {
+      "status": "pending",
+      "options": [
+        {
+          "title": "Physical Understanding for Decision-Making: Bridging Foundation Models and Reliable Agents",
+          "url": "https://neurips.cc/virtual/2026/workshop/137526",
+          "start": "08:00",
+          "end": "17:00",
+          "room": null,
+          "recommendation": "우선 검토: 10:30–11:30. 개별 종료 시각은 미제공; 다음 발표 시작 시각을 참고한 참석 제안.",
+          "talks": [
+            {
+              "start": "09:10",
+              "title": "Physical AI Learns across Language, Vision, and Action",
+              "speaker": "Tsung-Yi Lin",
+              "affiliation": "NVIDIA"
+            },
+            {
+              "start": "10:30",
+              "title": "How do we train foundation models to understand the physical world?",
+              "speaker": "Sergey Levine",
+              "affiliation": "UC Berkeley"
+            },
+            {
+              "start": "10:50",
+              "title": "From Learned Skills to Agentic Robots",
+              "speaker": "Shuang Li",
+              "affiliation": "Google DeepMind"
+            },
+            {
+              "start": "11:10",
+              "title": "Physics-informed foundation neural operators and diffusion models over function spaces",
+              "speaker": "Lu Lu",
+              "affiliation": "Yale University"
+            }
+          ]
+        },
+        {
+          "title": "Diffusion Language Models: Foundations, Efficiency, and Reasoning",
+          "url": "https://neurips.cc/virtual/2026/workshop/137483",
+          "start": "08:00",
+          "end": "17:00",
+          "room": null,
+          "recommendation": "추론 효율·병렬 디코딩 관심 후보. 대부분 초청강연 제목/초록 미제공으로 개별 강연 우선순위 미정.",
+          "breaks": [
+            {
+              "start": "09:35",
+              "nextStart": "10:35",
+              "title": "Poster Session I + Coffee"
+            },
+            {
+              "start": "12:05",
+              "nextStart": "13:00",
+              "title": "Lunch Break",
+              "foodProvided": null
+            },
+            {
+              "start": "14:10",
+              "nextStart": "15:10",
+              "title": "Poster Session II + Coffee"
+            }
+          ]
+        },
+        {
+          "title": "World Models in Physical AI",
+          "url": "https://neurips.cc/virtual/2026/workshop/137511",
+          "start": "08:00",
+          "end": "17:00",
+          "room": null,
+          "recommendation": "예측 정확도와 계획 성능의 차이, 분포 변화, 행동에 유용한 표현을 다루는 제목 후보. 개별 발표 시각/초록 미제공."
+        },
+        {
+          "title": "NeurIPS 2026 RealPDE Competition: Scientific ML for Real-world Physical Systems",
+          "url": "https://neurips.cc/virtual/2026/competition/137695",
+          "start": "13:00",
+          "end": "15:15",
+          "room": null,
+          "recommendation": "실측 유동·sim-to-real·온라인 적응으로 연구 연결성 높음. Safari 우선 결정 유지; 13시대도 집결 장소·이동시간 확인 전 참석 확정 불가.",
+          "talks": [
+            {
+              "start": "13:15",
+              "title": "On Pretraining Scientific Foundation Models",
+              "speaker": "Nils Thuerey",
+              "affiliation": null
+            },
+            {
+              "start": "13:30",
+              "title": "A Foundation Model for Full Vehicle Crash Simulation",
+              "speaker": "Johannes Brandstetter",
+              "affiliation": null
+            },
+            {
+              "start": "14:25",
+              "title": "Agentic exploration for real-flow test-time adaptation: Sim-to-Real Souping, Gradient-Free Correction, and Self-Tuning Intervals",
+              "speaker": "Nikolaj Takata Mücke · Syver Døving Agdestein",
+              "affiliation": null
+            },
+            {
+              "start": "14:55",
+              "title": "Gradient-Free Test-Time Adaptation with Evidence-Gated Online Memories for Long-Horizon Flow Forecasting",
+              "speaker": "Sanjayan Pradeep Kumar Sreekala · Chinmayan Pradeep Kumar Sreekala",
+              "affiliation": null
+            }
+          ]
+        }
+      ],
+      "existingPriority": "Snorkel Safari 14:00–17:30 우선. 참가 승인·집결장소 미확인.",
+      "conflicts": [
+        "09:10 Physical Understanding의 Tsung-Yi Lin과 기존 Stochastic Dynamics 오전 강연 충돌",
+        "DLM 10:35 Arash Vahdat과 Physical Understanding 10:30–11:30 권장 구간 충돌",
+        "RealPDE 13:15·13:30과 기존 13:00–13:35 Kovachki 후보 충돌",
+        "RealPDE 오후·DLM 오후·Physical Understanding 오후와 Safari 충돌"
+      ],
+      "reviewTiming": "전체 일정 일괄 검토 때 선택; 추천을 자동 확정하지 않음"
+    },
+    "workshopReception": {
+      "title": "Workshop Reception",
+      "date": "2026-12-11",
+      "start": "17:30",
+      "end": "19:30",
+      "room": "Exhibition Centre · Halls 1–4",
+      "url": "https://neurips.cc/virtual/2026/reception/180684",
+      "status": "이동 확인 후 검토",
+      "foodProvided": null
     }
   },
   "conferenceTips": [
