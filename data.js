@@ -1056,8 +1056,8 @@ window.NEURIPS_DATA = {
       "timezone": "Australia/Sydney",
       "start": "10:00",
       "end": "10:40",
-      "title": "Registration · 배지 수령",
-      "titleEn": "Registration · 배지 수령",
+      "title": "Registration",
+      "titleEn": "Registration",
       "category": "logistics",
       "room": "ICC 등록 데스크",
       "url": "https://neurips.cc/virtual/2026/registration-desk/181366",
@@ -1157,8 +1157,8 @@ window.NEURIPS_DATA = {
       "timezone": "Australia/Sydney",
       "start": "16:30",
       "end": "16:40",
-      "title": "Coffee & Snacks · 간식",
-      "titleEn": "Coffee & Snacks · 간식",
+      "title": "Coffee & Snacks",
+      "titleEn": "Coffee & Snacks",
       "category": "rest",
       "room": "배부 장소 현장 확인",
       "url": "https://neurips.cc/virtual/2026/break/180649",
@@ -1302,7 +1302,7 @@ window.NEURIPS_DATA = {
       "officialEnd": "13:00",
       "room": "Hall 1–4",
       "url": "https://neurips.cc/virtual/2026/session/137645",
-      "description": "한 편당 20–30분을 기준으로 관람합니다. 논문별 후보와 공식 링크는 날짜를 선택하면 아래 목록에 표시됩니다. 이동·대화 여유를 두고 일부 후보를 선택하세요.",
+      "description": "관심 포스터 제목과 공식 링크는 날짜별 일정의 이 세션 바로 아래에서 확인할 수 있습니다.",
       "format": "Poster",
       "categories": [
         "sciml",
@@ -1310,8 +1310,9 @@ window.NEURIPS_DATA = {
       ],
       "titleEn": "Sydney Poster Session 1",
       "shortTitleEn": "Sydney Poster Session 1",
-      "descriptionEn": "",
-      "shortTitle": "Sydney Poster Session 1"
+      "descriptionEn": "See the linked poster titles directly below this session in the daily agenda.",
+      "shortTitle": "Sydney Poster Session 1",
+      "sessionUrl": "https://neurips.cc/virtual/2026/session/137645"
     },
     {
       "id": "evt-1208-lunch",
@@ -1378,7 +1379,7 @@ window.NEURIPS_DATA = {
       "sourceUrl": "https://neurips.cc/Conferences/2026/Schedule",
       "city": "Sydney",
       "id": "evt-1208-chanyoung",
-      "title": "Sydney Poster Session 2 · 본인 발표",
+      "title": "Sydney Poster Session 2",
       "category": "lab",
       "date": "2026-12-08",
       "start": "17:00",
@@ -1394,8 +1395,8 @@ window.NEURIPS_DATA = {
       "paperId": "qml-nqsol",
       "pinned": true,
       "shortTitle": "Sydney Poster Session 2 · 본인 발표",
-      "titleEn": "Sydney Poster Session 2 · 본인 발표",
-      "shortTitleEn": "Sydney Poster Session 2 · 본인 발표",
+      "titleEn": "Sydney Poster Session 2",
+      "shortTitleEn": "Sydney Poster Session 2",
       "descriptionEn": "",
       "projectUrl": "https://chanyoung4math.github.io/neurips2026-nvqls/",
       "links": [
@@ -1403,7 +1404,8 @@ window.NEURIPS_DATA = {
           "label": "Sydney Poster Session 2 ↗",
           "url": "https://neurips.cc/virtual/2026/session/137646"
         }
-      ]
+      ],
+      "sessionUrl": "https://neurips.cc/virtual/2026/session/137646"
     },
     {
       "id": "evt-1208-dinner",
@@ -1426,7 +1428,7 @@ window.NEURIPS_DATA = {
       "sourceUrl": "https://neurips.cc/Conferences/2026/Schedule",
       "city": "Sydney",
       "id": "evt-1209-posters3",
-      "title": "포스터 3 · QML / 생성모델 / SciML",
+      "title": "Sydney Poster Session 3",
       "category": "gmsci",
       "date": "2026-12-09",
       "start": "10:15",
@@ -1434,8 +1436,8 @@ window.NEURIPS_DATA = {
       "officialStart": "10:00",
       "officialEnd": "13:00",
       "room": "Hall 1–4",
-      "url": "https://neurips.cc/Conferences/2026/Schedule",
-      "description": "우선: OroPrecipBench S4924, EBO S2311, Entangler S1209. Bio 관심 시 GPFlow S1818·ZeUS S1710, 생성모델 방법론은 PICSB S2307을 선택합니다.",
+      "url": "",
+      "description": "관심 포스터 제목과 공식 링크는 날짜별 일정의 이 세션 바로 아래에서 확인할 수 있습니다.",
       "format": "Poster",
       "categories": [
         "qml",
@@ -1443,16 +1445,17 @@ window.NEURIPS_DATA = {
         "sciml",
         "robotics"
       ],
-      "titleEn": "Poster Session 3 · QML / Generative Models / SciML",
-      "shortTitleEn": "Poster 3 · QML / Generation",
-      "descriptionEn": "Prioritize OroPrecipBench S4924, EBO S2311, and Entangler S1209. For biology, select GPFlow S1818 or ZeUS S1710; for generative methodology, PICSB S2307."
+      "titleEn": "Sydney Poster Session 3",
+      "shortTitleEn": "Sydney Poster Session 3",
+      "descriptionEn": "See the linked poster titles directly below this session in the daily agenda.",
+      "urlStatus": "공식 세션 URL 확인 필요"
     },
     {
       "timezone": "Australia/Sydney",
       "sourceUrl": "https://neurips.cc/Conferences/2026/Schedule",
       "city": "Sydney",
       "id": "evt-1209-ong",
-      "title": "To score or not to score · Cheng Soon Ong",
+      "title": "To score or not to score",
       "category": "sciml",
       "date": "2026-12-09",
       "start": "14:00",
@@ -1460,19 +1463,20 @@ window.NEURIPS_DATA = {
       "officialStart": "14:00",
       "officialEnd": "15:00",
       "room": "TikTok Entertainment Center",
-      "url": "https://neurips.cc/Conferences/2026/InvitedSpeakers?location=sydney",
+      "url": "",
       "description": "과학적 발견을 위한 모델 평가와 실험 선택 관점을 넓히는 초청강연입니다.",
       "format": "Invited talk",
-      "titleEn": "To score or not to score · Cheng Soon Ong",
+      "titleEn": "To score or not to score",
       "shortTitleEn": "Cheng Soon Ong · Invited Talk",
-      "descriptionEn": "An invited talk offering perspectives on model evaluation and experimental selection for scientific discovery."
+      "descriptionEn": "An invited talk offering perspectives on model evaluation and experimental selection for scientific discovery.",
+      "urlStatus": "공식 개별 발표 URL 확인 필요"
     },
     {
       "timezone": "Australia/Sydney",
       "sourceUrl": "https://neurips.cc/Conferences/2026/Schedule",
       "city": "Sydney",
       "id": "evt-1209-posters4",
-      "title": "포스터 4 · 구조 보존 / spectral operator",
+      "title": "Sydney Poster Session 4",
       "category": "sciml",
       "date": "2026-12-09",
       "start": "17:15",
@@ -1480,23 +1484,24 @@ window.NEURIPS_DATA = {
       "officialStart": "17:00",
       "officialEnd": "20:00",
       "room": "Hall 1–4",
-      "url": "https://neurips.cc/Conferences/2026/Schedule",
-      "description": "RHMP Spotlight S4826, Adaptive Multiscale Operator Correction S4524, Neural Operator-based Curriculum Learning S2302를 우선합니다. QML 쪽을 더 보고 싶으면 Q-Residual Physics S2409 또는 VMC Excited States S2201로 교체할 수 있습니다. 기상 예측 비교 모델로 STRATA S1817도 같은 세션에 있습니다.",
+      "url": "",
+      "description": "관심 포스터 제목과 공식 링크는 날짜별 일정의 이 세션 바로 아래에서 확인할 수 있습니다.",
       "format": "Poster",
       "categories": [
         "sciml",
         "qml"
       ],
-      "titleEn": "Poster Session 4 · Structure Preservation / Spectral Operators",
-      "shortTitleEn": "Poster 4 · Structure / Operators",
-      "descriptionEn": "Prioritize RHMP Spotlight S4826, Adaptive Multiscale Operator Correction S4524, and Neural Operator-based Curriculum Learning S2302. For more QML, substitute Q-Residual Physics S2409 or VMC Excited States S2201. STRATA S1817 is in the same session as an atmospheric-model comparison."
+      "titleEn": "Sydney Poster Session 4",
+      "shortTitleEn": "Sydney Poster Session 4",
+      "descriptionEn": "See the linked poster titles directly below this session in the daily agenda.",
+      "urlStatus": "공식 세션 URL 확인 필요"
     },
     {
       "timezone": "Australia/Sydney",
       "sourceUrl": "https://neurips.cc/Conferences/2026/Schedule",
       "city": "Sydney",
       "id": "evt-1210-yechan",
-      "title": "예찬 · CVaR Deep Optimal Stopping",
+      "title": "Sydney Poster Session 5",
       "category": "lab",
       "date": "2026-12-10",
       "start": "10:00",
@@ -1511,9 +1516,10 @@ window.NEURIPS_DATA = {
       "required": true,
       "pinned": true,
       "shortTitle": "예찬 · CVaR #S1510",
-      "titleEn": "Yechan · CVaR Deep Optimal Stopping",
-      "shortTitleEn": "Yechan · CVaR #S1510",
-      "descriptionEn": "Visit Yechan at S1510 first. Weather and ocean picks: Tyche S4524, Njord S1718, PhysMetrics.Weather S1719, EO-WM S3008. SBNO S2306 and SSFM S4212 are also in this session."
+      "titleEn": "Sydney Poster Session 5",
+      "shortTitleEn": "Sydney Poster Session 5",
+      "descriptionEn": "Visit Yechan at S1510 first. Weather and ocean picks: Tyche S4524, Njord S1718, PhysMetrics.Weather S1719, EO-WM S3008. SBNO S2306 and SSFM S4212 are also in this session.",
+      "urlStatus": "공식 세션 URL 확인 필요"
     },
     {
       "timezone": "Australia/Sydney",
@@ -1528,7 +1534,7 @@ window.NEURIPS_DATA = {
       "officialStart": "15:30",
       "officialEnd": "15:45",
       "room": "Darling Harbour Theatre",
-      "url": "https://neurips.cc/Conferences/2026/Schedule",
+      "url": "",
       "description": "SDE의 경로별 solution map과 적은 단계의 분자 샘플링을 연결하는 우선 추천 oral입니다.",
       "format": "Oral",
       "paperId": "gm-ssfm",
@@ -1536,14 +1542,15 @@ window.NEURIPS_DATA = {
       "paperUrl": "https://www.alextong.net/publication/mccallum-2026-strongstochasticflowmaps/",
       "titleEn": "Strong Stochastic Flow Maps",
       "shortTitleEn": "SSFM · Oral",
-      "descriptionEn": "A priority oral connecting pathwise SDE solution maps with molecular sampling in fewer steps."
+      "descriptionEn": "A priority oral connecting pathwise SDE solution maps with molecular sampling in fewer steps.",
+      "urlStatus": "공식 Oral URL 확인 필요"
     },
     {
       "timezone": "Australia/Sydney",
       "sourceUrl": "https://neurips.cc/Conferences/2026/Schedule",
       "city": "Sydney",
       "id": "evt-1210-diagno",
-      "title": "DIAGNO · Diagonal Spherical Neural Operators",
+      "title": "DIAGNO: Diagonal Spherical Neural Operators for Heterogeneous Earth Dynamics Modeling",
       "category": "sciml",
       "date": "2026-12-10",
       "start": "16:30",
@@ -1551,15 +1558,16 @@ window.NEURIPS_DATA = {
       "officialStart": "16:30",
       "officialEnd": "16:45",
       "room": "Pyrmont Theatre",
-      "url": "https://neurips.cc/Conferences/2026/Schedule",
+      "url": "",
       "description": "DIAGNO: Diagonal Spherical Neural Operators for Heterogeneous Earth Dynamics Modeling. 구면 spectral space의 operator 설계를 연구실 방법과 비교해 보세요.",
       "format": "Oral",
       "paperId": "sciml-diagno",
       "shortTitle": "DIAGNO · Oral",
       "paperUrl": "https://arxiv.org/abs/2611.16356",
-      "titleEn": "DIAGNO · Diagonal Spherical Neural Operators",
+      "titleEn": "DIAGNO: Diagonal Spherical Neural Operators for Heterogeneous Earth Dynamics Modeling",
       "shortTitleEn": "DIAGNO · Oral",
-      "descriptionEn": "DIAGNO: Diagonal Spherical Neural Operators for Heterogeneous Earth Dynamics Modeling. Compare its spherical spectral-space operator design with methods used in the lab."
+      "descriptionEn": "DIAGNO: Diagonal Spherical Neural Operators for Heterogeneous Earth Dynamics Modeling. Compare its spherical spectral-space operator design with methods used in the lab.",
+      "urlStatus": "공식 Oral URL 확인 필요"
     },
     {
       "timezone": "Australia/Sydney",
@@ -1574,7 +1582,7 @@ window.NEURIPS_DATA = {
       "officialStart": "16:45",
       "officialEnd": "17:00",
       "room": "Pyrmont Theatre",
-      "url": "https://neurips.cc/Conferences/2026/Schedule",
+      "url": "",
       "description": "데이터가 적은 극단 사건을 emulation하는 방법. DIAGNO와 같은 방에서 이어지는 선택 oral입니다.",
       "format": "Oral",
       "paperId": "sciml-mechanism-aware",
@@ -1582,14 +1590,15 @@ window.NEURIPS_DATA = {
       "paperUrl": "https://www.mit.edu/~thieli/papers/mechanismaware/",
       "titleEn": "Mechanism-Aware Ensemble Conditioning for Data-Limited Emulation of Extreme Events",
       "shortTitleEn": "Mechanism-Aware · Oral",
-      "descriptionEn": "An approach to emulating extreme events with limited data. An optional oral immediately following DIAGNO in the same room."
+      "descriptionEn": "An approach to emulating extreme events with limited data. An optional oral immediately following DIAGNO in the same room.",
+      "urlStatus": "공식 Oral URL 확인 필요"
     },
     {
       "timezone": "Australia/Sydney",
       "sourceUrl": "https://neurips.cc/Conferences/2026/Schedule",
       "city": "Sydney",
       "id": "evt-1210-posters6",
-      "title": "포스터 6 · Operator learning 사후 UQ",
+      "title": "Sydney Poster Session 6",
       "category": "sciml",
       "date": "2026-12-10",
       "start": "17:15",
@@ -1597,16 +1606,17 @@ window.NEURIPS_DATA = {
       "officialStart": "17:00",
       "officialEnd": "20:00",
       "room": "Hall 1–4 · S2004",
-      "url": "https://neurips.cc/Conferences/2026/Schedule",
-      "description": "17:15–17:30 짧게 관람 후 외부 행사 이동을 위해 출발. Geometry-Aware Post-Hoc Uncertainty Quantification in Operator Learning S2004 우선.",
+      "url": "",
+      "description": "관심 포스터 제목과 공식 링크는 날짜별 일정의 이 세션 바로 아래에서 확인할 수 있습니다.",
       "format": "Poster",
       "categories": [
         "sciml",
         "qml"
       ],
-      "titleEn": "Poster Session 6 · Post-Hoc UQ for Operator Learning",
-      "shortTitleEn": "Poster 6 · Operator UQ",
-      "descriptionEn": "Brief poster visit, 17:15–17:30; then allow 30 minutes to reach the 18:00 side event. Prioritize Geometry-Aware Post-Hoc Uncertainty Quantification in Operator Learning, S2004."
+      "titleEn": "Sydney Poster Session 6",
+      "shortTitleEn": "Sydney Poster Session 6",
+      "descriptionEn": "See the linked poster titles directly below this session in the daily agenda.",
+      "urlStatus": "공식 세션 URL 확인 필요"
     },
     {
       "id": "evt-1210-koalas",

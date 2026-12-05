@@ -134,7 +134,7 @@
         links.append(button('날짜별 포스터 목록 ↗','',() => {
           state.saved.add(p.id); state.day=(p.poster || p).date;
           persist(); renderCalendar(); renderPapers();
-          $('#daily-posters').scrollIntoView({block:'start'});
+          $('#agenda').scrollIntoView({block:'start'});
         }));
       }
       if (p.city === 'Sydney' && (p.oral || p.sessionType === 'Oral')) {
@@ -185,7 +185,7 @@
         block.style.left = `calc(${e.lane * 100/e.lanes}% + 3px)`;
         block.style.width = `calc(${100/e.lanes}% - 6px)`;
         block.title = `${e.start}–${e.end} · ${eventTitle(e)}`; block.setAttribute('aria-label',`${dateLabel(e.date)} ${e.start}–${e.end} ${eventTitle(e)}`);
-        block.append(node('small','',`${e.start}–${e.end}`),node('strong','',e.shortTitleEn || e.titleEn || e.shortTitle || e.title));
+        block.append(node('strong','',eventTitle(e)));
         body.append(block);
       });
       day.append(header,body); calendar.append(day);
@@ -197,43 +197,41 @@
     const selectedEvents = events.filter(e => e.date === state.day).sort((a,b) => a.start.localeCompare(b.start));
     if (!selectedEvents.length) agenda.append(node('p','muted','No sessions are selected for this day.'));
     for (const event of selectedEvents) {
-      const row = button('','agenda-event',() => openEvent(event));
-      row.append(node('span','agenda-time',`${event.start}–${event.end}`),node('span','agenda-title',eventTitle(event)),node('span','agenda-room',event.room));
+      const row = node('div','agenda-event');
+      const title = event.sessionUrl || event.url ? link(eventTitle(event),event.sessionUrl || event.url,'agenda-title') : node('span','agenda-title',eventTitle(event));
+      title.addEventListener('click',ev=>ev.stopPropagation());
+      row.append(node('span','agenda-time',`${event.start}–${event.end}`),title,node('span','agenda-room',event.room));
+      row.append(button('상세','agenda-details',()=>openEvent(event)));
       agenda.append(row);
+      if(event.urlStatus) agenda.append(node('p','fineprint',event.urlStatus));
       if(event.links?.length) {
         const choices=node('div','agenda-source-links');
         event.links.forEach(item=>choices.append(link(item.label,item.url)));
         agenda.append(choices);
       }
+      renderSessionPosters(event,agenda);
     }
-    renderDailyPosters();
     $('#conflicts').textContent = conflicts ? `${conflicts} events have overlapping times and are shown side by side. Choose between the overlapping candidates in their details.` : '';
   }
-  function renderDailyPosters() {
-    let panel=$('#daily-posters');
-    if(!panel) {panel=node('section','daily-posters');panel.id='daily-posters';$('#agenda').after(panel);}
-    panel.replaceChildren();
+  function renderSessionPosters(event,agenda) {
+    if(event.format !== 'Poster') return;
     const candidates=core.posterCandidates([...data.papers,...allPapers.filter(p=>state.saved.has(p.id)||state.added.includes(p.id))],state.day);
-    if(!candidates.length) {panel.hidden=true;return;}
-    panel.hidden=false;
-    panel.append(node('h3','',`${dateLabel(state.day)} · 관심 포스터 후보`),node('p','muted','기존 추천 및 저장한 논문 · 한 편당 20–30분. 전부 참석하는 일정이 아니며, 개별 방문 블록은 시간표에 추가하지 않습니다.'));
-    const windows=[...new Set(candidates.map(p=>p.start+'–'+p.end))];
-    for(const window of windows) {
-      const group=node('div','poster-group');group.append(node('h4','',window+' AEDT'));
-      const papers=candidates.filter(p=>p.start+'–'+p.end===window);
-      const own=data.events.find(e=>e.date===state.day && e.pinned && e.start< papers[0].end && e.end>papers[0].start);
-      if(own) group.append(node('p','fineprint','본인·연구실 발표와 겹치는 시간입니다. 다른 논문은 방문 가능 여부를 따로 판단하세요.'));
-      const list=node('ul','poster-candidate-list');
-      for(const paper of papers) {
-        const item=node('li');
-        if(paper.posterUrl) item.append(link(paper.title,paper.posterUrl));
-        else item.append(node('span','',paper.title+' · 공식 포스터 URL 확인 필요'));
-        const presenter=data.events.some(e=>e.date===state.day && e.pinned && e.paperId===paper.id);
-        item.append(node('span','poster-candidate-meta',`${categories[paper.category] || paper.category}${paper.board ? ' · #'+paper.board : ''} · ${presenter ? '본인 발표' : '20–30분 / 편'}`));
-        list.append(item);
-      }
-      group.append(list);panel.append(group);
+    const papers=candidates.filter(p=>p.start===(event.officialStart||event.start) && p.end===(event.officialEnd||event.end));
+    const group=node('section','session-posters');
+    group.setAttribute('aria-label',eventTitle(event)+' 관심 포스터');
+    group.append(node('p','muted','관심 포스터 · 한 편당 20–30분 방문 기준'));
+    if(event.pinned) group.append(node('p','fineprint','본인·연구실 발표 시간입니다. 아래 목록은 관심 후보이며 다른 포스터 방문은 별도 판단이 필요합니다.'));
+    if(!papers.length) group.append(node('p','muted','선택한 관심 포스터가 없습니다.'));
+    const list=node('ul','poster-candidate-list');
+    for(const paper of papers) {
+      const item=node('li');
+      if(paper.posterUrl) item.append(link(paper.title,paper.posterUrl));
+      else item.append(node('span','',paper.title+' · 공식 포스터 URL 확인 필요'));
+      const presenter=event.pinned && event.paperId===paper.id;
+      item.append(node('span','poster-candidate-meta',`${paper.board ? '#'+paper.board+' · ' : ''}${presenter ? '본인 발표' : '20–30분 / 편'}`));
+      list.append(item);
     }
+    group.append(list);agenda.append(group);
   }
   function openEvent(e) {
     if (!e) return;
@@ -242,7 +240,7 @@
     detail.append(node('div','detail-kind',`${categories[e.category]} · ${dateLabel(e.date)} · AEDT`),node('h3','',eventTitle(e)),node('p','',`Your visit ${e.start}–${e.end}\n${e.personal ? 'Personal plan · 개인 일정' : `Official session ${e.officialStart || e.start}–${e.officialEnd || e.end}`}\n${[e.room,e.board && '#' + e.board].filter(Boolean).join(' · ')}`));
     if (e.titleEn && e.titleEn !== e.title) { const original = node('p','detail-original',e.title); original.lang='ko'; detail.append(original); }
     if (e.description || e.descriptionEn) detail.append(bilingual(e.descriptionEn,e.description,'event-descriptions'));
-    const links = node('div','dialog-buttons'); if (e.url) links.append(link(e.sourceLabel || (e.personal ? 'Map / details ↗' : 'Schedule source ↗'),e.url));
+    const links = node('div','dialog-buttons'); if(e.sessionUrl) links.append(link('Official session ↗',e.sessionUrl)); if (e.url) links.append(link(e.sourceLabel || (e.personal ? 'Map / details ↗' : 'Official page ↗'),e.url));
     (e.links || []).forEach(item=>links.append(link(item.label,item.url)));
     if (e.urlStatus) detail.append(node('p','fineprint',e.urlStatus));
     if (e.paperUrl) links.append(link('Paper & resources ↗',e.paperUrl));

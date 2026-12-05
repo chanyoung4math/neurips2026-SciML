@@ -97,17 +97,10 @@
     }
     return result;
   }
-  function timeScale(events) {
-    const points=new Set(Array.from({length:16},(_,i)=>480+i*60));
-    events.forEach(e=>[e.start,e.end].forEach(t=>{const m=minute(t);if(m>=480 && m<=1380) points.add(m);}));
-    const marks=[...points].sort((a,b)=>a-b), offsets=[0];
-    for(let i=1;i<marks.length;i++) offsets.push(offsets[i-1]+Math.max(256,(marks[i]-marks[i-1])*3));
-    const position=m=>{
-      if(m>=1380) return offsets[offsets.length-1];
-      const i=Math.max(0,marks.findIndex((v,j)=>j<marks.length-1 && m>=v && m<marks[j+1]));
-      return offsets[i]+(m-marks[i])/(marks[i+1]-marks[i])*(offsets[i+1]-offsets[i]);
-    };
-    return {position,height:offsets[offsets.length-1]};
+  function timeScale() {
+    // Every minute has the same height, independent of event boundaries or day.
+    const pixelsPerMinute = 8;
+    return {position: m => (m - 480) * pixelsPerMinute, height: 900 * pixelsPerMinute};
   }
   root.NeuripsCore = { minute, clock, layoutEvents, paperEvent, makeICS, toUTC, fillRestGaps, timeScale, posterCandidates };
 })(typeof window === 'undefined' ? globalThis : window);

@@ -181,12 +181,15 @@ test('public agenda fills every day through 23:00 and merges adjacent private re
   assert.ok(!/수영복|Myer|436 George|swim/i.test(JSON.stringify(events)));
 });
 
-test('expanded time positions are aligned across days and reserve space for short events', () => {
+test('every hour has equal height and all event durations use the same scale', () => {
   const scale=core.timeScale(data.events);
   assert.equal(scale.position(480),0);assert.equal(scale.position(1380),scale.height);
   let previous=-1;
   for(let m=480;m<=1380;m++){assert.ok(scale.position(m)>previous);previous=scale.position(m);}
-  for(const e of data.events) assert.ok(scale.position(core.minute(e.end))-scale.position(core.minute(e.start))>=128,e.id);
+  const hour=scale.position(540)-scale.position(480);
+  for(let h=8;h<23;h++) assert.equal(scale.position((h+1)*60)-scale.position(h*60),hour);
+  for(const e of data.events) assert.equal(scale.position(core.minute(e.end))-scale.position(core.minute(e.start)),(core.minute(e.end)-core.minute(e.start))*hour/60,e.id);
+  assert.equal(core.timeScale([]).height,scale.height);
 });
 
 test('date-specific poster candidates exclude oral-only slots and preserve poster links', () => {

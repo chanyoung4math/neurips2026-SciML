@@ -441,7 +441,7 @@ dialog a{font-size:14px}
 .legend-dot.meal { background: #e0b47d; }
 .legend-dot.study { background: #b1a4d4; }
 
-/* Expand short intervals consistently across all seven days. */
+/* Fixed linear time axis shared by all seven days. */
 #calendar .day-body { background:none; }
 #calendar .time-labels { position:relative; margin-bottom:22px; }
 #calendar .time-label { position:absolute; left:0; right:0; height:auto; transform:translateY(-50%); }
@@ -469,3 +469,13 @@ dialog a{font-size:14px}
 .poster-candidate-list { padding-left:24px; }
 .poster-candidate-list li { margin:18px 0; font-size:19px; line-height:1.6; }
 .poster-candidate-meta { display:block; color:var(--muted); font-size:15px; margin-top:5px; }
+
+/* Safe centering preserves access to long titles in short, proportional blocks. */
+#calendar .event, #calendar .event.short { justify-content:flex-start; }
+#calendar .event strong, #calendar .event.short strong { flex-shrink:0; margin:auto 0; }
+.agenda-event { display:grid; grid-template-columns:120px minmax(0,1fr) minmax(100px,220px) auto; align-items:center; gap:16px; }
+.agenda-title { color:inherit; }
+a.agenda-title { text-decoration:underline; text-underline-offset:4px; }
+.agenda-details { padding:8px 12px; font-size:15px; }
+.session-posters { padding:4px 20px 24px; margin:0 0 24px 120px; border-left:2px solid var(--line); }
+@media(max-width:700px) { .agenda-event { grid-template-columns:90px minmax(0,1fr) auto; } .agenda-room { grid-column:2; } .session-posters { margin-left:0; } }
