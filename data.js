@@ -1576,9 +1576,9 @@ window.NEURIPS_DATA = {
       "title": "[Neurips Edition] Snorkel Safari",
       "titleEn": "[Neurips Edition] Snorkel Safari",
       "category": "social",
-      "room": "장소 확인 필요 (외부 목록: Manly Beach)",
+      "room": "승인 후 공개 · Location Shown Upon Approval",
       "url": "https://luma.com/6t8yvava",
-      "description": "RealPDE보다 우선하기로 선택. 행사 시간 14:00–17:30은 사용자 제공. 실제 참가 승인 여부는 미확인. 집결 장소·집합 시각 사용자에게 요청 중. 외부 목록은 Manly Beach로 안내하나 공식 확인 필요. 이동에 따라 13시 Kovachki 강연은 포기해야 할 수 있음.",
+      "description": "RealPDE보다 우선하기로 선택. 사용자 제공 공식 안내: 12월 11일 14:00–17:30 AEDT, 장소는 승인 후 공개. 실제 참가 승인 여부는 미확인. 장소 공개 전에는 이동 시간을 확정하지 않음. 이동에 따라 13시 Kovachki 강연을 포기해야 할 수 있어 후보로 유지.",
       "tentative": true,
       "shortTitleEn": "관심 · [Neurips Edition] Snorkel Safari"
     },
