@@ -1085,7 +1085,13 @@ window.NEURIPS_DATA = {
       "officialStart": "11:00",
       "officialEnd": "12:00",
       "shortTitleEn": "TKCC · Agentic Kernel Optimization",
-      "format": "Expo Talk Panel"
+      "format": "Expo Talk Panel",
+      "links": [
+        {
+          "label": "발표 메모 · 설명과 질문 (GitHub) ↗",
+          "url": "https://github.com/chanyoung4math/neurips2026-SciML/blob/main/memo/Dec6Sun-AIThatOptimizesAI.md"
+        }
+      ]
     },
     {
       "id": "evt-1206-google-harnesses",
