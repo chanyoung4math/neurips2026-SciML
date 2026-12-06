@@ -226,7 +226,8 @@
     if(!body) return;
     // Full-width blocks have a 6px horizontal gutter and a 3px vertical gutter.
     // Their one-hour visible rectangle therefore has an exact 9:7 aspect ratio.
-    const hourHeight=(body.clientWidth-6)*7/9+3;
+    const mobileScale=window.matchMedia('(max-width:700px)').matches ? 0.75 : 1;
+    const hourHeight=((body.clientWidth-6)*7/9+3)*mobileScale;
     const scale=core.timeScale([],hourHeight);
     calendar.querySelectorAll('.day-body,.time-labels').forEach(el=>{el.style.height=`${scale.height}px`;});
     calendar.querySelectorAll('[data-minute]').forEach(el=>{el.style.top=`${scale.position(Number(el.dataset.minute))}px`;});

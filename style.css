@@ -492,3 +492,25 @@ a.agenda-title { text-decoration:underline; text-underline-offset:4px; }
 
 .agenda-speakers { grid-column:2 / -1; margin:0; color:var(--muted); font-size:16px; }
 @media(max-width:700px) { .agenda-speakers { grid-column:1 / -1; } }
+
+/* Compact phone layout; desktop sizing remains unchanged. */
+@media screen and (max-width:700px) {
+  #agenda { padding:10px; }
+  #agenda h3 { font-size:16.8px; margin-bottom:8px; }
+  #agenda .agenda-event { font-size:12.6px; line-height:1.2; min-height:16px; padding:6px 0; gap:2px 8px; grid-template-columns:65px minmax(0,1fr) auto; }
+  #agenda .agenda-time, #agenda .agenda-title { font-size:12.6px; }
+  #agenda .agenda-room { font-size:11.2px; line-height:1.2; }
+  #agenda .agenda-details { font-size:10.5px; padding:3px 5px; min-height:24px; }
+  #agenda .agenda-speakers { font-size:11.2px; line-height:1.2; }
+  #agenda .fineprint, #agenda .muted { font-size:11.2px; line-height:1.3; margin:3px 0; }
+  #agenda .agenda-source-links { font-size:12.6px; gap:4px 10px; padding-bottom:6px; }
+  #agenda .poster-candidate-list { padding-left:16px; }
+  #agenda .poster-candidate-list li { font-size:13.3px; line-height:1.25; margin:6px 0; }
+  #agenda .poster-candidate-meta { font-size:10.5px; margin-top:2px; }
+  #calendar .event strong, #calendar .event.short strong { font-size:calc(var(--block-font,28px) * .7); }
+  #calendar .day-head { font-size:12.6px; }
+  #calendar .day-head strong { font-size:16.8px; }
+  #calendar .time-label { font-size:11.2px; }
+  #day-tabs button { font-size:12.6px; padding:7px 5px; }
+  .timetable-heading { font-size:16.8px; margin:14px 0 8px; }
+}
