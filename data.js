@@ -985,6 +985,34 @@ window.NEURIPS_DATA = {
       "reasonEn": "Selects VLA low-rank adapters for different regimes of continuous control. An extra recommendation for comparing robot-policy adaptation and computational cost.",
       "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/151017",
       "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
+    },
+    {
+      "id": "ot-minimax-no-spurious",
+      "title": "Minimax Optimization without Spurious Solutions in Optimal Transport Learning",
+      "category": "sciml",
+      "tier": "Poster",
+      "reason": "사용자 지정 오전 방문 논문. Optimal transport learning의 minimax 최적화와 spurious solutions에 관한 연구.",
+      "reasonEn": "User-selected morning poster on minimax optimization in optimal transport learning.",
+      "authors": [
+        "Yejun Kim",
+        "Kyungjae Lee",
+        "Donghwan Kim"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-08",
+      "start": "10:00",
+      "end": "13:00",
+      "room": "Hall 1–4",
+      "board": "S1400",
+      "timezone": "Australia/Sydney",
+      "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/149739",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/149739",
+      "sourceUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/149739",
+      "posterSource": "사용자가 제공한 공식 페이지의 제목·시간·장소·보드 정보",
+      "tags": [
+        "Optimal transport",
+        "Minimax optimization"
+      ]
     }
   ],
   "highlights": [],
@@ -1337,10 +1365,18 @@ window.NEURIPS_DATA = {
       "sessionUrl": "https://neurips.cc/virtual/2026/session/137645",
       "posterSelection": {
         "status": "pending",
-        "mustSee": [],
+        "mustSee": [
+          "ot-minimax-no-spurious"
+        ],
         "backup": []
       },
-      "attendanceIntent": "attend"
+      "attendanceIntent": "attend",
+      "links": [
+        {
+          "label": "방문 예정 · #S1400 · Minimax Optimization without Spurious Solutions in Optimal Transport Learning",
+          "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/149739"
+        }
+      ]
     },
     {
       "id": "evt-1208-lunch",
