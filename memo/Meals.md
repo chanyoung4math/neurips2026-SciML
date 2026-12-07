@@ -14,6 +14,13 @@ NeurIPS 2026 · Sydney
 | 2026-12-06 (일) | 점심 | THISBOWL - The Darling Exchange | 소고기 보울 |
 | 2026-12-06 (일) | 저녁 | Dunkirk Hotel | 스테이크 |
 | 2026-12-07 (월) | 아침 | 학회장 (ICC Sydney) | 학회 간식 |
-| 2026-12-07 (월) | 점심 | Darling Pavilion | 미기록 |
+| 2026-12-07 (월) | 점심 | Darling Pavilion | Chicken Pavilion? (메뉴명 확인 필요) |
 
 [일정 사이트](https://chanyoung4math.github.io/neurips2026-SciML/#schedule)
+
+## 예정된 식사 모임
+
+| 날짜 | 식사 | 동행 | 시간 | 장소 |
+|---|---|---|---|---|
+| 2026-12-08 (화) | 점심 | [KAIST BigDyL Lab](https://sites.google.com/view/npark/home) | 13:00부터 (종료 미정) | 미정 |
+| 2026-12-08 (화) | 저녁 | KAIST Math Dept. | 미정 | 미정 |
