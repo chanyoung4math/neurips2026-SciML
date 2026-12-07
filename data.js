@@ -1263,7 +1263,7 @@ window.NEURIPS_DATA = {
       "id": "evt-1207-choice",
       "date": "2026-12-07",
       "start": "14:00",
-      "end": "17:00",
+      "end": "16:00",
       "title": "Causal Representation Learning / Formal Guarantees (선택 필요)",
       "titleEn": "Causal Representation Learning / Formal Guarantees (선택 필요)",
       "category": "agents",
@@ -1284,7 +1284,7 @@ window.NEURIPS_DATA = {
           "url": "https://neurips.cc/virtual/2026/137740"
         }
       ],
-      "description": "두 튜토리얼은 같은 시간대이므로 하나를 선택해야 합니다. CRL: 관측 데이터에서 개입·환경 변화에도 유효한 표현을 학습하는 문제. Formal Guarantees: 수학적 명세와 가정 아래 AI의 성질을 보장하는 문제. 아직 선택하지 않음.",
+      "description": "두 튜토리얼은 같은 시간대이므로 하나를 선택해야 합니다. CRL: 관측 데이터에서 개입·환경 변화에도 유효한 표현을 학습하는 문제. Formal Guarantees: 수학적 명세와 가정 아래 AI의 성질을 보장하는 문제. 아직 선택하지 않음. 16:00 Zoom 수업으로 인해 추천 참석은 16:00까지이며 공식 세션은 17:00 종료.",
       "format": "Tutorial"
     },
     {
@@ -2066,6 +2066,38 @@ window.NEURIPS_DATA = {
       "timezone": "Australia/Sydney",
       "personal": true,
       "description": "식사 완료. 메뉴명: Chicken Pavilion? (정확한 이름 확인 필요). 실제 식사 시각 미기록: 12:00–13:00은 시간표 표시용 임시 배치."
+    },
+    {
+      "id": "evt-1207-zoom-class",
+      "date": "2026-12-07",
+      "start": "16:00",
+      "end": "17:15",
+      "title": "수업 · Zoom",
+      "titleEn": "Class · Zoom",
+      "category": "study",
+      "room": "온라인 · Zoom",
+      "city": "Sydney",
+      "timezone": "Australia/Sydney",
+      "personal": true,
+      "description": "Zoom 수업. 시드니 현지 시간(AEDT) 16:00–17:15. 접속 링크는 미등록."
+    },
+    {
+      "id": "evt-1207-welcome-reception",
+      "date": "2026-12-07",
+      "start": "17:30",
+      "end": "19:00",
+      "officialStart": "17:30",
+      "officialEnd": "19:00",
+      "title": "Welcome Reception",
+      "titleEn": "Welcome Reception",
+      "category": "social",
+      "format": "Reception",
+      "room": "공식 페이지에서 장소 확인",
+      "city": "Sydney",
+      "timezone": "Australia/Sydney",
+      "url": "https://neurips.cc/virtual/2026/loc/sydney/reception/180654",
+      "sourceUrl": "https://neurips.cc/virtual/2026/loc/sydney/reception/180654",
+      "description": "NeurIPS 2026 Welcome Reception. 12월 7일 월요일 17:30–19:00 AEDT. 사용자 제공 일정 기준."
     }
   ],
   "notes": {
