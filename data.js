@@ -1347,16 +1347,16 @@ window.NEURIPS_DATA = {
       "date": "2026-12-08",
       "start": "13:00",
       "end": "14:00",
-      "title": "점심",
-      "titleEn": "점심",
+      "title": "점심 · KAIST BigDyL Lab",
+      "titleEn": "Lunch · KAIST BigDyL Lab",
       "category": "meal",
       "room": "장소 미정",
       "city": "Sydney",
       "timezone": "Australia/Sydney",
       "officialStart": "13:00",
-      "officialEnd": "14:00",
       "personal": true,
-      "description": ""
+      "description": "KAIST BigDyL Lab과 점심. 13:00 시작, 장소 미정. 종료 시각 14:00은 시간표 표시용 임시 값.",
+      "url": "https://sites.google.com/view/npark/home"
     },
     {
       "id": "evt-1208-oral-choice",
@@ -1448,16 +1448,15 @@ window.NEURIPS_DATA = {
       "date": "2026-12-08",
       "start": "20:00",
       "end": "21:00",
-      "title": "저녁",
-      "titleEn": "저녁",
+      "title": "저녁 · KAIST Math Dept. (시간 미정)",
+      "titleEn": "Dinner · KAIST Math Dept. (time TBD)",
       "category": "meal",
       "room": "장소 미정",
       "city": "Sydney",
       "timezone": "Australia/Sydney",
-      "officialStart": "20:00",
-      "officialEnd": "21:00",
       "personal": true,
-      "description": ""
+      "description": "KAIST 수학과와 저녁. 시간·장소 미정. 20:00–21:00은 기존 식사 블록을 유지한 임시 배치이며 확정 시간이 아닙니다.",
+      "tentative": true
     },
     {
       "id": "evt-1209-singh",
@@ -2053,6 +2052,20 @@ window.NEURIPS_DATA = {
       "titleEn": "8th Robot Learning Workshop · Lightning Talks",
       "shortTitleEn": "Robot Learning · Lightning Talks",
       "descriptionEn": "The lightning-talk slot published in the organizer’s program."
+    },
+    {
+      "id": "evt-1207-lunch",
+      "date": "2026-12-07",
+      "start": "12:00",
+      "end": "13:00",
+      "title": "점심 · Darling Pavilion · Chicken Pavilion?",
+      "titleEn": "Lunch · Darling Pavilion · Chicken Pavilion?",
+      "category": "meal",
+      "room": "Darling Pavilion",
+      "city": "Sydney",
+      "timezone": "Australia/Sydney",
+      "personal": true,
+      "description": "식사 완료. 메뉴명: Chicken Pavilion? (정확한 이름 확인 필요). 실제 식사 시각 미기록: 12:00–13:00은 시간표 표시용 임시 배치."
     }
   ],
   "notes": {
