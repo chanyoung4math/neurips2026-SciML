@@ -240,8 +240,11 @@
   }
   function renderSessionPosters(event,agenda) {
     if(event.format !== 'Poster') return;
-    const candidates=core.posterCandidates([...data.papers,...allPapers.filter(p=>state.saved.has(p.id)||state.added.includes(p.id))],state.day);
+    const candidates=core.posterCandidates([...data.papers,...(data.friendPosters || []),...allPapers.filter(p=>state.saved.has(p.id)||state.added.includes(p.id))],state.day);
     const papers=candidates.filter(p=>p.start===(event.officialStart||event.start) && p.end===(event.officialEnd||event.end));
+    const lab=event.preserveLabReference && data.lab.find(p=>p.url===event.url);
+    if(lab && !papers.some(p=>p.posterUrl===lab.url)) papers.push({...lab,posterUrl:lab.url,reviewScope:lab.author});
+    papers.sort(core.comparePosterBoards);
     const group=node('div','agenda-poster-items');
     if(event.posterSelection?.status==='pending') group.append(node('p','fineprint','꼭 볼 4편 + 후보 2편 · 선정 및 일괄 검토 후 확정 필요'));
     if(event.posterSelection?.status==='expanded') {
@@ -252,8 +255,6 @@
     if(event.attendanceRole==='presenter') group.append(node('p','fineprint','본인 발표 시간입니다. 본인 포스터를 지키며, 아래 다른 논문은 참고 후보입니다.'));
     if(event.attendanceRole==='visitor' && event.preserveLabReference) {
       group.append(node('p','fineprint','다른 포스터 관람 가능 · 연구실 동료 발표 정보는 참고용으로 유지합니다.'));
-      const lab=data.lab.find(p=>p.url===event.url);
-      if(lab) group.append(link(lab.title,lab.url),node('span','poster-candidate-meta',`${lab.author} · ${lab.start}–${lab.end} · #${lab.board}`));
     }
     const list=node('ul','poster-candidate-list');
     for(const paper of papers) {
@@ -261,7 +262,7 @@
       if(paper.posterUrl) item.append(link(paper.title,paper.posterUrl));
       else item.append(node('span','',paper.title+' · 공식 포스터 URL 확인 필요'));
       const presenter=event.attendanceRole==='presenter' && event.paperId===paper.id;
-      item.append(node('span','poster-candidate-meta',`${paper.board ? '#'+paper.board+' · ' : ''}${presenter ? '본인 발표' : event.posterSelection?.status==='expanded' ? paper.reviewScope || '기존 관심 후보' : '20–30분 / 편'}`));
+      item.append(node('span','poster-candidate-meta',`${paper.board ? '#'+paper.board+' · ' : ''}${paper.friendAuthor ? '친구 · '+paper.friendAuthor : presenter ? '본인 발표' : event.posterSelection?.status==='expanded' ? paper.reviewScope || '기존 관심 후보' : '20–30분 / 편'}`));
       list.append(item);
     }
     group.append(list);agenda.append(group);

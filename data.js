@@ -249,7 +249,8 @@ window.NEURIPS_DATA = {
       ],
       "reasonEn": "Diagnoses gradient conflicts among physics, boundary, and observation losses, distinguishing per-loss adapters from loss reweighting. Recommended for analyzing PINN optimization failures.",
       "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/150682",
-      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv",
+      "friendAuthor": "Bum Jun Kim"
     },
     {
       "id": "sciml-amoc",
@@ -291,11 +292,11 @@ window.NEURIPS_DATA = {
       "sourceUrl": "https://neurips.cc/Conferences/2026/Schedule",
       "tierSource": "https://neurips.cc/Conferences/2026/Schedule",
       "city": "Sydney",
-      "date": "2026-12-09",
-      "start": "17:00",
-      "end": "20:00",
-      "board": "S2302",
-      "room": "Hall 1-4",
+      "date": "2026-12-10",
+      "start": "10:00",
+      "end": "13:00",
+      "board": "S4607",
+      "room": "Hall 1–4",
       "timezone": "Australia/Sydney",
       "note": "저자 출판 목록 링크. OpenReview 이전 투고본과 NeurIPS 최종본의 구분이 필요하여 저자 목록을 연결함.",
       "tags": [
@@ -307,8 +308,9 @@ window.NEURIPS_DATA = {
       "reasonEn": "Connects neural operators with curriculum learning for PINNs. Useful for comparing training-stabilization strategies as PDE conditions become more challenging.",
       "noteEn": "Links to the author’s publication list to avoid confusing an earlier OpenReview submission with the final NeurIPS version.",
       "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/151141",
-      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv",
-      "reviewScope": "기존 후보 · #S2302 현장 확인 필요"
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "reviewScope": "PDE · PINN 커리큘럼",
+      "sessionId": "137649"
     },
     {
       "id": "gm-tyche",
@@ -438,7 +440,9 @@ window.NEURIPS_DATA = {
       "tags": [
         "Weather",
         "Physical-consistency evaluation"
-      ]
+      ],
+      "sessionId": "137649",
+      "reviewScope": "PDE 인접 · 기상 평가"
     },
     {
       "id": "gm-oroprecip",
@@ -587,7 +591,9 @@ window.NEURIPS_DATA = {
       ],
       "reasonEn": "A diffusion-bridge-based operator for forward and inverse PDE problems with partial observations. Compare observation masks, preservation of data pairings, and inference-time guidance costs.",
       "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/150696",
-      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "sessionId": "137649",
+      "reviewScope": "PDE · 순·역문제"
     },
     {
       "category": "gmsci",
@@ -789,7 +795,8 @@ window.NEURIPS_DATA = {
       "tags": [
         "양자 · QML",
         "Session 3"
-      ]
+      ],
+      "friendAuthor": "WOO SEOB SIM"
     },
     {
       "id": "qml-rl-gradient",
@@ -896,7 +903,9 @@ window.NEURIPS_DATA = {
       "checkedAt": "2026-11-29",
       "reasonEn": "Interprets neural quantum-state optimization as statistical filtering. Useful for comparing the roles of regularization and stability with finite samples.",
       "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/153431",
-      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "sessionId": "137649",
+      "reviewScope": "양자 · NQS 최적화"
     },
     {
       "id": "qml-nqs-rl",
@@ -919,7 +928,9 @@ window.NEURIPS_DATA = {
       "checkedAt": "2026-11-29",
       "reasonEn": "Revisits neural quantum states from a reinforcement-learning perspective. Worth reading for methodological links between wavefunction optimization and RL.",
       "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/154314",
-      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "sessionId": "137650",
+      "reviewScope": "양자 · 다체 파동함수"
     },
     {
       "id": "qml-vmc-excited",
@@ -967,7 +978,9 @@ window.NEURIPS_DATA = {
       "checkedAt": "2026-11-29",
       "reasonEn": "Recommended for studying data and evaluation frameworks for quantum error-correction models. Broadens the view to AI-for-Quantum applications beyond QML.",
       "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/139803",
-      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "sessionId": "137649",
+      "reviewScope": "양자 · 오류 정정"
     },
     {
       "id": "qml-heavy-tail",
@@ -2498,6 +2511,798 @@ window.NEURIPS_DATA = {
       "reason": "PDE 우변에 필요한 국소·비국소 연산 교대 횟수를 neural operator의 깊이 선택과 연결합니다.",
       "reviewScope": "PDE · 연산자 설계",
       "sessionId": "137648"
+    },
+    {
+      "id": "poster-148383",
+      "category": "qml",
+      "tier": "Poster",
+      "title": "Quantum Best Arm Identification with Limited Round of Adaptivity: Lower Bounds and Algorithms",
+      "url": "https://openreview.net/forum?id=yHmvALnDHe",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/148383",
+      "reason": "양자 알고리즘 — 적응 라운드가 제한된 양자 최적 팔 식별: 하한과 알고리즘",
+      "tags": [
+        "양자 알고리즘"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "10:00",
+      "end": "13:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S1007",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "sessionId": "137649",
+      "reviewScope": "양자 알고리즘"
+    },
+    {
+      "id": "poster-148373",
+      "category": "qml",
+      "tier": "Poster",
+      "title": "Complex-Valued Periodic Stochastic Processes for Retrieving Unknown Atomic Structures",
+      "url": "https://openreview.net/forum?id=yMLPNBz9ZT",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/148373",
+      "reason": "양자 · 원자 구조 역추정 — 미지의 원자 구조 복원을 위한 복소수 값 주기 확률 과정",
+      "tags": [
+        "양자 · 원자 구조 역추정"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "10:00",
+      "end": "13:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S1205",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "sessionId": "137649",
+      "reviewScope": "양자 · 원자 구조 역추정"
+    },
+    {
+      "id": "poster-152892",
+      "category": "qml",
+      "tier": "Poster",
+      "title": "Sliced Wasserstein Meets Quantum Optics:  Provable Wavefunction Tomography with Scarce Noisy Measurements",
+      "url": "https://openreview.net/forum?id=PcQvqasEtZ",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/152892",
+      "reason": "양자 · 광학 상태 복원 — 슬라이스드 Wasserstein과 양자 광학의 만남: 희소하고 노이즈가 있는 측정으로 파동함수 단층촬영을 보장하다",
+      "tags": [
+        "양자 · 광학 상태 복원"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "10:00",
+      "end": "13:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S1517",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "sessionId": "137649",
+      "reviewScope": "양자 · 광학 상태 복원"
+    },
+    {
+      "id": "poster-154652",
+      "category": "sciml",
+      "tier": "Poster",
+      "title": "Stable Long-Horizon PDE Forecasting via Latent Structured Spectral Propagators",
+      "url": "https://openreview.net/forum?id=C20RzfkyzY",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/154652",
+      "reason": "PDE · 장기 예측 — 잠재 구조화 스펙트럼 전파자를 통한 안정적인 장기 PDE 예측",
+      "tags": [
+        "PDE · 장기 예측"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "10:00",
+      "end": "13:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S2200",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "sessionId": "137649",
+      "reviewScope": "PDE · 장기 예측"
+    },
+    {
+      "id": "poster-155752",
+      "category": "qml",
+      "tier": "Poster",
+      "title": "Symplectic Reck: In-Situ Learning of Gaussian Quantum Operations",
+      "url": "https://openreview.net/forum?id=3D1FOQzmRY",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/155752",
+      "reason": "양자 · 광회로 학습 — Symplectic Reck: 가우시안 양자 연산의 현장 학습",
+      "tags": [
+        "양자 · 광회로 학습"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "10:00",
+      "end": "13:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S2201",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "sessionId": "137649",
+      "reviewScope": "양자 · 광회로 학습"
+    },
+    {
+      "id": "poster-152915",
+      "category": "qml",
+      "tier": "Poster",
+      "title": "Cool Graphs: Active Property Search Towards Quantum Nano-Refrigerators",
+      "url": "https://openreview.net/forum?id=PRkY0xcxEL",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/152915",
+      "reason": "양자 · 나노 냉각기 — 차가운 그래프: 양자 나노 냉장고를 위한 능동적 물성 탐색",
+      "tags": [
+        "양자 · 나노 냉각기"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "10:00",
+      "end": "13:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S2301",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "sessionId": "137649",
+      "reviewScope": "양자 · 나노 냉각기"
+    },
+    {
+      "id": "poster-152770",
+      "category": "sciml",
+      "tier": "Poster",
+      "title": "Learning the Entropic Relaxation: Stable Coarse-Grid Emulation with Neural Discrete Equilibrium",
+      "url": "https://openreview.net/forum?id=QVYzAlckz5",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/152770",
+      "reason": "PDE · 난류 coarse-grid 에뮬레이션 — 엔트로피 완화를 학습하다: 신경 이산 평형을 이용한 안정적인 거친 격자 에뮬레이션",
+      "tags": [
+        "PDE · 난류 coarse-grid 에뮬레이션"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "10:00",
+      "end": "13:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S2302",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "sessionId": "137649",
+      "reviewScope": "PDE · 난류 coarse-grid 에뮬레이션"
+    },
+    {
+      "id": "poster-152638",
+      "category": "qml",
+      "tier": "Poster",
+      "title": "Gauge-Symmetric Dual Lagrangian Frameworks for Born-Oppenheimer Molecular Dynamics",
+      "url": "https://openreview.net/forum?id=RYM51FF2fx",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/152638",
+      "reason": "양자 · 전자 바닥상태와 분자동역학 — Born-Oppenheimer 분자 동역학을 위한 게이지 대칭 쌍대 라그랑주 프레임워크",
+      "tags": [
+        "양자 · 전자 바닥상태와 분자동역학"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "10:00",
+      "end": "13:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S2304",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "sessionId": "137649",
+      "reviewScope": "양자 · 전자 바닥상태와 분자동역학"
+    },
+    {
+      "id": "poster-151443",
+      "category": "sciml",
+      "tier": "Poster",
+      "title": "Solver-as-Teacher: Solver-Guided On-Policy Post-Training Framework for PDE Foundation Models",
+      "url": "https://openreview.net/forum?id=afU6OolFcZ",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/151443",
+      "reason": "PDE · 수치 솔버로 사후학습 — 교사로서의 솔버: PDE 파운데이션 모델을 위한 솔버 유도 온폴리시 사후 학습 프레임워크",
+      "tags": [
+        "PDE · 수치 솔버로 사후학습"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "10:00",
+      "end": "13:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S2305",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "sessionId": "137649",
+      "reviewScope": "PDE · 수치 솔버로 사후학습"
+    },
+    {
+      "id": "poster-149155",
+      "category": "sciml",
+      "tier": "Poster",
+      "title": "Frequency-Structured Hamiltonian Neural Network for Multi-Timescale Dynamics",
+      "url": "https://openreview.net/forum?id=sRJQgUFr36",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/149155",
+      "reason": "PDE · 다중 시간척도 — 다중 시간 척도 동역학을 위한 주파수 구조화 해밀토니안 신경망",
+      "tags": [
+        "PDE · 다중 시간척도"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "10:00",
+      "end": "13:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S2309",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "sessionId": "137649",
+      "reviewScope": "PDE · 다중 시간척도"
+    },
+    {
+      "id": "poster-148607",
+      "category": "sciml",
+      "tier": "Poster",
+      "title": "Newton-PINet: A fast physics-informed neural network with Newton linearization for meta-learning nonlinear PDEs",
+      "url": "https://openreview.net/forum?id=wUNTVhsOr7",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/148607",
+      "reason": "PDE · Newton 선형화 — Newton-PINet: 비선형 PDE 메타 학습을 위한 뉴턴 선형화 기반 고속 물리 정보 신경망",
+      "tags": [
+        "PDE · Newton 선형화"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "10:00",
+      "end": "13:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S2310",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "sessionId": "137649",
+      "reviewScope": "PDE · Newton 선형화"
+    },
+    {
+      "id": "poster-150437",
+      "category": "qml",
+      "tier": "Poster",
+      "title": "Equivariant Reinforcement Learning for Clifford Quantum Circuit Synthesis",
+      "url": "https://openreview.net/forum?id=i2rdzOU15l",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/150437",
+      "reason": "양자 · Clifford 회로 합성 — 클리퍼드 양자 회로 합성을 위한 등변 강화학습",
+      "tags": [
+        "양자 · Clifford 회로 합성"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "10:00",
+      "end": "13:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S2814",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "sessionId": "137649",
+      "reviewScope": "양자 · Clifford 회로 합성"
+    },
+    {
+      "id": "poster-149542",
+      "category": "sciml",
+      "tier": "Poster",
+      "title": "M³: Reframing Training Measures for Discretized Physical Simulations",
+      "url": "https://openreview.net/forum?id=pMw0ClT3bM",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/149542",
+      "reason": "PDE · 이산화와 학습 측도 — M³: 이산화 물리 시뮬레이션을 위한 학습 측정값 재구성",
+      "tags": [
+        "PDE · 이산화와 학습 측도"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "10:00",
+      "end": "13:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S308",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "sessionId": "137649",
+      "reviewScope": "PDE · 이산화와 학습 측도"
+    },
+    {
+      "id": "poster-139163",
+      "category": "qml",
+      "tier": "Poster",
+      "title": "Frontier-Eng: Benchmarking Self-Evolving Agents on Real-World Engineering with Generative Optimization",
+      "url": "https://openreview.net/forum?id=hXNx575zFR",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/139163",
+      "reason": "양자 인접 · 회로 최적화 평가 — Frontier-Eng: 생성형 최적화를 통한 실제 엔지니어링 과제에서 자기진화 에이전트 벤치마킹",
+      "tags": [
+        "양자 인접 · 회로 최적화 평가"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "10:00",
+      "end": "13:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S319",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "sessionId": "137649",
+      "reviewScope": "양자 인접 · 회로 최적화 평가"
+    },
+    {
+      "id": "poster-148148",
+      "category": "qml",
+      "tier": "Poster",
+      "title": "Single-Pass Evidence Measurement for Interpretable and Uncertainty-Aware Multimodal Face Anti-Spoofing",
+      "url": "https://openreview.net/forum?id=zv1t1IrLuP",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/148148",
+      "reason": "양자 인접 · 측정에서 착안한 고전 모델 — 해석 가능하고 불확실성을 고려하는 멀티모달 얼굴 안티 스푸핑을 위한 단일 패스 증거 측정",
+      "tags": [
+        "양자 인접 · 측정에서 착안한 고전 모델"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "10:00",
+      "end": "13:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S3703",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "sessionId": "137649",
+      "reviewScope": "양자 인접 · 측정에서 착안한 고전 모델"
+    },
+    {
+      "id": "poster-152800",
+      "category": "sciml",
+      "tier": "Poster",
+      "title": "Mesh-Free Convolution: Learned Spectral Attenuation and Transport",
+      "url": "https://openreview.net/forum?id=QHAqPAgG8a",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/152800",
+      "reason": "PDE · mesh-free 해 연산자 — 메시 없는 합성곱: 학습된 스펙트럴 감쇠와 수송",
+      "tags": [
+        "PDE · mesh-free 해 연산자"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "10:00",
+      "end": "13:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S4006",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "sessionId": "137649",
+      "reviewScope": "PDE · mesh-free 해 연산자"
+    },
+    {
+      "id": "poster-155745",
+      "category": "qml",
+      "tier": "Poster",
+      "title": "Quantum Composite Hypothesis Testing with Small Error",
+      "url": "https://openreview.net/forum?id=3JkMeZJNAg",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/155745",
+      "reason": "양자 · 복합 가설검정 — 작은 오류를 허용하는 양자 복합 가설 검정",
+      "tags": [
+        "양자 · 복합 가설검정"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "10:00",
+      "end": "13:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S4508",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "sessionId": "137649",
+      "reviewScope": "양자 · 복합 가설검정"
+    },
+    {
+      "id": "poster-151181",
+      "category": "qml",
+      "tier": "Poster",
+      "title": "Toward the Goldilocks Blind Compression of Quantum States",
+      "url": "https://openreview.net/forum?id=cOObTZNME3",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/151181",
+      "reason": "양자 · 상태 압축 — 양자 상태의 적정 수준 블라인드 압축을 향하여",
+      "tags": [
+        "양자 · 상태 압축"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "10:00",
+      "end": "13:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S912",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
+      "sessionId": "137649",
+      "reviewScope": "양자 · 상태 압축"
+    },
+    {
+      "id": "poster-155562",
+      "category": "qml",
+      "tier": "Poster",
+      "title": "Don't Waste Population: Post-Anneal Refinement for Combinatorial Optimization",
+      "url": "https://openreview.net/forum?id=4ewSWxLXWS",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/155562",
+      "reason": "양자 인접 · quasi-quantum annealing — 개체군을 낭비하지 말라: 조합 최적화를 위한 어닐링 후 정제",
+      "tags": [
+        "양자 인접 · quasi-quantum annealing"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "17:00",
+      "end": "20:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S1319",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "sessionId": "137650",
+      "reviewScope": "양자 인접 · quasi-quantum annealing"
+    },
+    {
+      "id": "poster-150197",
+      "category": "qml",
+      "tier": "Poster",
+      "title": "Beyond MNIST: Limitations of Amplitude Encoding on Quantum Classification",
+      "url": "https://openreview.net/forum?id=jzwe0bK0ce",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/150197",
+      "reason": "양자 · amplitude encoding — MNIST를 넘어: 양자 분류에서 진폭 인코딩의 한계",
+      "tags": [
+        "양자 · amplitude encoding"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "17:00",
+      "end": "20:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S1508",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "sessionId": "137650",
+      "reviewScope": "양자 · amplitude encoding"
+    },
+    {
+      "id": "poster-149764",
+      "category": "sciml",
+      "tier": "Poster",
+      "title": "Modeling Whole-Slide Images as Dynamic Tumor Microenvironment Fields",
+      "url": "https://openreview.net/forum?id=nVZ10zYT13",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/149764",
+      "reason": "PDE 인접 · 조직 영역 확산 모델 — 전체 슬라이드 이미지를 동적 종양 미세환경 필드로 모델링",
+      "tags": [
+        "PDE 인접 · 조직 영역 확산 모델"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "17:00",
+      "end": "20:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S1706",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "sessionId": "137650",
+      "reviewScope": "PDE 인접 · 조직 영역 확산 모델"
+    },
+    {
+      "id": "poster-151084",
+      "category": "sciml",
+      "tier": "Poster",
+      "title": "Reconstructing the Vocal Tract with Differentiable Acoustic Simulation",
+      "url": "https://openreview.net/forum?id=d61YXzFcB9",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/151084",
+      "reason": "PDE · 음향 시뮬레이션 역문제 — 미분 가능한 음향 시뮬레이션을 통한 성도 재구성",
+      "tags": [
+        "PDE · 음향 시뮬레이션 역문제"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "17:00",
+      "end": "20:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S1809",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "sessionId": "137650",
+      "reviewScope": "PDE · 음향 시뮬레이션 역문제"
+    },
+    {
+      "id": "poster-151246",
+      "category": "sciml",
+      "tier": "Poster",
+      "title": "Compute-optimal data scaling for neural surrogates via multi-fidelity training",
+      "url": "https://openreview.net/forum?id=boIBg7GaQo",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/151246",
+      "reason": "PDE · 다중 충실도 대리모델 — 다중 충실도 학습을 통한 신경 대리 모델의 계산 최적 데이터 스케일링",
+      "tags": [
+        "PDE · 다중 충실도 대리모델"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "17:00",
+      "end": "20:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S2000",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "sessionId": "137650",
+      "reviewScope": "PDE · 다중 충실도 대리모델"
+    },
+    {
+      "id": "poster-153317",
+      "category": "sciml",
+      "tier": "Poster",
+      "title": "Geometry-Aware Post-Hoc Uncertainty Quantification in Operator Learning",
+      "url": "https://openreview.net/forum?id=MCqeT1uJm2",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/153317",
+      "reason": "PDE · 연산자 예측 UQ — 연산자 학습에서 기하학을 고려한 사후 불확실성 정량화",
+      "tags": [
+        "PDE · 연산자 예측 UQ"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "17:00",
+      "end": "20:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S2004",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "sessionId": "137650",
+      "reviewScope": "PDE · 연산자 예측 UQ"
+    },
+    {
+      "id": "poster-155294",
+      "category": "sciml",
+      "tier": "Poster",
+      "title": "CoupledFlow: One-Step Neural Operators for Coupled Multi-Physics PDEs",
+      "url": "https://openreview.net/forum?id=6eIWOGXqT1",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/155294",
+      "reason": "PDE · 결합 다중물리 — CoupledFlow: 결합된 다중물리 PDE를 위한 원스텝 신경 연산자",
+      "tags": [
+        "PDE · 결합 다중물리"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "17:00",
+      "end": "20:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S2007",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "sessionId": "137650",
+      "reviewScope": "PDE · 결합 다중물리"
+    },
+    {
+      "id": "poster-155714",
+      "category": "sciml",
+      "tier": "Poster",
+      "title": "PDE-PFN: Prior-Data Fitted Neural PDE Solver",
+      "url": "https://openreview.net/forum?id=3SCmcBS34S",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/155714",
+      "reason": "PDE · in-context 해 예측 — PDE-PFN: 사전 데이터 적합 신경 PDE 솔버",
+      "tags": [
+        "PDE · in-context 해 예측"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "17:00",
+      "end": "20:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S2008",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "sessionId": "137650",
+      "reviewScope": "PDE · in-context 해 예측"
+    },
+    {
+      "id": "poster-149902",
+      "category": "sciml",
+      "tier": "Poster",
+      "title": "IADR: Interface-Augmented Neural Operator for Phase-Field Mean-Curvature Flow",
+      "url": "https://openreview.net/forum?id=mMGBM26aqy",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/149902",
+      "reason": "PDE · phase-field 계면 — IADR: 위상장 평균 곡률 흐름을 위한 인터페이스 증강 신경 연산자",
+      "tags": [
+        "PDE · phase-field 계면"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "17:00",
+      "end": "20:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S2100",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "sessionId": "137650",
+      "reviewScope": "PDE · phase-field 계면"
+    },
+    {
+      "id": "poster-148197",
+      "category": "sciml",
+      "tier": "Poster",
+      "title": "Fast Reconstruction of Exact Maxwell Dynamics from Sparse Data",
+      "url": "https://openreview.net/forum?id=zcI6E4WHeK",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/148197",
+      "reason": "PDE · Maxwell 역복원 — 희소 데이터에서 정확한 Maxwell 동역학의 빠른 복원",
+      "tags": [
+        "PDE · Maxwell 역복원"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "17:00",
+      "end": "20:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S2102",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "sessionId": "137650",
+      "reviewScope": "PDE · Maxwell 역복원"
+    },
+    {
+      "id": "poster-139797",
+      "category": "sciml",
+      "tier": "Poster",
+      "title": "ALETHEIA: A Multi-Frequency Eddy Current Pulsed Thermography Dataset for Neural Operator Learning in Nondestructive Testing",
+      "url": "https://openreview.net/forum?id=3x55aqNQ9m",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/139797",
+      "reason": "PDE · 와전류 열화상 벤치마크 — ALETHEIA: 비파괴 검사에서 Neural Operator 학습을 위한 다중 주파수 와전류 펄스 열화상 데이터셋",
+      "tags": [
+        "PDE · 와전류 열화상 벤치마크"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "17:00",
+      "end": "20:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S2103",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "sessionId": "137650",
+      "reviewScope": "PDE · 와전류 열화상 벤치마크"
+    },
+    {
+      "id": "poster-153606",
+      "category": "sciml",
+      "tier": "Poster",
+      "title": "AeroChem: Closed-loop Physics-Informed State Space Modeling for Long-term Chemically-Reactive Air Quality Forecasting",
+      "url": "https://openreview.net/forum?id=K8qavlGl1B",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/153606",
+      "reason": "PDE 인접 · 화학반응 대기질 예측 — AeroChem: 장기 화학 반응성 대기질 예측을 위한 폐루프 물리 정보 기반 상태 공간 모델링",
+      "tags": [
+        "PDE 인접 · 화학반응 대기질 예측"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "17:00",
+      "end": "20:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S2200",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "sessionId": "137650",
+      "reviewScope": "PDE 인접 · 화학반응 대기질 예측"
+    },
+    {
+      "id": "poster-152787",
+      "category": "sciml",
+      "tier": "Poster",
+      "title": "GIST: Gauge-Invariant Spectral Transformers for Scalable Graph Neural Operators",
+      "url": "https://openreview.net/forum?id=QL5IahmmDj",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/152787",
+      "reason": "PDE · 불규칙 격자 유동 예측 — GIST: 확장 가능한 그래프 신경 연산자를 위한 게이지 불변 스펙트럴 Transformer",
+      "tags": [
+        "PDE · 불규칙 격자 유동 예측"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "17:00",
+      "end": "20:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S3809",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "sessionId": "137650",
+      "reviewScope": "PDE · 불규칙 격자 유동 예측"
+    },
+    {
+      "id": "poster-149710",
+      "category": "sciml",
+      "tier": "Poster",
+      "title": "Random Neural Network Expressivity for Non-Linear Partial Differential Equations",
+      "url": "https://openreview.net/forum?id=o0qCvNr17F",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/149710",
+      "reason": "PDE · 비선형 해 근사 이론 — 비선형 편미분방정식에 대한 랜덤 신경망의 표현력",
+      "tags": [
+        "PDE · 비선형 해 근사 이론"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "17:00",
+      "end": "20:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S3918",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "sessionId": "137650",
+      "reviewScope": "PDE · 비선형 해 근사 이론"
+    },
+    {
+      "id": "poster-148524",
+      "category": "qml",
+      "tier": "Poster",
+      "title": "Symplectic Parallel Scan: A Neural Hamiltonian Framework for Accelerated Scientific Simulation",
+      "url": "https://openreview.net/forum?id=xFfEoYpedJ",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/148524",
+      "reason": "양자 응용 · 스핀 동역학 — 심플렉틱 병렬 스캔: 과학 시뮬레이션 가속을 위한 신경 해밀턴 프레임워크",
+      "tags": [
+        "양자 응용 · 스핀 동역학"
+      ],
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "17:00",
+      "end": "20:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S4317",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "sessionId": "137650",
+      "reviewScope": "양자 응용 · 스핀 동역학"
     }
   ],
   "highlights": [],
@@ -3211,12 +4016,13 @@ window.NEURIPS_DATA = {
       "shortTitleEn": "Sydney Poster Session 5",
       "descriptionEn": "Keep the lab colleague’s presentation title, time and location for reference. You may visit other posters during this session; the visit list remains pending batch review.",
       "posterSelection": {
-        "status": "pending",
-        "mustSee": [],
-        "backup": []
+        "status": "expanded",
+        "reviewUrl": "https://github.com/chanyoung4math/neurips2026-SciML/blob/main/memo/Dec10-PosterSessions5-6.md",
+        "sourceCount": 1040,
+        "candidateCount": 28
       },
       "attendanceIntent": "attend",
-      "sessionUrl": "https://neurips.cc/virtual/2026/session/137649",
+      "sessionUrl": "https://neurips.cc/virtual/2026/loc/sydney/session/137649",
       "attendanceRole": "visitor",
       "preserveLabReference": true,
       "links": [
@@ -3419,7 +4225,7 @@ window.NEURIPS_DATA = {
     },
     {
       "timezone": "Australia/Sydney",
-      "sourceUrl": "https://neurips.cc/virtual/2026/session/137650",
+      "sourceUrl": "https://neurips.cc/virtual/2026/loc/sydney/session/137650",
       "city": "Sydney",
       "id": "evt-1210-posters6",
       "title": "Sydney Poster Session 6",
@@ -3430,7 +4236,7 @@ window.NEURIPS_DATA = {
       "officialStart": "17:00",
       "officialEnd": "20:00",
       "room": "Hall 1–4 · S2004",
-      "url": "https://neurips.cc/virtual/2026/session/137650",
+      "url": "https://neurips.cc/virtual/2026/loc/sydney/session/137650",
       "description": "관심 포스터 제목과 공식 링크는 날짜별 일정의 이 세션 바로 아래에서 확인할 수 있습니다.",
       "format": "Poster",
       "categories": [
@@ -3441,12 +4247,13 @@ window.NEURIPS_DATA = {
       "shortTitleEn": "Sydney Poster Session 6",
       "descriptionEn": "See the linked poster titles directly below this session in the daily agenda.",
       "posterSelection": {
-        "status": "pending",
-        "mustSee": [],
-        "backup": []
+        "status": "expanded",
+        "reviewUrl": "https://github.com/chanyoung4math/neurips2026-SciML/blob/main/memo/Dec10-PosterSessions5-6.md",
+        "sourceCount": 876,
+        "candidateCount": 16
       },
       "attendanceIntent": "attend",
-      "sessionUrl": "https://neurips.cc/virtual/2026/session/137650"
+      "sessionUrl": "https://neurips.cc/virtual/2026/loc/sydney/session/137650"
     },
     {
       "id": "evt-1210-koalas",
@@ -3959,6 +4766,68 @@ window.NEURIPS_DATA = {
       "date": "2026-12-10",
       "priority": "reference-only",
       "affiliation": null
+    }
+  ],
+  "friendPosters": [
+    {
+      "id": "friend-152917",
+      "title": "Exactness Matters for Physical Rule Enforcement",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/152917",
+      "board": "S2411",
+      "city": "Sydney",
+      "date": "2026-12-08",
+      "start": "17:00",
+      "end": "20:00",
+      "room": "Hall 1–4",
+      "friendAuthor": "Bum Jun Kim"
+    },
+    {
+      "id": "friend-149217",
+      "title": "Optimal Transport Reweighting for Robust Learning under Spurious Correlations and Label Noise",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/149217",
+      "board": "S4509",
+      "city": "Sydney",
+      "date": "2026-12-08",
+      "start": "17:00",
+      "end": "20:00",
+      "room": "Hall 1–4",
+      "friendAuthor": "Sung Ho Jo"
+    },
+    {
+      "id": "friend-150527",
+      "title": "Transformers Can Learn Multiclass Classification In-Context: Isotropy Governs Generalization",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/150527",
+      "board": "S4814",
+      "city": "Sydney",
+      "date": "2026-12-09",
+      "start": "10:00",
+      "end": "13:00",
+      "room": "Hall 1–4",
+      "friendAuthor": "Daehan Yoon"
+    },
+    {
+      "id": "friend-149936",
+      "title": "Rotation-Invariant Vector Normalization for Molecular Force Learning",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/149936",
+      "board": "S4419",
+      "city": "Sydney",
+      "date": "2026-12-09",
+      "start": "17:00",
+      "end": "20:00",
+      "room": "Hall 1–4",
+      "friendAuthor": "Bum Jun Kim"
+    },
+    {
+      "id": "friend-149305",
+      "title": "Learning Pseudo-Riemannian Manifolds for Heterophilic Graphs via Graph Signature",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/149305",
+      "board": "S4311",
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "10:00",
+      "end": "13:00",
+      "room": "Hall 1–4",
+      "friendAuthor": "Asung Kil"
     }
   ]
 };

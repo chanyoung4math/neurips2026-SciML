@@ -2,9 +2,9 @@
 
 12월 9일 수요일, Hall 1–4. 세션 17:00–20:00 AEDT, 개인 방문 17:15–19:00. [시드니 세션](https://neurips.cc/virtual/2026/loc/sydney/session/137648)
 
-공개 프로그램 사본 1,011건의 제목과 영어 초록을 검색하고 관련 후보의 초록을 검토했다. 표는 기존 후보를 포함한 24편을 보드 숫자순으로 보여준다. 양자화학 평가나 연산자 이론처럼 간접적인 연결은 구분 열에 표시했다. 공식 페이지 직접 조회가 차단되어 당일 변경은 현장 확인이 필요하다. [검토한 프로그램 사본](https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137648.js)
+공개 프로그램 사본 1,011건의 제목과 영어 초록을 검색하고 관련 후보의 초록을 검토했다. 표는 당시 검토 후보 중 23편을 보드 숫자순으로 보여준다. 양자화학 평가나 연산자 이론처럼 간접적인 연결은 구분 열에 표시했다. 공식 페이지 직접 조회가 차단되어 당일 변경은 현장 확인이 필요하다. [검토한 프로그램 사본](https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137648.js)
 
-**보드 정보 차이** 기존 일정의 NOCL은 #S2302로 기록되어 있지만 이 사본에서는 같은 번호에 Hawkeye가 배정되어 있다. NOCL의 현장 위치와 세션은 미확인이다.
+**12월 10일 정정** NOCL(논문 ID 151141)은 [Session 5의 #S4607](Dec10-PosterSessions5-6.md)에서 찾았다.
 
 | 보드 | 포스터 | 구분 | 초록에서 볼 점 |
 |---|---|---|---|
@@ -22,7 +22,6 @@
 | #S2205 | [Posterior-First Neural PDE Simulation: Inferring What Downstream Tasks Need from a Single Field](https://neurips.cc/virtual/2026/loc/sydney/poster/155188) | PDE · 역추정 | 관측장 하나로부터 후속 과제에 필요한 상태의 사후분포를 추정하고 rollout에 사용합니다. |
 | #S2206 | [Distillation of Foundation Models for Time-dependent PDEs](https://neurips.cc/virtual/2026/loc/sydney/poster/155669) | PDE · 증류 | 시간 의존 PDE foundation model의 예측 능력을 작은 모델로 옮기는 TREX를 평가합니다. |
 | #S2207 | [Approximation of Maximally Monotone Operators : A Graph Convergence Perspective](https://neurips.cc/virtual/2026/loc/sydney/poster/155734) | 연산자 인접 · 이론 | 미분 연산자를 포함한 불연속·집합값 연산자의 근사를 그래프 수렴으로 정식화합니다. |
-| #S2302 | [Neural Operator-based Curriculum Learning for Physics-Informed Neural Networks](https://neurips.cc/virtual/2026/loc/sydney/poster/151141) | 기존 후보 · #S2302 현장 확인 필요 | Neural operator를 PINN의 curriculum learning에 연결. 어려운 PDE 조건으로 옮겨 갈 때 학습 안정화 전략을 비교하기 좋음. |
 | #S2303 | [First-Order Trajectory Matching: Fast Ensemble Predictions of Chaotic, Turbulent, Stochastic Systems](https://neurips.cc/virtual/2026/loc/sydney/poster/150161) | PDE · 앙상블 | 일차 궤적 매칭으로 확률 동역학과 PDE의 앙상블 예측 비용을 줄입니다. |
 | #S2305 | [GEMS-3D: A Large-Scale 3D Gravity, Electrical, Magnetic, and Seismic Earth Simulation Dataset for Multimodal Geophysical Learning](https://neurips.cc/virtual/2026/loc/sydney/poster/139492) | PDE 인접 · 역문제 벤치마크 | 동일한 3차원 지질 구조에서 중력·전기·자기·지진 관측을 생성해 다중물리 역문제를 평가합니다. |
 | #S2306 | [PINNeval: A Comprehensive Evaluation Standard for Physics-Informed Neural Networks](https://neurips.cc/virtual/2026/loc/sydney/poster/139466) | PDE · PINN 평가 | 물리정보 신경망의 수치 성능을 비교하는 평가 기준을 제시합니다. |
