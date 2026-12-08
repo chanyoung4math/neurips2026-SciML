@@ -88,26 +88,26 @@
     const grid = $('#papers-grid'); grid.replaceChildren();
     syncButtons('data-category',state.category); syncButtons('data-view',state.view);
     $('#saved-count').textContent = state.saved.size;
-    $('[data-view="recommended"]').textContent = state.category === 'robotics' ? 'Additional picks' : `Top ${data.papers.filter(p => p.category === state.category).length} picks`;
+    $('[data-view="recommended"]').textContent = `Candidates (${data.papers.filter(p => p.category === state.category).length})`;
     let list = state.view === 'recommended' ? data.papers : state.view === 'saved' ? allPapers : currentPapers;
     list = list.filter(p => p.category === state.category);
     if (state.view === 'highlights') list = list.filter(p => ['Oral','Spotlight'].includes(p.tier));
     if (state.view === 'saved') list = list.filter(p => state.saved.has(p.id));
     if (state.city !== 'all') list = list.filter(p => p.city === state.city);
     if (state.query) list = list.filter(p => [p.title,p.reasonEn,p.reason,p.subtopic,...(p.tags || [])].join(' ').toLowerCase().includes(state.query));
+    list.sort(core.comparePosterBoards);
     const isQmlHighlights = state.view === 'highlights' && state.category === 'qml';
     const noteEn = isQmlHighlights ? data.qmlHighlightNoteEn : data.notesEn?.[state.category];
     const noteKo = isQmlHighlights ? data.qmlHighlightNote : data.notes[state.category];
     $('#category-note').replaceChildren(bilingual(noteEn, noteKo, 'category-description'), node('span', 'result-count', `${list.length} papers shown`));
     if (!list.length) {
-      grid.append(node('p','empty',isQmlHighlights ? 'No QML Oral or Spotlight designations were verified in this selection. Browse the Top 10 picks for posters and related research.' : 'No papers match these filters. Try another category or search.'));
+      grid.append(node('p','empty',isQmlHighlights ? 'No QML Oral or Spotlight designations were verified in this selection. Browse the candidates for posters and related research.' : 'No papers match these filters. Try another category or search.'));
       return;
     }
     list.forEach(p => {
       const card = node('article','paper-card');
       const top = node('div','paper-top'); const label = node('div');
-      const rank = data.papers.filter(x => x.category === p.category).findIndex(x => x.id === p.id);
-      label.append(node('span','paper-rank',rank >= 0 ? String(rank + 1).padStart(2,'0') : '+'));
+      label.append(node('span','paper-rank',p.poster?.board || p.board || '—'));
       label.append(link(p.tier === 'Spotlight' ? '★ Spotlight' : p.tier,p.tierSource || p.sourceUrl,`badge ${p.tier.toLowerCase()}`));
       const save = button(state.saved.has(p.id) ? '★' : '☆',`bookmark${state.saved.has(p.id) ? ' saved' : ''}`,() => {
         state.saved.has(p.id) ? state.saved.delete(p.id) : state.saved.add(p.id); persist(); renderPapers(); renderCalendar();
@@ -244,6 +244,10 @@
     const papers=candidates.filter(p=>p.start===(event.officialStart||event.start) && p.end===(event.officialEnd||event.end));
     const group=node('div','agenda-poster-items');
     if(event.posterSelection?.status==='pending') group.append(node('p','fineprint','꼭 볼 4편 + 후보 2편 · 선정 및 일괄 검토 후 확정 필요'));
+    if(event.posterSelection?.status==='expanded') {
+      group.append(node('p','fineprint',`방문 후보 ${papers.length}편 · #S번호순 · 양자·PDE 및 인접 연구를 넓게 수집`));
+      group.append(link('제목·초록 검토 내역 및 출처', event.posterSelection.reviewUrl));
+    }
     if(!papers.length) group.append(node('p','fineprint','논문 목록 선정 전')); 
     if(event.attendanceRole==='presenter') group.append(node('p','fineprint','본인 발표 시간입니다. 본인 포스터를 지키며, 아래 다른 논문은 참고 후보입니다.'));
     if(event.attendanceRole==='visitor' && event.preserveLabReference) {
@@ -257,7 +261,7 @@
       if(paper.posterUrl) item.append(link(paper.title,paper.posterUrl));
       else item.append(node('span','',paper.title+' · 공식 포스터 URL 확인 필요'));
       const presenter=event.attendanceRole==='presenter' && event.paperId===paper.id;
-      item.append(node('span','poster-candidate-meta',`${paper.board ? '#'+paper.board+' · ' : ''}${presenter ? '본인 발표' : '20–30분 / 편'}`));
+      item.append(node('span','poster-candidate-meta',`${paper.board ? '#'+paper.board+' · ' : ''}${presenter ? '본인 발표' : event.posterSelection?.status==='expanded' ? paper.reviewScope || '기존 관심 후보' : '20–30분 / 편'}`));
       list.append(item);
     }
     group.append(list);agenda.append(group);
@@ -339,4 +343,5 @@
   window.addEventListener('beforeprint',resizeCalendar);
   window.addEventListener('afterprint',resizeCalendar);
 })();
+
 

@@ -65,6 +65,14 @@
     lines.push('END:VCALENDAR');
     return lines.map(foldLine).join('\r\n') + '\r\n';
   }
+  function comparePosterBoards(a, b) {
+    const number = p => {
+      const match = String(p.poster?.board || p.board || '').match(/^#?S(\d+)$/i);
+      return match ? Number(match[1]) : Infinity;
+    };
+    const an = number(a), bn = number(b);
+    return (an === bn ? 0 : an < bn ? -1 : 1) || a.title.localeCompare(b.title);
+  }
   function posterCandidates(papers, date) {
     const seen=new Set();
     return papers.flatMap(p=>{
@@ -72,7 +80,7 @@
       if(p.city!=='Sydney' || !slot || slot.date!==date || seen.has(p.id)) return [];
       seen.add(p.id);
       return [{...p, date:slot.date, start:slot.start, end:slot.end, board:slot.board || p.board, room:slot.room || p.room}];
-    }).sort((a,b)=>a.start.localeCompare(b.start) || a.title.localeCompare(b.title));
+    }).sort((a,b)=>a.start.localeCompare(b.start) || comparePosterBoards(a,b));
   }
   function fillRestGaps(events, dates) {
     const result = [];
@@ -109,6 +117,7 @@
     if(event.category==='social') return 'Event';
     return (event.titleEn || event.title).split(' · ')[0];
   }
-  root.NeuripsCore = { minute, clock, layoutEvents, paperEvent, makeICS, toUTC, fillRestGaps, timeScale, calendarLabel, posterCandidates };
+  root.NeuripsCore = { minute, clock, layoutEvents, paperEvent, makeICS, toUTC, fillRestGaps, timeScale, calendarLabel, posterCandidates, comparePosterBoards };
 })(typeof window === 'undefined' ? globalThis : window);
+
 

@@ -115,9 +115,9 @@ test('ICS exports ordered UTC events with escaped text and UTF-8-safe CRLF foldi
   assert.ok(blocks[1].includes('DTSTART:20261208T060000Z'));
 });
 
-test('curated data preserves category limits and unique IDs', () => {
+test('candidate data preserves populated categories, required fields and unique IDs', () => {
   for (const category of ['sciml', 'gmsci', 'qml']) {
-    assert.equal(data.papers.filter(p => p.category === category).length, category === 'gmsci' ? 15 : 10, category);
+    assert.ok(data.papers.some(p => p.category === category), category);
   }
   const ids = [...data.papers, ...data.events, ...data.lab].map(item => item.id);
   assert.equal(new Set(ids).size, ids.length, 'IDs must be unambiguous across saved data');
@@ -196,7 +196,7 @@ test('every hour has equal height and all event durations use the same scale', (
 test('date-specific poster candidates exclude oral-only slots and preserve poster links', () => {
   const papers=[...data.papers,...data.highlights];
   const morning=core.posterCandidates(papers,'2026-12-08').filter(p=>p.start==='10:00');
-  assert.equal(morning.length,4);
+  assert.equal(morning.length,5);
   assert.ok(morning.every(p=>p.posterUrl.startsWith('https://neurips.cc/')));
   assert.ok(!core.posterCandidates(papers,'2026-12-08').some(p=>p.id==='robotics-phaselora'));
   const synthetic={...basePaper,id:'oral-with-poster',sessionType:'Oral',poster:{date:'2026-12-09',start:'17:00',end:'20:00',board:'S9'}};
@@ -213,6 +213,41 @@ test('undecided tutorials and orals retain both official choices without replaci
   assert.equal(data.events.find(e=>e.id==='evt-1208-chanyoung').pinned,true);
 });
 
+test('poster order uses numeric S boards within sessions and keeps unknown boards last', () => {
+  const papers=[
+    {...basePaper,id:'large',board:'S1001',title:'A'},
+    {...basePaper,id:'unknown',board:'',title:'B'},
+    {...basePaper,id:'small',board:'#S211',title:'Z'},
+    {...basePaper,id:'evening',board:'S1',start:'17:00',end:'20:00'},
+    {...basePaper,id:'other-city',city:'Atlanta',board:'A1'},
+  ];
+  const before=JSON.stringify(papers);
+  const actual=core.posterCandidates(papers,'2026-12-09');
+  assert.deepEqual(actual.map(p=>p.id),['small','large','unknown','evening']);
+  assert.equal(JSON.stringify(papers),before,'sorting must not mutate saved source data');
+});
+
+test('Session 3 expands candidates without changing personal visit or including Atlanta posters', () => {
+  const e=data.events.find(e=>e.id==='evt-1209-posters3');
+  assert.deepEqual([e.start,e.end,e.officialStart,e.officialEnd],['10:15','12:15','10:00','13:00']);
+  assert.equal(e.url,'https://neurips.cc/virtual/2026/loc/sydney/session/137647');
+  assert.equal(e.sourceUrl,e.url);assert.equal(e.sessionUrl,e.url);
+  assert.equal(e.posterSelection.status,'expanded');
+  const papers=core.posterCandidates(data.papers,e.date).filter(p=>p.start==='10:00');
+  assert.equal(papers.length,40);
+  assert.equal(e.posterSelection.candidateCount,papers.length);
+  assert.equal(new Set(papers.map(p=>p.posterUrl)).size,papers.length);
+  assert.ok(papers.every(p=>p.city==='Sydney'&&/^S\d+$/.test(p.board)));
+  const boards=papers.map(p=>Number(p.board.slice(1)));
+  assert.deepEqual(boards,[...boards].sort((a,b)=>a-b));
+  for(const id of ['154008','153113','153867','149922','149990','139041','155316','149136','148169']){
+    assert.ok(papers.some(p=>p.posterUrl.endsWith('/'+id)),`preserve original candidate ${id}`);
+  }
+  assert.ok(papers.some(p=>p.posterUrl.endsWith('/154120')&&p.reviewScope.startsWith('PDE ·')));
+  assert.ok(papers.some(p=>p.posterUrl.endsWith('/152799')&&p.reviewScope.includes('Quantum-inspired')));
+  assert.ok(papers.some(p=>p.posterUrl.endsWith('/149720')&&p.reviewScope.startsWith('PDE 인접')));
+});
+
 
 test('responsive hour blocks retain 9:7 proportions at different column widths',()=>{
   for(const width of [155,180,320]) {
@@ -226,3 +261,4 @@ test('responsive hour blocks retain 9:7 proportions at different column widths',
   assert.equal(core.calendarLabel(data.events.find(e=>e.id==='evt-1210-ssfm')),'Oral');
   assert.equal(core.calendarLabel(data.events.find(e=>e.id==='evt-1207-uq')),'Tutorial');
 });
+
