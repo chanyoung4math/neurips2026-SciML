@@ -2,12 +2,13 @@
 
 12월 9일 수요일, Hall 1–4. 세션 17:00–20:00 AEDT, 개인 방문 17:15–19:00. [시드니 세션](https://neurips.cc/virtual/2026/loc/sydney/session/137648)
 
-공개 프로그램 사본 1,011건의 제목과 영어 초록을 검색하고 관련 후보의 초록을 검토했다. 표는 당시 검토 후보 중 23편을 보드 숫자순으로 보여준다. 양자화학 평가나 연산자 이론처럼 간접적인 연결은 구분 열에 표시했다. 공식 페이지 직접 조회가 차단되어 당일 변경은 현장 확인이 필요하다. [검토한 프로그램 사본](https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137648.js)
+공개 프로그램 사본 1,011건의 제목과 영어 초록을 검색하고 관련 후보의 초록을 검토했다. 표는 당시 검토 후보 중 24편을 보드 숫자순으로 보여준다. 양자화학 평가나 연산자 이론처럼 간접적인 연결은 구분 열에 표시했다. 공식 페이지 직접 조회가 차단되어 당일 변경은 현장 확인이 필요하다. [검토한 프로그램 사본](https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137648.js)
 
 **12월 10일 정정** NOCL(논문 ID 151141)은 [Session 5의 #S4607](Dec10-PosterSessions5-6.md)에서 찾았다.
 
 | 보드 | 포스터 | 구분 | 초록에서 볼 점 |
 |---|---|---|---|
+| #S200 | [Slowly Annealed Langevin Dynamics: Theory and Applications to Training-Free Guided Generation](https://neurips.cc/virtual/2026/loc/sydney/poster/155034) | 사용자 추가 · Diffusion / Langevin | 시간 감속으로 변화하는 목표 분포를 추적하는 SALD와, diffusion의 training-free guidance 편향을 보정하는 VA-SALD를 제안하고 KL 미분 부등식으로 수렴을 분석합니다. 저자: Atsushi Nitanda, Dake Bu, Yueming LYU, Tanya Veeravalli. |
 | #S201 | [Beyond Langevin: Sampling Multimodal Densities using the Witten Laplacian on 1-forms](https://neurips.cc/virtual/2026/loc/sydney/poster/155804) | PDE · 샘플링 | 1-form의 Witten PDE에서 전이 경로를 찾는 입자법으로 다봉분포를 샘플링합니다. |
 | #S1105 | [Mechanistic Interpretability with Sparse Autoencoder Neural Operators](https://neurips.cc/virtual/2026/loc/sydney/poster/156118) | 연산자 인접 | Fourier neural operator를 희소 autoencoder에 적용해 영상 특징의 위치와 해상도 전이를 분석합니다. |
 | #S1213 | [NOFE – Neural Operator Function Embedding](https://neurips.cc/virtual/2026/loc/sydney/poster/149024) | 연산자 인접 | 격자와 무관한 함수 임베딩을 학습하고 ERA5 기후장의 국소 구조 보존을 평가합니다. |

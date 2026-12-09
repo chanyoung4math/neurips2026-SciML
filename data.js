@@ -32,36 +32,30 @@ window.NEURIPS_DATA = {
       "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
-      "id": "session3-150090",
+      "id": "session4-155034",
       "category": "gmsci",
       "tier": "Poster",
-      "tags": [
-        "UQ · 통계적 평가",
-        "Session 3"
-      ],
-      "title": "Efficient Evaluation of LLM Performance with Statistical Guarantees",
-      "reason": "Bayesian factor model과 적응적 질문 선택으로 LLM 평가 비용을 줄이고, 정확도 신뢰구간의 점근적 frequentist coverage를 유지하는 FAQ 방법입니다.",
-      "reasonEn": "FAQ combines a Bayesian factor model and adaptive querying to reduce evaluation cost while retaining asymptotic frequentist coverage for accuracy confidence intervals.",
-      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/150090",
-      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137647.js",
-      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137647.js",
+      "url": "https://openreview.net/forum?id=8vtlOA7wij",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137648.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137648.js",
       "city": "Sydney",
       "date": "2026-12-09",
-      "start": "10:00",
-      "end": "13:00",
-      "board": "S200",
+      "start": "17:00",
+      "end": "20:00",
       "room": "Hall 1–4",
       "timezone": "Australia/Sydney",
-      "authors": "Skyler Wu, Yash Nair, Emmanuel Candes",
-      "reviewScope": "사용자 추가 · UQ / LLM 평가",
-      "subtopic": "UQ · 통계적 평가",
-      "abstractSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137647.js",
-      "reviewedAt": "2026-12-09",
-      "sessionId": "137647",
-      "note": "공개 프로그램 사본의 제목·초록 기준으로 검토. NeurIPS·OpenReview 직접 접근은 차단되어 현장 변경 및 발표 등급은 별도 확인 필요.",
-      "noteEn": "Reviewed against titles and abstracts in a public program mirror. Direct NeurIPS/OpenReview access was blocked; last-minute changes and presentation honors need confirmation.",
-      "url": "https://openreview.net/forum?id=kmsvWSZXrM",
-      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137647.js"
+      "tags": [
+        "Diffusion · 샘플링 이론"
+      ],
+      "title": "Slowly Annealed Langevin Dynamics: Theory and Applications to Training-Free Guided Generation",
+      "board": "S200",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/155034",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137648.js",
+      "reason": "시간 감속으로 변화하는 목표 분포를 추적하는 SALD와, diffusion의 training-free guidance 편향을 보정하는 VA-SALD를 제안하고 KL 미분 부등식으로 수렴을 분석합니다.",
+      "reviewScope": "사용자 추가 · Diffusion / Langevin",
+      "sessionId": "137648",
+      "authors": "Atsushi Nitanda, Dake Bu, Yueming LYU, Tanya Veeravalli",
+      "reasonEn": "SALD tracks moving target distributions via time slowdown; VA-SALD corrects guidance bias with convergence guarantees based on a KL differential inequality."
     },
     {
       "id": "session4-155804",
@@ -2690,41 +2684,6 @@ window.NEURIPS_DATA = {
       "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
-      "category": "gmsci",
-      "sourceUrl": "https://neurips.cc/virtual/2026/oral/149476",
-      "tierSource": "https://neurips.cc/Conferences/2026/Schedule",
-      "city": "Sydney",
-      "timezone": "Australia/Sydney",
-      "sessionType": "Oral",
-      "room": "Darling Harbour Theatre",
-      "start": "15:30",
-      "end": "15:45",
-      "id": "gm-ssfm",
-      "title": "Strong Stochastic Flow Maps",
-      "tier": "Oral",
-      "reason": "SDE의 경로별 해 연산자를 학습해 적은 단계로 분자계를 샘플링합니다. 생성모델의 수치해석과 SciML을 함께 보는 최우선 oral입니다.",
-      "url": "https://www.alextong.net/publication/mccallum-2026-strongstochasticflowmaps/",
-      "date": "2026-12-10",
-      "board": null,
-      "poster": {
-        "date": "2026-12-10",
-        "start": "10:00",
-        "end": "13:00",
-        "board": "S4212",
-        "room": "Hall 1–4",
-        "timezone": "Australia/Sydney"
-      },
-      "tags": [
-        "SDE",
-        "Few-step sampling",
-        "Molecules"
-      ],
-      "reasonEn": "Learns pathwise SDE solution operators to sample molecular systems in fewer steps. A priority oral connecting the numerical analysis of generative models with SciML.",
-      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/149475",
-      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv",
-      "oralUrl": "https://neurips.cc/virtual/2026/oral/149476"
-    },
-    {
       "id": "qml-nqsol",
       "title": "Neural Quantum Spectral Operator Learning for Solving Partial Differential Equations",
       "category": "qml",
@@ -3312,6 +3271,41 @@ window.NEURIPS_DATA = {
       ]
     },
     {
+      "category": "gmsci",
+      "sourceUrl": "https://neurips.cc/virtual/2026/oral/149476",
+      "tierSource": "https://neurips.cc/Conferences/2026/Schedule",
+      "city": "Sydney",
+      "timezone": "Australia/Sydney",
+      "sessionType": "Oral",
+      "room": "Darling Harbour Theatre",
+      "start": "15:30",
+      "end": "15:45",
+      "id": "gm-ssfm",
+      "title": "Strong Stochastic Flow Maps",
+      "tier": "Oral",
+      "reason": "SDE의 경로별 해 연산자를 학습해 적은 단계로 분자계를 샘플링합니다. 생성모델의 수치해석과 SciML을 함께 보는 최우선 oral입니다.",
+      "url": "https://www.alextong.net/publication/mccallum-2026-strongstochasticflowmaps/",
+      "date": "2026-12-10",
+      "board": null,
+      "poster": {
+        "date": "2026-12-10",
+        "start": "10:00",
+        "end": "13:00",
+        "board": "S4212",
+        "room": "Hall 1–4",
+        "timezone": "Australia/Sydney"
+      },
+      "tags": [
+        "SDE",
+        "Few-step sampling",
+        "Molecules"
+      ],
+      "reasonEn": "Learns pathwise SDE solution operators to sample molecular systems in fewer steps. A priority oral connecting the numerical analysis of generative models with SciML.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/149475",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv",
+      "oralUrl": "https://neurips.cc/virtual/2026/oral/149476"
+    },
+    {
       "id": "robotics-phaselora",
       "title": "PhaseLoRA: Control-Regime-Conditioned Low-Rank Adaptation for Continuous-Action Vision-Language-Action Policies",
       "category": "robotics",
@@ -3874,7 +3868,7 @@ window.NEURIPS_DATA = {
         "sourceCount": 1051,
         "reviewedAt": "2026-12-09",
         "source": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137647.js",
-        "candidateCount": 41
+        "candidateCount": 40
       },
       "attendanceIntent": "attend",
       "links": [

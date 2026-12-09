@@ -234,7 +234,7 @@ test('Session 3 expands candidates without changing personal visit or including 
   assert.equal(e.sourceUrl,e.url);assert.equal(e.sessionUrl,e.url);
   assert.equal(e.posterSelection.status,'expanded');
   const papers=core.posterCandidates(data.papers,e.date).filter(p=>p.start==='10:00');
-  assert.equal(papers.length,41);
+  assert.equal(papers.length,40);
   assert.equal(e.posterSelection.candidateCount,papers.length);
   assert.equal(new Set(papers.map(p=>p.posterUrl)).size,papers.length);
   assert.ok(papers.every(p=>p.city==='Sydney'&&/^S\d+$/.test(p.board)));
