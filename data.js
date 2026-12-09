@@ -4,6 +4,66 @@ window.NEURIPS_DATA = {
   "updatedAt": "2026-12-09",
   "papers": [
     {
+      "category": "gmsci",
+      "sourceUrl": "https://neurips.cc/Conferences/2026/Schedule",
+      "tierSource": "https://neurips.cc/Conferences/2026/Schedule",
+      "city": "Paris",
+      "timezone": "Australia/Sydney",
+      "sessionType": "Poster",
+      "room": "Palais des congrès Poster Hall",
+      "start": "21:00",
+      "end": "23:00",
+      "id": "gm-energy-transport",
+      "title": "Energy-Guided Transport for Projection-Free Physics-Informed Flow Matching",
+      "tier": "Poster",
+      "reason": "PDE 제약을 에너지로 표현해 flow matching의 생성 경로를 추론 중 유도합니다. 재학습 없이 물리 일관성을 높이는 방법으로, projection 기반 방법과 비교하기 좋습니다.",
+      "url": "https://arxiv.org/abs/2611.06711",
+      "date": "2026-12-10",
+      "board": "P192",
+      "note": "파리 현장 발표. 표시 시간은 시드니 기준 AEDT이며 파리 현지는 11:00–13:00. 시드니 현장 일정에는 추가하지 않음.",
+      "tags": [
+        "Flow matching",
+        "Physics constraints",
+        "PDE"
+      ],
+      "reasonEn": "Expresses PDE constraints as energies to guide flow-matching trajectories at inference time. A useful comparison with projection-based methods for improving physical consistency without retraining.",
+      "noteEn": "Presented in Paris. The recorded time uses Sydney AEDT; Paris local time is 11:00–13:00. Excluded from the Sydney on-site schedule.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/paris/poster/154978",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
+    },
+    {
+      "id": "session3-150090",
+      "category": "gmsci",
+      "tier": "Poster",
+      "tags": [
+        "UQ · 통계적 평가",
+        "Session 3"
+      ],
+      "title": "Efficient Evaluation of LLM Performance with Statistical Guarantees",
+      "reason": "Bayesian factor model과 적응적 질문 선택으로 LLM 평가 비용을 줄이고, 정확도 신뢰구간의 점근적 frequentist coverage를 유지하는 FAQ 방법입니다.",
+      "reasonEn": "FAQ combines a Bayesian factor model and adaptive querying to reduce evaluation cost while retaining asymptotic frequentist coverage for accuracy confidence intervals.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/150090",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137647.js",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137647.js",
+      "city": "Sydney",
+      "date": "2026-12-09",
+      "start": "10:00",
+      "end": "13:00",
+      "board": "S200",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "authors": "Skyler Wu, Yash Nair, Emmanuel Candes",
+      "reviewScope": "사용자 추가 · UQ / LLM 평가",
+      "subtopic": "UQ · 통계적 평가",
+      "abstractSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137647.js",
+      "reviewedAt": "2026-12-09",
+      "sessionId": "137647",
+      "note": "공개 프로그램 사본의 제목·초록 기준으로 검토. NeurIPS·OpenReview 직접 접근은 차단되어 현장 변경 및 발표 등급은 별도 확인 필요.",
+      "noteEn": "Reviewed against titles and abstracts in a public program mirror. Direct NeurIPS/OpenReview access was blocked; last-minute changes and presentation honors need confirmation.",
+      "url": "https://openreview.net/forum?id=kmsvWSZXrM",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137647.js"
+    },
+    {
       "id": "session4-155804",
       "category": "sciml",
       "tier": "Poster",
@@ -186,6 +246,41 @@ window.NEURIPS_DATA = {
       "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137649.js",
       "sessionId": "137649",
       "reviewScope": "양자 알고리즘"
+    },
+    {
+      "id": "sciml-breakeven",
+      "title": "Breakeven complexity: A new perspective on neural partial differential equation solvers",
+      "category": "sciml",
+      "tier": "Oral",
+      "reason": "데이터 생성·학습·튜닝 비용까지 포함해 neural PDE solver가 언제 비용을 회수하는지 평가. 연구실의 실험 설계와 속도 비교에 우선 추천.",
+      "url": "https://arxiv.org/abs/2605.15399",
+      "sourceUrl": "https://neurips.cc/Conferences/2026/Schedule",
+      "tierSource": "https://pli.dais.princeton.edu/blog/2026/princeton-language-and-intelligence-neurips-2026",
+      "city": "Atlanta",
+      "date": "2026-12-09",
+      "start": "10:00",
+      "end": "13:00",
+      "board": "A1010",
+      "room": "Hall C1",
+      "timezone": "America/New_York",
+      "oral": {
+        "date": "2026-12-09",
+        "start": "16:15",
+        "end": "16:30",
+        "room": "C111-112",
+        "city": "Atlanta",
+        "timezone": "America/New_York"
+      },
+      "note": "Atlanta 발표. Sydney 현장 일정에 넣지 않고 논문·녹화 확인용으로 추천. 현지 시각은 공식 Schedule의 AEDT 표기를 EST로 변환함.",
+      "tags": [
+        "PDE solvers",
+        "Evaluation",
+        "Computational cost"
+      ],
+      "reasonEn": "Evaluates when neural PDE solvers recover their costs, including data generation, training, and tuning. A priority read for experimental design and speed comparisons in the lab.",
+      "noteEn": "Presented in Atlanta. Recommended for reading or recordings, rather than the Sydney on-site schedule. Local times were converted from the official Schedule’s AEDT display to EST.",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/atlanta/poster/148644",
+      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
     },
     {
       "id": "session4-156118",
@@ -3217,69 +3312,6 @@ window.NEURIPS_DATA = {
       ]
     },
     {
-      "id": "sciml-breakeven",
-      "title": "Breakeven complexity: A new perspective on neural partial differential equation solvers",
-      "category": "sciml",
-      "tier": "Oral",
-      "reason": "데이터 생성·학습·튜닝 비용까지 포함해 neural PDE solver가 언제 비용을 회수하는지 평가. 연구실의 실험 설계와 속도 비교에 우선 추천.",
-      "url": "https://arxiv.org/abs/2605.15399",
-      "sourceUrl": "https://neurips.cc/Conferences/2026/Schedule",
-      "tierSource": "https://pli.dais.princeton.edu/blog/2026/princeton-language-and-intelligence-neurips-2026",
-      "city": "Atlanta",
-      "date": "2026-12-09",
-      "start": "10:00",
-      "end": "13:00",
-      "board": "A1010",
-      "room": "Hall C1",
-      "timezone": "America/New_York",
-      "oral": {
-        "date": "2026-12-09",
-        "start": "16:15",
-        "end": "16:30",
-        "room": "C111-112",
-        "city": "Atlanta",
-        "timezone": "America/New_York"
-      },
-      "note": "Atlanta 발표. Sydney 현장 일정에 넣지 않고 논문·녹화 확인용으로 추천. 현지 시각은 공식 Schedule의 AEDT 표기를 EST로 변환함.",
-      "tags": [
-        "PDE solvers",
-        "Evaluation",
-        "Computational cost"
-      ],
-      "reasonEn": "Evaluates when neural PDE solvers recover their costs, including data generation, training, and tuning. A priority read for experimental design and speed comparisons in the lab.",
-      "noteEn": "Presented in Atlanta. Recommended for reading or recordings, rather than the Sydney on-site schedule. Local times were converted from the official Schedule’s AEDT display to EST.",
-      "posterUrl": "https://neurips.cc/virtual/2026/loc/atlanta/poster/148644",
-      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
-    },
-    {
-      "category": "gmsci",
-      "sourceUrl": "https://neurips.cc/Conferences/2026/Schedule",
-      "tierSource": "https://neurips.cc/Conferences/2026/Schedule",
-      "city": "Paris",
-      "timezone": "Australia/Sydney",
-      "sessionType": "Poster",
-      "room": "Palais des congrès Poster Hall",
-      "start": "21:00",
-      "end": "23:00",
-      "id": "gm-energy-transport",
-      "title": "Energy-Guided Transport for Projection-Free Physics-Informed Flow Matching",
-      "tier": "Poster",
-      "reason": "PDE 제약을 에너지로 표현해 flow matching의 생성 경로를 추론 중 유도합니다. 재학습 없이 물리 일관성을 높이는 방법으로, projection 기반 방법과 비교하기 좋습니다.",
-      "url": "https://arxiv.org/abs/2611.06711",
-      "date": "2026-12-10",
-      "board": "P192",
-      "note": "파리 현장 발표. 표시 시간은 시드니 기준 AEDT이며 파리 현지는 11:00–13:00. 시드니 현장 일정에는 추가하지 않음.",
-      "tags": [
-        "Flow matching",
-        "Physics constraints",
-        "PDE"
-      ],
-      "reasonEn": "Expresses PDE constraints as energies to guide flow-matching trajectories at inference time. A useful comparison with projection-based methods for improving physical consistency without retraining.",
-      "noteEn": "Presented in Paris. The recorded time uses Sydney AEDT; Paris local time is 11:00–13:00. Excluded from the Sydney on-site schedule.",
-      "posterUrl": "https://neurips.cc/virtual/2026/loc/paris/poster/154978",
-      "posterSource": "https://github.com/mohammadi-hadi/neurips/blob/main/outputs/papers_index.csv"
-    },
-    {
       "id": "robotics-phaselora",
       "title": "PhaseLoRA: Control-Regime-Conditioned Low-Rank Adaptation for Continuous-Action Vision-Language-Action Policies",
       "category": "robotics",
@@ -3842,7 +3874,7 @@ window.NEURIPS_DATA = {
         "sourceCount": 1051,
         "reviewedAt": "2026-12-09",
         "source": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137647.js",
-        "candidateCount": 40
+        "candidateCount": 41
       },
       "attendanceIntent": "attend",
       "links": [

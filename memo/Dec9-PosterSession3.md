@@ -4,7 +4,7 @@
 - [세션 공식 링크](https://neurips.cc/virtual/2026/loc/sydney/session/137647)
 - 세션: 2026-12-09 10:00–13:00 · Hall 1–4 (공개 프로그램 색인 기준)
 - 개인 방문: **10:15–12:15 유지**
-- 기존 9편 → **40편**, 31편 추가. 방문 우선순위가 아니라 후보 풀입니다.
+- 기존 9편 → **41편**, 32편 추가. 방문 우선순위가 아니라 후보 풀입니다.
 
 ## 확인 범위와 한계
 
@@ -26,6 +26,7 @@ NeurIPS 공식 페이지와 OpenReview는 이번 접속에서 접근 차단·브
 
 | 보드 | 제목 | 구분 | 초록 기반 확인 사항 | 논문 자료 |
 |---|---|---|---|
+| #S200 | [Efficient Evaluation of LLM Performance with Statistical Guarantees](https://neurips.cc/virtual/2026/loc/sydney/poster/150090) | 사용자 추가 · UQ / LLM 평가 | FAQ: Bayesian factor model과 적응적 질문 선택으로 평가 비용을 줄이면서 정확도 신뢰구간의 점근적 coverage를 유지합니다. 저자: Skyler Wu, Yash Nair, Emmanuel Candes. | [OpenReview](https://openreview.net/forum?id=kmsvWSZXrM) |
 | #S211 | [Quantum-Inspired Score-Based Variational Inference](https://neurips.cc/virtual/2026/loc/sydney/poster/152799) | 양자 · Quantum-inspired | 밀도 연산자와 MPO 표현으로 score-based variational inference의 고유공간을 근사합니다. 양자 하드웨어 알고리즘과 구분합니다. | [OpenReview](https://openreview.net/forum?id=QHQvB8TJSh) |
 | #S1001 | [Characterizing the Trainability of Instantaneous Quantum Polynomial Circuit Born Machines](https://neurips.cc/virtual/2026/loc/sydney/poster/154648) | 양자 · QML | IQP Born machine의 MMD gradient 분산과 회로·커널 구조를 분석해 학습 가능성을 다룹니다. | [OpenReview](https://openreview.net/forum?id=C2rWYFc9J6) |
 | #S1209 | [Training-Free Entangler Selection for Quantum Neural Networks via Hilbert–Schmidt Geometry](https://neurips.cc/virtual/2026/loc/sydney/poster/149136) | 양자 · QML | Hilbert–Schmidt 거리와 classical shadows로 학습 전에 entangler를 선택합니다. | [OpenReview](https://openreview.net/forum?id=saIG4QRgnj) |
