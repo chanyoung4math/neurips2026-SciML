@@ -43,6 +43,7 @@
 
 | 보드 | 포스터 | 관심 주제 또는 저자 |
 |---|---|---|
+| #S1107 | [Finding Koopman Invariant Subspaces via Personalized PageRank](https://neurips.cc/virtual/2026/loc/sydney/poster/150950) | Koopman · PageRank · Hyukpyo Hong, Matthew J Colbrook, Qin Li, Hanbaek Lyu |
 | #S1319 | [Don't Waste Population: Post-Anneal Refinement for Combinatorial Optimization](https://neurips.cc/virtual/2026/loc/sydney/poster/155562) | 양자 인접 · quasi-quantum annealing |
 | #S1508 | [Beyond MNIST: Limitations of Amplitude Encoding on Quantum Classification](https://neurips.cc/virtual/2026/loc/sydney/poster/150197) | 양자 · amplitude encoding |
 | #S1706 | [Modeling Whole-Slide Images as Dynamic Tumor Microenvironment Fields](https://neurips.cc/virtual/2026/loc/sydney/poster/149764) | PDE 인접 · 조직 영역 확산 모델 |

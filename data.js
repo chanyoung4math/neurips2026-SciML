@@ -302,6 +302,32 @@ window.NEURIPS_DATA = {
       "sessionId": "137648"
     },
     {
+      "id": "session6-150950",
+      "title": "Finding Koopman Invariant Subspaces via Personalized PageRank",
+      "authors": "Hyukpyo Hong, Matthew J Colbrook, Qin Li, Hanbaek Lyu",
+      "category": "sciml",
+      "tier": "Poster",
+      "url": "https://openreview.net/forum?id=e6Buij6ykm",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "17:00",
+      "end": "20:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S1107",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/150950",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "sessionId": "137650",
+      "tags": [
+        "Koopman · PageRank"
+      ],
+      "reviewScope": "사용자 추가 · Koopman 연산자",
+      "reason": "EDMD 행렬의 zero-block 구조를 personalized PageRank로 검출하여 Koopman 불변 observable dictionary를 찾고 유한 표본 검출 보장을 분석합니다.",
+      "reasonEn": "Detects zero blocks in EDMD matrices using personalized PageRank to identify Koopman-invariant dictionaries, with finite-sample guarantees."
+    },
+    {
       "id": "poster-148373",
       "category": "qml",
       "tier": "Poster",
@@ -4305,7 +4331,7 @@ window.NEURIPS_DATA = {
         "status": "expanded",
         "reviewUrl": "https://github.com/chanyoung4math/neurips2026-SciML/blob/main/memo/Dec10-PosterSessions5-6.md",
         "sourceCount": 876,
-        "candidateCount": 17
+        "candidateCount": 18
       },
       "attendanceIntent": "attend",
       "sessionUrl": "https://neurips.cc/virtual/2026/loc/sydney/session/137650"
