@@ -48,6 +48,7 @@
 | #S1706 | [Modeling Whole-Slide Images as Dynamic Tumor Microenvironment Fields](https://neurips.cc/virtual/2026/loc/sydney/poster/149764) | PDE 인접 · 조직 영역 확산 모델 |
 | #S1809 | [Reconstructing the Vocal Tract with Differentiable Acoustic Simulation](https://neurips.cc/virtual/2026/loc/sydney/poster/151084) | PDE · 음향 시뮬레이션 역문제 |
 | #S2000 | [Compute-optimal data scaling for neural surrogates via multi-fidelity training](https://neurips.cc/virtual/2026/loc/sydney/poster/151246) | PDE · 다중 충실도 대리모델 |
+| #S2001 | [Dynamics-Informed Adaptive Offline RL for Real-Time Tokamak Plasma Control](https://neurips.cc/virtual/2026/loc/sydney/poster/151856) | Rohit Sonker · 토카막 / Offline RL |
 | #S2004 | [Geometry-Aware Post-Hoc Uncertainty Quantification in Operator Learning](https://neurips.cc/virtual/2026/loc/sydney/poster/153317) | PDE · 연산자 예측 UQ |
 | #S2005 | [One More Time: Revisiting Neural Quantum States from a Reinforcement Learning Perspective](https://neurips.cc/virtual/2026/loc/sydney/poster/154314) | 양자 · 다체 파동함수 |
 | #S2007 | [CoupledFlow: One-Step Neural Operators for Coupled Multi-Physics PDEs](https://neurips.cc/virtual/2026/loc/sydney/poster/155294) | PDE · 결합 다중물리 |
@@ -77,3 +78,11 @@
 - Minseop Shin · [In-Context Learning of Hidden Markov Models by Loop Transformers](https://chulheeyun.github.io/publication/shin2026in-context/) · STODY 워크숍 논문. 개별 포스터 시각·번호 미확인.
 - Jeahyeon Park · 시드니 발표와 보드 미확인.
 - Session 5 #S4415의 Bumjun Kim은 요청한 Bum Jun Kim과 동일인인지 미확인.
+
+## #S2001 · 토카막 제어 연구와 저자
+
+- 저자: Rohit Sonker, Xiaoyan Hu, Hiro J Kaga, Andrew Rothstein, Jiayu Chen, Egemen Kolemen, Jeff Schneider.
+- [논문](https://openreview.net/forum?id=XPCEsmysv7) · [Rohit Sonker 홈페이지](https://rohit-sonker.github.io/)
+- CMU Auton Lab Robotics Ph.D. candidate, 지도교수 Jeff Schneider. 공식 개인 홈페이지에서 확인.
+- 방법: 학습된 플라스마 동역학 모델의 latent context로 정책을 조건화하고, offline 재구성 진단값을 실시간 관측값에 맞추는 converter를 학습. 부분 관측과 학습–배포 진단 불일치를 다룸.
+- 실제 검증 장치: DIII-D. 이 논문이 KSTAR 데이터로 검증되었다는 의미는 아님.

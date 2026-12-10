@@ -51,11 +51,12 @@ window.NEURIPS_DATA = {
       "board": "S200",
       "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/155034",
       "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137648.js",
-      "reason": "시간 감속으로 변화하는 목표 분포를 추적하는 SALD와, diffusion의 training-free guidance 편향을 보정하는 VA-SALD를 제안하고 KL 미분 부등식으로 수렴을 분석합니다.",
+      "reason": "시간 감속으로 변화하는 목표 분포를 추적하는 SALD와, diffusion의 training-free guidance 편향을 보정하는 VA-SALD를 제안하고 KL 미분 부등식으로 수렴을 분석합니다. 저자 Atsushi Nitanda: NTU CCDS 부교수·A*STAR CFAR Principal Scientist/Group Lead. 연구 분야: 확률·분포·mean-field 최적화, 샘플링, optimal transport, 생성모델 이론.",
       "reviewScope": "사용자 추가 · Diffusion / Langevin",
       "sessionId": "137648",
       "authors": "Atsushi Nitanda, Dake Bu, Yueming LYU, Tanya Veeravalli",
-      "reasonEn": "SALD tracks moving target distributions via time slowdown; VA-SALD corrects guidance bias with convergence guarantees based on a KL differential inequality."
+      "reasonEn": "SALD tracks moving target distributions via time slowdown; VA-SALD corrects guidance bias with convergence guarantees based on a KL differential inequality.",
+      "authorUrl": "https://sites.google.com/site/atsushinitanda/home"
     },
     {
       "id": "session4-155804",
@@ -994,6 +995,34 @@ window.NEURIPS_DATA = {
       "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
       "sessionId": "137650",
       "reviewScope": "PDE · 다중 충실도 대리모델"
+    },
+    {
+      "id": "session6-151856",
+      "title": "Dynamics-Informed Adaptive Offline RL for Real-Time Tokamak Plasma Control",
+      "authors": "Rohit Sonker, Xiaoyan Hu, Hiro J Kaga, Andrew Rothstein, Jiayu Chen, Egemen Kolemen, Jeff Schneider",
+      "category": "sciml",
+      "tier": "Poster",
+      "url": "https://openreview.net/forum?id=XPCEsmysv7",
+      "sourceUrl": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "tierSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "city": "Sydney",
+      "date": "2026-12-10",
+      "start": "17:00",
+      "end": "20:00",
+      "room": "Hall 1–4",
+      "timezone": "Australia/Sydney",
+      "board": "S2001",
+      "posterUrl": "https://neurips.cc/virtual/2026/loc/sydney/poster/151856",
+      "posterSource": "https://github.com/ark1st/neurips2026-schedule/blob/main/data/papers/s137650.js",
+      "sessionId": "137650",
+      "tags": [
+        "토카막 · Offline RL",
+        "Rohit Sonker"
+      ],
+      "reviewScope": "사용자 추가 · 토카막 제어",
+      "reason": "Rohit Sonker(CMU). 플라스마 동역학의 latent context에 조건화한 offline RL과 진단값 converter로 부분 관측·학습/실시간 진단 불일치를 다룹니다. DIII-D 실시간 제어 실험을 보고합니다.",
+      "reasonEn": "Rohit Sonker (CMU): dynamics-conditioned offline RL and a diagnostic converter address partial observability and offline-to-live diagnostic mismatch, with real-time DIII-D deployment.",
+      "authorUrl": "https://rohit-sonker.github.io/"
     },
     {
       "id": "poster-153317",
@@ -4276,7 +4305,7 @@ window.NEURIPS_DATA = {
         "status": "expanded",
         "reviewUrl": "https://github.com/chanyoung4math/neurips2026-SciML/blob/main/memo/Dec10-PosterSessions5-6.md",
         "sourceCount": 876,
-        "candidateCount": 16
+        "candidateCount": 17
       },
       "attendanceIntent": "attend",
       "sessionUrl": "https://neurips.cc/virtual/2026/loc/sydney/session/137650"

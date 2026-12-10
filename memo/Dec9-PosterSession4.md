@@ -32,3 +32,9 @@
 | #S4722 | [From Density Matrices to Phase Transitions in Deep Learning: Spectral Early Warnings and Interpretability](https://neurips.cc/virtual/2026/loc/sydney/poster/150936) | 양자 인접 · 방법 차용 | 양자화학의 축약 밀도행렬에서 착안한 지표로 신경망 학습의 위상 전이를 추적합니다. |
 | #S4824 | [The Alternation Depth Principle for Neural Operator Design](https://neurips.cc/virtual/2026/loc/sydney/poster/150135) | PDE · 연산자 설계 | PDE 우변에 필요한 국소·비국소 연산 교대 횟수를 neural operator의 깊이 선택과 연결합니다. |
 | #S4826 | [Learning Discrete Riemannian Metrics for Physical Fields with Cochain-Frame Equivariance](https://neurips.cc/virtual/2026/loc/sydney/poster/150499) | PDE · 물리장 | 격자의 위상 항등식을 보존하면서 계량을 학습하고 유체·전자기·CFD에서 평가합니다. |
+
+## #S200 저자 정보 (2026-12-10 확인)
+
+기존 방문 목록에 포함된 SALD 논문. [Atsushi Nitanda 홈페이지](https://sites.google.com/site/atsushinitanda/home)에서 NTU College of Computing and Data Science 부교수, A*STAR CFAR Principal Scientist 및 Group Lead를 확인했다. 연구 분야는 stochastic/distribution/mean-field optimization, sampling, optimal transport, generative AI, statistical learning theory. 현장 발표자 개인의 신원은 저자 목록만으로 확정하지 않음.
+
+연구 연결: Langevin 동역학, KL 기반 수렴 분석, 분포 최적화와 diffusion guidance. PDE·확률과정 관점에서 논의하기 좋은 주제.
